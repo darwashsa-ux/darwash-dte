@@ -1,10 +1,10 @@
 {
   "empresa": "Darwash SA",
   "cuit": "20366041142",
-  "fecha_extraccion": "2026-12-01T09:51:17.538719",
+  "fecha_extraccion": "2026-12-01T16:09:50.359297",
   "periodo_desde": "01/02/2026",
   "periodo_hasta": "23/09/2026",
-  "total_dtes": 4283,
+  "total_dtes": 4288,
   "periodos": [
     {
       "desde": "01/02/2026",
@@ -219186,11 +219186,11 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 46,
-          "recibidos": 0
+          "recibidos": 46
         }
       ],
       "total_despachados": 46,
-      "total_recibidos": 0,
+      "total_recibidos": 46,
       "nro_tri": null,
       "nro_guia": null,
       "nro_certificado_faena": null,
@@ -219198,8 +219198,10 @@
       "fecha_anteultima_aftosa": "FS 28/11/2025",
       "fecha_ultima_brucelosis": "30/04/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-03T07:00:54",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:39",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032915970-1",
@@ -219242,11 +219244,11 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 85,
-          "recibidos": 0
+          "recibidos": 85
         }
       ],
       "total_despachados": 85,
-      "total_recibidos": 0,
+      "total_recibidos": 85,
       "nro_tri": null,
       "nro_guia": null,
       "nro_certificado_faena": null,
@@ -219254,8 +219256,10 @@
       "fecha_anteultima_aftosa": "FS 15/04/2025",
       "fecha_ultima_brucelosis": "22/04/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-14T07:02:25",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:40",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032919231-8",
@@ -219298,11 +219302,11 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 56,
-          "recibidos": 0
+          "recibidos": 56
         }
       ],
       "total_despachados": 56,
-      "total_recibidos": 0,
+      "total_recibidos": 56,
       "nro_tri": "005148709",
       "nro_guia": "3356139",
       "nro_certificado_faena": "005148709",
@@ -219310,8 +219314,10 @@
       "fecha_anteultima_aftosa": "FS 20/03/2026",
       "fecha_ultima_brucelosis": "11/05/2021",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-03T07:00:54",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:38",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032925871-8",
@@ -219354,11 +219360,11 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 56,
-          "recibidos": 0
+          "recibidos": 56
         }
       ],
       "total_despachados": 56,
-      "total_recibidos": 0,
+      "total_recibidos": 56,
       "nro_tri": "005150454",
       "nro_guia": "3357585",
       "nro_certificado_faena": "005150454",
@@ -219366,8 +219372,10 @@
       "fecha_anteultima_aftosa": "FS 20/03/2026",
       "fecha_ultima_brucelosis": "11/05/2021",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-05T07:01:03",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:37",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032928735-1",
@@ -219410,11 +219418,11 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 56,
-          "recibidos": 0
+          "recibidos": 56
         }
       ],
       "total_despachados": 56,
-      "total_recibidos": 0,
+      "total_recibidos": 56,
       "nro_tri": "005150996",
       "nro_guia": "3358445",
       "nro_certificado_faena": "005150996",
@@ -219422,8 +219430,10 @@
       "fecha_anteultima_aftosa": "FS 20/03/2026",
       "fecha_ultima_brucelosis": "11/05/2021",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-05T07:01:02",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:35",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032928703-3",
@@ -219466,11 +219476,11 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 7,
-          "recibidos": 0
+          "recibidos": 7
         }
       ],
       "total_despachados": 7,
-      "total_recibidos": 0,
+      "total_recibidos": 7,
       "nro_tri": null,
       "nro_guia": "3358434",
       "nro_certificado_faena": null,
@@ -219478,8 +219488,10 @@
       "fecha_anteultima_aftosa": "FS 19/03/2026",
       "fecha_ultima_brucelosis": "09/05/2024",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-04T07:01:06",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:36",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032929154-5",
@@ -219522,11 +219534,11 @@
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 5,
-          "recibidos": 0
+          "recibidos": 5
         }
       ],
       "total_despachados": 5,
-      "total_recibidos": 0,
+      "total_recibidos": 5,
       "nro_tri": null,
       "nro_guia": "3358559",
       "nro_certificado_faena": null,
@@ -219534,8 +219546,10 @@
       "fecha_anteultima_aftosa": "FS 17/03/2025",
       "fecha_ultima_brucelosis": "15/06/2022",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-05T07:01:00",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:33",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032928917-6",
@@ -219578,11 +219592,11 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 27,
-          "recibidos": 0
+          "recibidos": 27
         }
       ],
       "total_despachados": 27,
-      "total_recibidos": 0,
+      "total_recibidos": 27,
       "nro_tri": null,
       "nro_guia": "3358507",
       "nro_certificado_faena": null,
@@ -219590,8 +219604,10 @@
       "fecha_anteultima_aftosa": "FS 19/03/2026",
       "fecha_ultima_brucelosis": "09/05/2024",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-05T07:01:01",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:34",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032951321-1",
@@ -219702,17 +219718,17 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 19,
-          "recibidos": 0
+          "recibidos": 19
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 28,
-          "recibidos": 0
+          "recibidos": 28
         }
       ],
       "total_despachados": 47,
-      "total_recibidos": 0,
+      "total_recibidos": 47,
       "nro_tri": null,
       "nro_guia": "3363884",
       "nro_certificado_faena": null,
@@ -219720,8 +219736,10 @@
       "fecha_anteultima_aftosa": "FS 07/04/2026",
       "fecha_ultima_brucelosis": "30/10/2023",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:02:19",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:27",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032950485-9",
@@ -219764,23 +219782,23 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 9,
-          "recibidos": 0
+          "recibidos": 9
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 2,
-          "recibidos": 0
+          "recibidos": 2
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 2,
-          "recibidos": 0
+          "recibidos": 2
         }
       ],
       "total_despachados": 13,
-      "total_recibidos": 0,
+      "total_recibidos": 13,
       "nro_tri": null,
       "nro_guia": "3363854",
       "nro_certificado_faena": null,
@@ -219788,8 +219806,10 @@
       "fecha_anteultima_aftosa": "FS 17/06/2026",
       "fecha_ultima_brucelosis": "20/11/2025",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:02:20",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:28",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032950439-5",
@@ -219832,11 +219852,11 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 4,
-          "recibidos": 0
+          "recibidos": 4
         }
       ],
       "total_despachados": 4,
-      "total_recibidos": 0,
+      "total_recibidos": 4,
       "nro_tri": null,
       "nro_guia": "3363845",
       "nro_certificado_faena": null,
@@ -219844,8 +219864,10 @@
       "fecha_anteultima_aftosa": "FS 17/06/2026",
       "fecha_ultima_brucelosis": "20/11/2025",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:31:01",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:29",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032949993-6",
@@ -219888,11 +219910,11 @@
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 34,
-          "recibidos": 0
+          "recibidos": 34
         }
       ],
       "total_despachados": 34,
-      "total_recibidos": 0,
+      "total_recibidos": 34,
       "nro_tri": null,
       "nro_guia": null,
       "nro_certificado_faena": null,
@@ -219900,8 +219922,10 @@
       "fecha_anteultima_aftosa": "FS 27/04/2026",
       "fecha_ultima_brucelosis": "27/04/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-09T07:01:03",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:30",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032945516-5",
@@ -219944,11 +219968,11 @@
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 4,
-          "recibidos": 0
+          "recibidos": 4
         }
       ],
       "total_despachados": 4,
-      "total_recibidos": 0,
+      "total_recibidos": 4,
       "nro_tri": null,
       "nro_guia": "3362974",
       "nro_certificado_faena": null,
@@ -219956,8 +219980,10 @@
       "fecha_anteultima_aftosa": "FS 28/10/2025",
       "fecha_ultima_brucelosis": "30/09/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-06T07:00:59",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:31",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032945487-8",
@@ -220230,17 +220256,17 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 59,
-          "recibidos": 0
+          "recibidos": 56
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 10,
-          "recibidos": 0
+          "recibidos": 10
         }
       ],
       "total_despachados": 69,
-      "total_recibidos": 0,
+      "total_recibidos": 66,
       "nro_tri": null,
       "nro_guia": "3362749",
       "nro_certificado_faena": null,
@@ -220248,8 +220274,10 @@
       "fecha_anteultima_aftosa": "FS 28/10/2025",
       "fecha_ultima_brucelosis": "30/09/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-06T07:01:00",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:06:32",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032941349-7",
@@ -220350,11 +220378,11 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 3,
-          "recibidos": 0
+          "recibidos": 3
         }
       ],
       "total_despachados": 3,
-      "total_recibidos": 0,
+      "total_recibidos": 3,
       "nro_tri": null,
       "nro_guia": "3365982",
       "nro_certificado_faena": null,
@@ -220362,8 +220390,10 @@
       "fecha_anteultima_aftosa": "FS 27/04/2026",
       "fecha_ultima_brucelosis": "27/04/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:18",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:26",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032958734-7",
@@ -220406,11 +220436,11 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 15,
-          "recibidos": 0
+          "recibidos": 15
         }
       ],
       "total_despachados": 15,
-      "total_recibidos": 0,
+      "total_recibidos": 15,
       "nro_tri": "005157918",
       "nro_guia": "3365961",
       "nro_certificado_faena": null,
@@ -220418,8 +220448,10 @@
       "fecha_anteultima_aftosa": "FS 19/03/2026",
       "fecha_ultima_brucelosis": "19/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:19",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:26",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032958629-4",
@@ -220518,11 +220550,11 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 45,
-          "recibidos": 0
+          "recibidos": 45
         }
       ],
       "total_despachados": 45,
-      "total_recibidos": 0,
+      "total_recibidos": 45,
       "nro_tri": "005158003",
       "nro_guia": "3366090",
       "nro_certificado_faena": null,
@@ -220530,8 +220562,10 @@
       "fecha_anteultima_aftosa": "FS 13/03/2026",
       "fecha_ultima_brucelosis": "18/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:02:35",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:23",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032959204-9",
@@ -220574,11 +220608,11 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 45,
-          "recibidos": 0
+          "recibidos": 45
         }
       ],
       "total_despachados": 45,
-      "total_recibidos": 0,
+      "total_recibidos": 45,
       "nro_tri": "005158002",
       "nro_guia": "3366088",
       "nro_certificado_faena": null,
@@ -220586,8 +220620,10 @@
       "fecha_anteultima_aftosa": "FS 13/03/2026",
       "fecha_ultima_brucelosis": "18/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:17",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:24",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032959193-5",
@@ -220630,17 +220666,17 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 20,
-          "recibidos": 0
+          "recibidos": 20
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 21,
-          "recibidos": 0
+          "recibidos": 21
         }
       ],
       "total_despachados": 41,
-      "total_recibidos": 0,
+      "total_recibidos": 41,
       "nro_tri": null,
       "nro_guia": "3366084",
       "nro_certificado_faena": null,
@@ -220648,8 +220684,10 @@
       "fecha_anteultima_aftosa": "FS 30/03/2026",
       "fecha_ultima_brucelosis": "30/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:31:00",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:25",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032959730-5",
@@ -220692,11 +220730,11 @@
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 15,
-          "recibidos": 0
+          "recibidos": 15
         }
       ],
       "total_despachados": 15,
-      "total_recibidos": 0,
+      "total_recibidos": 15,
       "nro_tri": null,
       "nro_guia": null,
       "nro_certificado_faena": null,
@@ -220704,8 +220742,10 @@
       "fecha_anteultima_aftosa": "FS 24/04/2026",
       "fecha_ultima_brucelosis": "15/03/2024",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:16",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:22",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032960344-5",
@@ -220748,17 +220788,17 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 3,
-          "recibidos": 0
+          "recibidos": 3
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 6,
-          "recibidos": 0
+          "recibidos": 6
         }
       ],
       "total_despachados": 9,
-      "total_recibidos": 0,
+      "total_recibidos": 9,
       "nro_tri": null,
       "nro_guia": "3366498",
       "nro_certificado_faena": null,
@@ -220766,8 +220806,10 @@
       "fecha_anteultima_aftosa": "FS 02/03/2026",
       "fecha_ultima_brucelosis": "09/09/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:15",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:21",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032960696-1",
@@ -220810,11 +220852,11 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 3,
-          "recibidos": 0
+          "recibidos": 3
         }
       ],
       "total_despachados": 3,
-      "total_recibidos": 0,
+      "total_recibidos": 3,
       "nro_tri": null,
       "nro_guia": "3366639",
       "nro_certificado_faena": null,
@@ -220822,8 +220864,10 @@
       "fecha_anteultima_aftosa": "FS 29/04/2026",
       "fecha_ultima_brucelosis": "29/04/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:58",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:19",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032960662-7",
@@ -220866,17 +220910,17 @@
           "especie": "Bovinos",
           "categoria": "Ternera",
           "despachados": 1,
-          "recibidos": 0
+          "recibidos": 1
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 7,
-          "recibidos": 0
+          "recibidos": 6
         }
       ],
       "total_despachados": 8,
-      "total_recibidos": 0,
+      "total_recibidos": 7,
       "nro_tri": null,
       "nro_guia": "3366623",
       "nro_certificado_faena": null,
@@ -220884,8 +220928,10 @@
       "fecha_anteultima_aftosa": "FS 26/03/2026",
       "fecha_ultima_brucelosis": "02/07/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T16:00:52",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:20",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032960538-8",
@@ -220928,11 +220974,11 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 27,
-          "recibidos": 0
+          "recibidos": 27
         }
       ],
       "total_despachados": 27,
-      "total_recibidos": 0,
+      "total_recibidos": 27,
       "nro_tri": null,
       "nro_guia": "3366571",
       "nro_certificado_faena": null,
@@ -220940,8 +220986,10 @@
       "fecha_anteultima_aftosa": "FS 16/03/2026",
       "fecha_ultima_brucelosis": "16/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:59",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:21",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032964291-7",
@@ -220984,11 +221032,11 @@
           "especie": "Bovinos",
           "categoria": "Ternero",
           "despachados": 11,
-          "recibidos": 0
+          "recibidos": 11
         }
       ],
       "total_despachados": 11,
-      "total_recibidos": 0,
+      "total_recibidos": 11,
       "nro_tri": "005159280",
       "nro_guia": "3367192",
       "nro_certificado_faena": null,
@@ -220996,8 +221044,10 @@
       "fecha_anteultima_aftosa": "FS 26/03/2026",
       "fecha_ultima_brucelosis": "26/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:11",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:15",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032962671-7",
@@ -221040,11 +221090,11 @@
           "especie": "Bovinos",
           "categoria": "Toro",
           "despachados": 19,
-          "recibidos": 0
+          "recibidos": 19
         }
       ],
       "total_despachados": 19,
-      "total_recibidos": 0,
+      "total_recibidos": 19,
       "nro_tri": null,
       "nro_guia": null,
       "nro_certificado_faena": null,
@@ -221052,8 +221102,10 @@
       "fecha_anteultima_aftosa": "FS 12/03/2026",
       "fecha_ultima_brucelosis": "08/07/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:12",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:16",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032962644-5",
@@ -221096,11 +221148,11 @@
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 10,
-          "recibidos": 0
+          "recibidos": 10
         }
       ],
       "total_despachados": 10,
-      "total_recibidos": 0,
+      "total_recibidos": 10,
       "nro_tri": null,
       "nro_guia": null,
       "nro_certificado_faena": null,
@@ -221108,8 +221160,10 @@
       "fecha_anteultima_aftosa": "FS 12/03/2026",
       "fecha_ultima_brucelosis": "08/07/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:13",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:16",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032962585-0",
@@ -221152,11 +221206,11 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 5,
-          "recibidos": 0
+          "recibidos": 5
         }
       ],
       "total_despachados": 5,
-      "total_recibidos": 0,
+      "total_recibidos": 5,
       "nro_tri": null,
       "nro_guia": "3366893",
       "nro_certificado_faena": null,
@@ -221164,8 +221218,10 @@
       "fecha_anteultima_aftosa": "FS 20/04/2026",
       "fecha_ultima_brucelosis": "10/07/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:14",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:17",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032962545-1",
@@ -221208,11 +221264,11 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 6,
-          "recibidos": 0
+          "recibidos": 6
         }
       ],
       "total_despachados": 6,
-      "total_recibidos": 0,
+      "total_recibidos": 6,
       "nro_tri": null,
       "nro_guia": "3366883",
       "nro_certificado_faena": null,
@@ -221220,8 +221276,10 @@
       "fecha_anteultima_aftosa": "FS 22/04/2026",
       "fecha_ultima_brucelosis": "10/07/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:14",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:18",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032965956-9",
@@ -221264,23 +221322,23 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 5,
-          "recibidos": 0
+          "recibidos": 5
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 25,
-          "recibidos": 0
+          "recibidos": 25
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 10,
-          "recibidos": 0
+          "recibidos": 10
         }
       ],
       "total_despachados": 40,
-      "total_recibidos": 0,
+      "total_recibidos": 40,
       "nro_tri": null,
       "nro_guia": null,
       "nro_certificado_faena": null,
@@ -221288,8 +221346,10 @@
       "fecha_anteultima_aftosa": "FS 13/03/2026",
       "fecha_ultima_brucelosis": "08/07/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T16:00:51",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:10",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032965523-7",
@@ -221332,11 +221392,11 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 6,
-          "recibidos": 0
+          "recibidos": 6
         }
       ],
       "total_despachados": 6,
-      "total_recibidos": 0,
+      "total_recibidos": 6,
       "nro_tri": null,
       "nro_guia": "3367438",
       "nro_certificado_faena": null,
@@ -221344,8 +221404,10 @@
       "fecha_anteultima_aftosa": "FS 10/04/2025",
       "fecha_ultima_brucelosis": "23/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:57",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:10",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032965453-2",
@@ -221388,17 +221450,17 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 20,
-          "recibidos": 0
+          "recibidos": 20
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 1,
-          "recibidos": 0
+          "recibidos": 1
         }
       ],
       "total_despachados": 21,
-      "total_recibidos": 0,
+      "total_recibidos": 21,
       "nro_tri": null,
       "nro_guia": "3367431",
       "nro_certificado_faena": null,
@@ -221406,8 +221468,10 @@
       "fecha_anteultima_aftosa": "FS 02/03/2026",
       "fecha_ultima_brucelosis": "02/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:07",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:11",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032965428-1",
@@ -221450,17 +221514,17 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 4,
-          "recibidos": 0
+          "recibidos": 4
         },
         {
           "especie": "Bovinos",
           "categoria": "Toro",
           "despachados": 2,
-          "recibidos": 0
+          "recibidos": 2
         }
       ],
       "total_despachados": 6,
-      "total_recibidos": 0,
+      "total_recibidos": 6,
       "nro_tri": null,
       "nro_guia": "3367428",
       "nro_certificado_faena": null,
@@ -221468,8 +221532,10 @@
       "fecha_anteultima_aftosa": "FS 02/03/2026",
       "fecha_ultima_brucelosis": "02/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:08",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:12",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032965228-9",
@@ -221512,17 +221578,17 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 20,
-          "recibidos": 0
+          "recibidos": 20
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 17,
-          "recibidos": 0
+          "recibidos": 17
         }
       ],
       "total_despachados": 37,
-      "total_recibidos": 0,
+      "total_recibidos": 37,
       "nro_tri": null,
       "nro_guia": "3367400",
       "nro_certificado_faena": null,
@@ -221530,8 +221596,10 @@
       "fecha_anteultima_aftosa": "FS 29/03/2025",
       "fecha_ultima_brucelosis": "13/04/2025",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:09",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:13",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032965049-9",
@@ -221574,11 +221642,11 @@
           "especie": "Bovinos",
           "categoria": "Ternera",
           "despachados": 15,
-          "recibidos": 0
+          "recibidos": 15
         }
       ],
       "total_despachados": 15,
-      "total_recibidos": 0,
+      "total_recibidos": 15,
       "nro_tri": "005159483",
       "nro_guia": "3367361",
       "nro_certificado_faena": null,
@@ -221586,8 +221654,10 @@
       "fecha_anteultima_aftosa": "FS 26/03/2026",
       "fecha_ultima_brucelosis": "26/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:10",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:14",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032967769-9",
@@ -221630,23 +221700,23 @@
           "especie": "Bovinos",
           "categoria": "Ternera",
           "despachados": 24,
-          "recibidos": 0
+          "recibidos": 24
         },
         {
           "especie": "Bovinos",
           "categoria": "Ternero",
           "despachados": 31,
-          "recibidos": 0
+          "recibidos": 31
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 60,
-          "recibidos": 0
+          "recibidos": 60
         }
       ],
       "total_despachados": 115,
-      "total_recibidos": 0,
+      "total_recibidos": 115,
       "nro_tri": "005160249",
       "nro_guia": null,
       "nro_certificado_faena": null,
@@ -221654,8 +221724,10 @@
       "fecha_anteultima_aftosa": "FS 08/04/2026",
       "fecha_ultima_brucelosis": "08/04/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:55",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:04:05",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032967467-3",
@@ -221698,23 +221770,23 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 4,
-          "recibidos": 0
+          "recibidos": 4
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 14,
-          "recibidos": 0
+          "recibidos": 2
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 8,
-          "recibidos": 0
+          "recibidos": 8
         }
       ],
       "total_despachados": 26,
-      "total_recibidos": 0,
+      "total_recibidos": 14,
       "nro_tri": null,
       "nro_guia": null,
       "nro_certificado_faena": null,
@@ -221722,8 +221794,10 @@
       "fecha_anteultima_aftosa": "FS 24/04/2026",
       "fecha_ultima_brucelosis": "24/04/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:56",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:06",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032967424-5",
@@ -221766,11 +221840,11 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 15,
-          "recibidos": 0
+          "recibidos": 15
         }
       ],
       "total_despachados": 15,
-      "total_recibidos": 0,
+      "total_recibidos": 15,
       "nro_tri": null,
       "nro_guia": "3367735",
       "nro_certificado_faena": null,
@@ -221778,8 +221852,10 @@
       "fecha_anteultima_aftosa": "FS 09/04/2026",
       "fecha_ultima_brucelosis": "23/06/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:05",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:07",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032967388-5",
@@ -221822,17 +221898,17 @@
           "especie": "Bovinos",
           "categoria": "Toro",
           "despachados": 1,
-          "recibidos": 0
+          "recibidos": 1
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 13,
-          "recibidos": 0
+          "recibidos": 13
         }
       ],
       "total_despachados": 14,
-      "total_recibidos": 0,
+      "total_recibidos": 14,
       "nro_tri": "005160167",
       "nro_guia": "3367724",
       "nro_certificado_faena": null,
@@ -221840,8 +221916,10 @@
       "fecha_anteultima_aftosa": "FS 21/03/2026",
       "fecha_ultima_brucelosis": "21/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:06",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:08",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032967212-3",
@@ -221884,11 +221962,11 @@
           "especie": "Bovinos",
           "categoria": "Ternero",
           "despachados": 20,
-          "recibidos": 0
+          "recibidos": 20
         }
       ],
       "total_despachados": 20,
-      "total_recibidos": 0,
+      "total_recibidos": 20,
       "nro_tri": "005160135",
       "nro_guia": "3367699",
       "nro_certificado_faena": null,
@@ -221896,8 +221974,10 @@
       "fecha_anteultima_aftosa": "FS 12/03/2026",
       "fecha_ultima_brucelosis": "12/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:07",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:05:09",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032968436-9",
@@ -221940,11 +222020,11 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 7,
-          "recibidos": 0
+          "recibidos": 7
         }
       ],
       "total_despachados": 7,
-      "total_recibidos": 0,
+      "total_recibidos": 7,
       "nro_tri": null,
       "nro_guia": "3367928",
       "nro_certificado_faena": null,
@@ -221952,8 +222032,10 @@
       "fecha_anteultima_aftosa": "FS 19/03/2025",
       "fecha_ultima_brucelosis": "28/10/2024",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:04",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:04:04",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032968874-7",
@@ -221996,17 +222078,17 @@
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 17,
-          "recibidos": 0
+          "recibidos": 17
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 12,
-          "recibidos": 0
+          "recibidos": 12
         }
       ],
       "total_despachados": 29,
-      "total_recibidos": 0,
+      "total_recibidos": 29,
       "nro_tri": null,
       "nro_guia": "3367984",
       "nro_certificado_faena": null,
@@ -222014,8 +222096,10 @@
       "fecha_anteultima_aftosa": "FS 20/03/2026",
       "fecha_ultima_brucelosis": "08/05/2014",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:03",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:04:03",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032969823-8",
@@ -222058,11 +222142,11 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 38,
-          "recibidos": 0
+          "recibidos": 38
         }
       ],
       "total_despachados": 38,
-      "total_recibidos": 0,
+      "total_recibidos": 38,
       "nro_tri": null,
       "nro_guia": null,
       "nro_certificado_faena": null,
@@ -222070,8 +222154,10 @@
       "fecha_anteultima_aftosa": "FS 19/03/2026",
       "fecha_ultima_brucelosis": "09/05/2024",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:52",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:59",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032969775-4",
@@ -222114,23 +222200,23 @@
           "especie": "Bovinos",
           "categoria": "Toro",
           "despachados": 1,
-          "recibidos": 0
+          "recibidos": 1
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 1,
-          "recibidos": 0
+          "recibidos": 1
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 10,
-          "recibidos": 0
+          "recibidos": 10
         }
       ],
       "total_despachados": 12,
-      "total_recibidos": 0,
+      "total_recibidos": 12,
       "nro_tri": null,
       "nro_guia": "22854",
       "nro_certificado_faena": null,
@@ -222138,8 +222224,10 @@
       "fecha_anteultima_aftosa": "FS 18/03/2025",
       "fecha_ultima_brucelosis": "18/03/2025",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:02",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:04:00",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032969604-9",
@@ -222182,11 +222270,11 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 38,
-          "recibidos": 0
+          "recibidos": 38
         }
       ],
       "total_despachados": 38,
-      "total_recibidos": 0,
+      "total_recibidos": 38,
       "nro_tri": "005160577",
       "nro_guia": "3368130",
       "nro_certificado_faena": null,
@@ -222194,8 +222282,10 @@
       "fecha_anteultima_aftosa": "FS 17/04/2026",
       "fecha_ultima_brucelosis": "17/04/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:53",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:04:01",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032969544-1",
@@ -222238,23 +222328,23 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 43,
-          "recibidos": 0
+          "recibidos": 43
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 5,
-          "recibidos": 0
+          "recibidos": 5
         },
         {
           "especie": "Bovinos",
           "categoria": "Torito/MEJ",
           "despachados": 1,
-          "recibidos": 0
+          "recibidos": 1
         }
       ],
       "total_despachados": 49,
-      "total_recibidos": 0,
+      "total_recibidos": 49,
       "nro_tri": null,
       "nro_guia": "3368116",
       "nro_certificado_faena": null,
@@ -222262,8 +222352,10 @@
       "fecha_anteultima_aftosa": "FS 11/03/2026",
       "fecha_ultima_brucelosis": "11/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:54",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:04:02",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032969462-3",
@@ -222306,17 +222398,17 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 3,
-          "recibidos": 0
+          "recibidos": 3
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 35,
-          "recibidos": 0
+          "recibidos": 35
         }
       ],
       "total_despachados": 38,
-      "total_recibidos": 0,
+      "total_recibidos": 38,
       "nro_tri": null,
       "nro_guia": "3368085",
       "nro_certificado_faena": null,
@@ -222324,8 +222416,10 @@
       "fecha_anteultima_aftosa": "FS 06/12/2025",
       "fecha_ultima_brucelosis": "22/04/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:54",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:04:03",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032970139-5",
@@ -222368,11 +222462,11 @@
           "especie": "Bovinos",
           "categoria": "Toro",
           "despachados": 1,
-          "recibidos": 0
+          "recibidos": 1
         }
       ],
       "total_despachados": 1,
-      "total_recibidos": 0,
+      "total_recibidos": 1,
       "nro_tri": null,
       "nro_guia": "3368304",
       "nro_certificado_faena": null,
@@ -222380,8 +222474,10 @@
       "fecha_anteultima_aftosa": "FS 02/03/2026",
       "fecha_ultima_brucelosis": "02/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:00",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:57",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032970101-8",
@@ -222424,17 +222520,17 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 2,
-          "recibidos": 0
+          "recibidos": 2
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 8,
-          "recibidos": 0
+          "recibidos": 8
         }
       ],
       "total_despachados": 10,
-      "total_recibidos": 0,
+      "total_recibidos": 10,
       "nro_tri": "005160677",
       "nro_guia": "3368272",
       "nro_certificado_faena": null,
@@ -222442,8 +222538,10 @@
       "fecha_anteultima_aftosa": "FS 09/04/2026",
       "fecha_ultima_brucelosis": "09/04/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:01:01",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:58",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032971099-8",
@@ -222486,11 +222584,11 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 79,
-          "recibidos": 0
+          "recibidos": 79
         }
       ],
       "total_despachados": 79,
-      "total_recibidos": 0,
+      "total_recibidos": 79,
       "nro_tri": null,
       "nro_guia": "3368646",
       "nro_certificado_faena": null,
@@ -222498,8 +222596,10 @@
       "fecha_anteultima_aftosa": "FS 19/03/2026",
       "fecha_ultima_brucelosis": "09/05/2024",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T16:00:50",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:56",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032971375-5",
@@ -222542,11 +222642,11 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 27,
-          "recibidos": 0
+          "recibidos": 27
         }
       ],
       "total_despachados": 27,
-      "total_recibidos": 0,
+      "total_recibidos": 27,
       "nro_tri": null,
       "nro_guia": "3368759",
       "nro_certificado_faena": null,
@@ -222554,8 +222654,10 @@
       "fecha_anteultima_aftosa": "FS 12/11/2025",
       "fecha_ultima_brucelosis": "07/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:50",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:52",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032971339-3",
@@ -222598,17 +222700,17 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 1,
-          "recibidos": 0
+          "recibidos": 1
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 14,
-          "recibidos": 0
+          "recibidos": 14
         }
       ],
       "total_despachados": 15,
-      "total_recibidos": 0,
+      "total_recibidos": 15,
       "nro_tri": null,
       "nro_guia": "3368743",
       "nro_certificado_faena": null,
@@ -222616,8 +222718,10 @@
       "fecha_anteultima_aftosa": "FS 19/03/2026",
       "fecha_ultima_brucelosis": "09/05/2024",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:50",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:53",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032971266-4",
@@ -222660,17 +222764,17 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 18,
-          "recibidos": 0
+          "recibidos": 18
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 1,
-          "recibidos": 0
+          "recibidos": 1
         }
       ],
       "total_despachados": 19,
-      "total_recibidos": 0,
+      "total_recibidos": 19,
       "nro_tri": null,
       "nro_guia": "3368714",
       "nro_certificado_faena": null,
@@ -222678,8 +222782,10 @@
       "fecha_anteultima_aftosa": "FS 20/04/2026",
       "fecha_ultima_brucelosis": "10/07/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:00:59",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:54",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032971247-8",
@@ -222722,11 +222828,11 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 9,
-          "recibidos": 0
+          "recibidos": 9
         }
       ],
       "total_despachados": 9,
-      "total_recibidos": 0,
+      "total_recibidos": 9,
       "nro_tri": null,
       "nro_guia": "3368708",
       "nro_certificado_faena": null,
@@ -222734,8 +222840,10 @@
       "fecha_anteultima_aftosa": "FS 16/03/2026",
       "fecha_ultima_brucelosis": "16/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:51",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:55",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032971232-5",
@@ -222778,11 +222886,11 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 4,
-          "recibidos": 0
+          "recibidos": 4
         }
       ],
       "total_despachados": 4,
-      "total_recibidos": 0,
+      "total_recibidos": 4,
       "nro_tri": null,
       "nro_guia": "3368701",
       "nro_certificado_faena": null,
@@ -222790,8 +222898,10 @@
       "fecha_anteultima_aftosa": "FS 16/03/2026",
       "fecha_ultima_brucelosis": "16/03/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T16:00:50",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:55",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032972496-4",
@@ -222834,11 +222944,11 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 11,
-          "recibidos": 0
+          "recibidos": 11
         }
       ],
       "total_despachados": 11,
-      "total_recibidos": 0,
+      "total_recibidos": 11,
       "nro_tri": null,
       "nro_guia": "3369056",
       "nro_certificado_faena": null,
@@ -222846,8 +222956,10 @@
       "fecha_anteultima_aftosa": "FS 16/04/2026",
       "fecha_ultima_brucelosis": "08/07/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:00:58",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:51",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032973165-0",
@@ -222890,23 +223002,23 @@
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 50,
-          "recibidos": 0
+          "recibidos": 50
         },
         {
           "especie": "Bovinos",
           "categoria": "Toro",
           "despachados": 2,
-          "recibidos": 0
+          "recibidos": 2
         },
         {
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 5,
-          "recibidos": 0
+          "recibidos": 5
         }
       ],
       "total_despachados": 57,
-      "total_recibidos": 0,
+      "total_recibidos": 57,
       "nro_tri": "005161448",
       "nro_guia": "3369251",
       "nro_certificado_faena": null,
@@ -222914,8 +223026,10 @@
       "fecha_anteultima_aftosa": "FS 24/04/2026",
       "fecha_ultima_brucelosis": "28/03/2025",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T13:00:57",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:50",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032977049-4",
@@ -222958,11 +223072,11 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 2,
-          "recibidos": 0
+          "recibidos": 2
         }
       ],
       "total_despachados": 2,
-      "total_recibidos": 0,
+      "total_recibidos": 2,
       "nro_tri": null,
       "nro_guia": "3370235",
       "nro_certificado_faena": null,
@@ -222970,8 +223084,10 @@
       "fecha_anteultima_aftosa": "FS 19/03/2026",
       "fecha_ultima_brucelosis": "09/05/2024",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T14:30:49",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:50",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032977900-9",
@@ -223014,17 +223130,17 @@
           "especie": "Bovinos",
           "categoria": "Vaca",
           "despachados": 2,
-          "recibidos": 0
+          "recibidos": 2
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 36,
-          "recibidos": 0
+          "recibidos": 36
         }
       ],
       "total_despachados": 38,
-      "total_recibidos": 0,
+      "total_recibidos": 38,
       "nro_tri": null,
       "nro_guia": "3370640",
       "nro_certificado_faena": null,
@@ -223032,8 +223148,10 @@
       "fecha_anteultima_aftosa": "FS 18/04/2026",
       "fecha_ultima_brucelosis": "06/07/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-11T16:00:49",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:03:49",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "032978626-9",
@@ -237290,7 +237408,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -237696,7 +237814,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "ELIMINADO",
@@ -238688,7 +238806,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -238752,7 +238870,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -238810,7 +238928,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -238880,7 +238998,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -238938,7 +239056,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -239014,7 +239132,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -239072,7 +239190,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "ELIMINADO",
@@ -239128,7 +239246,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -239186,7 +239304,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -239250,7 +239368,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -239308,7 +239426,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -239432,7 +239550,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "ANULADO",
@@ -239554,7 +239672,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -239636,7 +239754,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -239694,7 +239812,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -239758,7 +239876,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -239816,7 +239934,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -239880,7 +239998,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -239944,7 +240062,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -240002,7 +240120,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240072,7 +240190,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240130,7 +240248,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240188,7 +240306,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240252,7 +240370,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240310,7 +240428,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240368,7 +240486,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -240444,7 +240562,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240502,7 +240620,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -240560,7 +240678,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240618,7 +240736,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240682,7 +240800,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240746,7 +240864,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240822,7 +240940,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -240880,7 +240998,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -240944,7 +241062,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -241002,7 +241120,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -241060,7 +241178,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -241118,7 +241236,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -241176,7 +241294,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -241240,7 +241358,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "CERRADO",
@@ -241298,7 +241416,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "CERRADO",
@@ -241356,7 +241474,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "CERRADO",
@@ -241414,7 +241532,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -241484,7 +241602,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "CERRADO",
@@ -241542,7 +241660,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "CERRADO",
@@ -241600,7 +241718,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "CERRADO",
@@ -241658,7 +241776,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "CERRADO",
@@ -241716,7 +241834,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "CERRADO",
@@ -241774,7 +241892,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "CERRADO",
@@ -241838,7 +241956,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "CERRADO",
@@ -241896,7 +242014,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "CERRADO",
@@ -241954,7 +242072,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -242012,7 +242130,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -242070,7 +242188,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Faena",
       "estado_detalle": "ELIMINADO",
@@ -242132,7 +242250,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -242190,7 +242308,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -242248,7 +242366,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -242306,7 +242424,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "consignataria_origen": "cuit",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Faena",
@@ -242364,7 +242482,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - REF",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -242422,7 +242540,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -242520,7 +242638,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -242578,7 +242696,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -242654,7 +242772,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -242712,7 +242830,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -242768,7 +242886,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "VENCIDO",
@@ -242830,7 +242948,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Reproducción UE",
       "estado_detalle": "CERRADO",
@@ -242888,7 +243006,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -242944,7 +243062,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -243000,7 +243118,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -243058,7 +243176,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -243134,7 +243252,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "CERRADO",
@@ -243192,7 +243310,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Reproducción",
       "estado_detalle": "CERRADO",
@@ -243250,7 +243368,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Reproducción",
       "estado_detalle": "VENCIDO",
@@ -243318,7 +243436,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -243374,7 +243492,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -243430,7 +243548,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -243486,7 +243604,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -243542,7 +243660,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -243612,7 +243730,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "ANULADO",
@@ -243686,7 +243804,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -243742,7 +243860,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -243834,7 +243952,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -243890,7 +244008,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -243946,7 +244064,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -244004,7 +244122,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -244068,7 +244186,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada UE",
       "estado_detalle": "VIGENTE",
@@ -244148,7 +244266,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Retorno",
       "estado_detalle": "VIGENTE",
@@ -244204,7 +244322,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "VIGENTE",
@@ -244290,7 +244408,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "VIGENTE",
@@ -244382,7 +244500,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "VIGENTE",
@@ -244438,7 +244556,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "VIGENTE",
@@ -244500,7 +244618,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada UE",
       "estado_detalle": "VIGENTE",
@@ -244556,7 +244674,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VIGENTE",
@@ -244612,7 +244730,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VIGENTE",
@@ -244680,7 +244798,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada UE",
       "estado_detalle": "VIGENTE",
@@ -244808,7 +244926,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VIGENTE",
@@ -244864,7 +244982,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VENCIDO",
@@ -244920,7 +245038,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada UE",
       "estado_detalle": "CERRADO",
@@ -244975,19 +245093,19 @@
       "renspa_origen": "03.014.3.00015/0K-2026",
       "renspa_destino": "18.005.0.00664/08",
       "tipo": "REF-EST",
-      "estado": "VIGENTE",
+      "estado": "CERRADO",
       "fecha_emision": "26/11/2026",
       "fecha_carga": "28/11/2026",
       "fecha_vencimiento": "02/12/2026",
-      "fecha_arribo": "-",
+      "fecha_arribo": "28/11/2026",
       "autogestion": "SI",
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada",
-      "estado_detalle": "VIGENTE",
+      "estado_detalle": "CERRADO",
       "consignatario_nombre": "DARWASH S A (30-51163433-0)",
       "usuario_faena_nombre": "",
       "destino_es_frigorifico": false,
@@ -245002,11 +245120,11 @@
           "especie": "Bovinos",
           "categoria": "Vaquillona",
           "despachados": 89,
-          "recibidos": 0
+          "recibidos": 89
         }
       ],
       "total_despachados": 89,
-      "total_recibidos": 0,
+      "total_recibidos": 89,
       "nro_tri": null,
       "nro_guia": "3394995",
       "nro_certificado_faena": null,
@@ -245014,8 +245132,10 @@
       "fecha_anteultima_aftosa": "FS 12/03/2026",
       "fecha_ultima_brucelosis": "08/07/2026",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-28T07:01:03",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:01:06",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "033080193-5",
@@ -245031,19 +245151,19 @@
       "renspa_origen": "03.014.3.00015/0K-2026",
       "renspa_destino": "18.003.0.04100/CY",
       "tipo": "REF-EST",
-      "estado": "VIGENTE",
+      "estado": "CERRADO",
       "fecha_emision": "26/11/2026",
       "fecha_carga": "27/11/2026",
       "fecha_vencimiento": "01/12/2026",
-      "fecha_arribo": "-",
+      "fecha_arribo": "28/11/2026",
       "autogestion": "SI",
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada UE C. 481",
-      "estado_detalle": "VIGENTE",
+      "estado_detalle": "CERRADO",
       "consignatario_nombre": "DARWASH S A (30-51163433-0)",
       "usuario_faena_nombre": "",
       "destino_es_frigorifico": false,
@@ -245058,53 +245178,53 @@
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 30,
-          "recibidos": 0
+          "recibidos": 30
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 8,
-          "recibidos": 0
+          "recibidos": 8
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 1,
-          "recibidos": 0
+          "recibidos": 1
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 17,
-          "recibidos": 0
+          "recibidos": 16
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 16,
-          "recibidos": 0
+          "recibidos": 16
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 1,
-          "recibidos": 0
+          "recibidos": 1
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 2,
-          "recibidos": 0
+          "recibidos": 2
         },
         {
           "especie": "Bovinos",
           "categoria": "Novillo",
           "despachados": 5,
-          "recibidos": 0
+          "recibidos": 5
         }
       ],
       "total_despachados": 80,
-      "total_recibidos": 0,
+      "total_recibidos": 79,
       "nro_tri": null,
       "nro_guia": "3394985",
       "nro_certificado_faena": null,
@@ -245112,8 +245232,10 @@
       "fecha_anteultima_aftosa": "FS 14/11/2025",
       "fecha_ultima_brucelosis": "06/03/2013",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-11-27T07:00:57",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:01:06",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "033080181-6",
@@ -245138,7 +245260,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Invernada UE C. 481",
       "estado_detalle": "VIGENTE",
@@ -245206,7 +245328,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "REF - EST",
       "motivo_detalle": "Reproducción",
       "estado_detalle": "VIGENTE",
@@ -245262,7 +245384,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VIGENTE",
@@ -245318,7 +245440,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VIGENTE",
@@ -245374,7 +245496,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "VIGENTE",
@@ -245430,7 +245552,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - EST",
       "motivo_detalle": "Invernada",
       "estado_detalle": "ANULADO",
@@ -245477,19 +245599,19 @@
       "renspa_origen": "03.014.3.00203/00",
       "renspa_destino": "18.003.0.04100/CY",
       "tipo": "EST-EST",
-      "estado": "VENCIDO",
+      "estado": "CERRADO",
       "fecha_emision": "28/11/2026",
       "fecha_carga": "28/11/2026",
       "fecha_vencimiento": "30/11/2026",
-      "fecha_arribo": "-",
+      "fecha_arribo": "28/11/2026",
       "autogestion": "SI",
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - EST",
       "motivo_detalle": "Invernada UE C. 481",
-      "estado_detalle": "VENCIDO",
+      "estado_detalle": "CERRADO",
       "consignatario_nombre": "DARWASH S A (30-51163433-0)",
       "usuario_faena_nombre": "",
       "destino_es_frigorifico": false,
@@ -245504,11 +245626,11 @@
           "especie": "Bovinos",
           "categoria": "Novillito",
           "despachados": 77,
-          "recibidos": 0
+          "recibidos": 77
         }
       ],
       "total_despachados": 77,
-      "total_recibidos": 0,
+      "total_recibidos": 77,
       "nro_tri": "005189014",
       "nro_guia": "3397039",
       "nro_certificado_faena": null,
@@ -245516,8 +245638,10 @@
       "fecha_anteultima_aftosa": "FS 21/10/2025",
       "fecha_ultima_brucelosis": "24/03/2021",
       "detalle_cargado": true,
-      "detalle_actualizado_ts": "2026-12-01T08:47:12",
-      "consignataria_origen": "cuit"
+      "detalle_actualizado_ts": "2026-12-01T16:01:05",
+      "consignataria_origen": "cuit",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true
     },
     {
       "nro_dte": "033090992-7",
@@ -245542,7 +245666,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -245606,7 +245730,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "VIGENTE",
@@ -245662,7 +245786,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "VIGENTE",
@@ -245718,7 +245842,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "VIGENTE",
@@ -245774,7 +245898,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "VIGENTE",
@@ -245836,7 +245960,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "VIGENTE",
@@ -245892,7 +246016,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "VIGENTE",
@@ -245948,7 +246072,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -246006,7 +246130,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena",
       "estado_detalle": "CERRADO",
@@ -246064,7 +246188,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:48:49",
+      "ts_scrape": "2026-12-01T16:07:25",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena UE - NO HILTON",
       "estado_detalle": "VIGENTE",
@@ -246120,7 +246244,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena UE - NO HILTON",
       "estado_detalle": "VIGENTE",
@@ -246176,7 +246300,7 @@
       "categoria": "-",
       "enviado": 1,
       "recibido": 0,
-      "ts_scrape": "2026-12-01T09:39:46",
+      "ts_scrape": "2026-12-01T16:00:59",
       "tipo_movimiento_detalle": "EST - FRI",
       "motivo_detalle": "Faena UE - NO HILTON",
       "estado_detalle": "VIGENTE",
@@ -246207,6 +246331,302 @@
       "fecha_ultima_brucelosis": "17/04/2026",
       "detalle_cargado": true,
       "detalle_actualizado_ts": "2026-12-01T08:47:05",
+      "consignataria_origen": "cuit"
+    },
+    {
+      "nro_dte": "033107671-6",
+      "codigo": "33040468",
+      "id_movimiento": 33040468,
+      "consignataria": "DARWASH SA",
+      "consignataria_scrape": "DARWASH SA",
+      "tipo_movimiento": "",
+      "emisor_nombre": "LAS TAPERAS DEL OESTE S.A.S.",
+      "emisor_cuit": "30-71862137-9",
+      "receptor_nombre": "FRIMSA S.A.",
+      "receptor_cuit": "33-65323982-9",
+      "renspa_origen": "03.014.3.15647/0U",
+      "renspa_destino": "01.034.0.01043/00",
+      "tipo": "EST-FRI",
+      "estado": "VIGENTE",
+      "fecha_emision": "01/12/2026",
+      "fecha_carga": "01/12/2026",
+      "fecha_vencimiento": "03/12/2026",
+      "fecha_arribo": "-",
+      "autogestion": "SI",
+      "categoria": "-",
+      "enviado": 1,
+      "recibido": 0,
+      "ts_scrape": "2026-12-01T16:00:59",
+      "tipo_movimiento_detalle": "EST - FRI",
+      "motivo_detalle": "Faena UE - NO HILTON",
+      "estado_detalle": "VIGENTE",
+      "consignatario_nombre": "DARWASH S A (30-51163433-0)",
+      "usuario_faena_nombre": "",
+      "destino_es_frigorifico": true,
+      "destino_es_feria": false,
+      "fecha_emision_detalle": "01/12/2026 13:41",
+      "fecha_vencimiento_detalle": "03/12/2026",
+      "fecha_caduca": "10/12/2026",
+      "cantidad_enviados": 49,
+      "categoria_detalle": "Vaca",
+      "animales_detalle": [
+        {
+          "especie": "Bovinos",
+          "categoria": "Vaca",
+          "despachados": 49,
+          "recibidos": 0
+        }
+      ],
+      "total_despachados": 49,
+      "total_recibidos": 0,
+      "nro_tri": "005193639",
+      "nro_guia": "3401878",
+      "nro_certificado_faena": "005193639",
+      "fecha_ultima_aftosa": "FS 21/04/2026",
+      "fecha_anteultima_aftosa": "FS 26/03/2026",
+      "fecha_ultima_brucelosis": "30/09/2026",
+      "detalle_cargado": true,
+      "detalle_actualizado_ts": "2026-12-01T16:01:00",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true,
+      "consignataria_origen": "cuit"
+    },
+    {
+      "nro_dte": "033107219-2",
+      "codigo": "33040017",
+      "id_movimiento": 33040017,
+      "consignataria": "DARWASH SA",
+      "consignataria_scrape": "DARWASH SA",
+      "tipo_movimiento": "",
+      "emisor_nombre": "LAS TAPERAS DEL OESTE S.A.S.",
+      "emisor_cuit": "30-71862137-9",
+      "receptor_nombre": "FRIGORIFICO CORONEL MOLDES S.A.",
+      "receptor_cuit": "30-70846564-6",
+      "renspa_origen": "03.014.3.15647/0U",
+      "renspa_destino": "03.014.0.00172/00",
+      "tipo": "EST-FRI",
+      "estado": "VIGENTE",
+      "fecha_emision": "01/12/2026",
+      "fecha_carga": "01/12/2026",
+      "fecha_vencimiento": "05/12/2026",
+      "fecha_arribo": "-",
+      "autogestion": "SI",
+      "categoria": "-",
+      "enviado": 1,
+      "recibido": 0,
+      "ts_scrape": "2026-12-01T16:00:59",
+      "tipo_movimiento_detalle": "EST - FRI",
+      "motivo_detalle": "Faena",
+      "estado_detalle": "VIGENTE",
+      "consignatario_nombre": "DARWASH S A (30-51163433-0)",
+      "usuario_faena_nombre": "MILLAN S A (33-50385092-9)",
+      "destino_es_frigorifico": true,
+      "destino_es_feria": false,
+      "fecha_emision_detalle": "01/12/2026 12:36",
+      "fecha_vencimiento_detalle": "05/12/2026",
+      "fecha_caduca": "12/12/2026",
+      "cantidad_enviados": 18,
+      "categoria_detalle": "Novillito",
+      "animales_detalle": [
+        {
+          "especie": "Bovinos",
+          "categoria": "Novillito",
+          "despachados": 18,
+          "recibidos": 0
+        }
+      ],
+      "total_despachados": 18,
+      "total_recibidos": 0,
+      "nro_tri": null,
+      "nro_guia": "3401783",
+      "nro_certificado_faena": null,
+      "fecha_ultima_aftosa": "FS 21/04/2026",
+      "fecha_anteultima_aftosa": "FS 26/03/2026",
+      "fecha_ultima_brucelosis": "30/09/2026",
+      "detalle_cargado": true,
+      "detalle_actualizado_ts": "2026-12-01T16:01:01",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true,
+      "consignataria_origen": "cuit"
+    },
+    {
+      "nro_dte": "033105704-5",
+      "codigo": "33038517",
+      "id_movimiento": 33038517,
+      "consignataria": "DARWASH SA",
+      "consignataria_scrape": "DARWASH SA",
+      "tipo_movimiento": "",
+      "emisor_nombre": "LA CAUTIVA S A",
+      "emisor_cuit": "30-58165555-6",
+      "receptor_nombre": "GANADERA SAN RAFAEL S A",
+      "receptor_cuit": "30-67723445-4",
+      "renspa_origen": "03.014.1.00234/00",
+      "renspa_destino": "03.014.3.15513/00",
+      "tipo": "EST-EST",
+      "estado": "EMITIDO",
+      "fecha_emision": "01/12/2026",
+      "fecha_carga": "03/12/2026",
+      "fecha_vencimiento": "05/12/2026",
+      "fecha_arribo": "-",
+      "autogestion": "NO",
+      "categoria": "-",
+      "enviado": 1,
+      "recibido": 0,
+      "ts_scrape": "2026-12-01T16:00:59",
+      "tipo_movimiento_detalle": "EST - EST",
+      "motivo_detalle": "Reproducción UE",
+      "estado_detalle": "EMITIDO",
+      "consignatario_nombre": "DARWASH S A (30-51163433-0)",
+      "usuario_faena_nombre": "",
+      "destino_es_frigorifico": false,
+      "destino_es_feria": false,
+      "fecha_emision_detalle": "01/12/2026 10:46",
+      "fecha_vencimiento_detalle": "05/12/2026",
+      "fecha_caduca": "10/12/2026",
+      "cantidad_enviados": 45,
+      "categoria_detalle": "Vaquillona",
+      "animales_detalle": [
+        {
+          "especie": "Bovinos",
+          "categoria": "Vaquillona",
+          "despachados": 45,
+          "recibidos": 0
+        }
+      ],
+      "total_despachados": 45,
+      "total_recibidos": 0,
+      "nro_tri": null,
+      "nro_guia": "3401436",
+      "nro_certificado_faena": null,
+      "fecha_ultima_aftosa": "FS 16/06/2026",
+      "fecha_anteultima_aftosa": "FS 08/06/2026",
+      "fecha_ultima_brucelosis": "19/03/2026",
+      "detalle_cargado": true,
+      "detalle_actualizado_ts": "2026-12-01T16:01:02",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true,
+      "consignataria_origen": "cuit"
+    },
+    {
+      "nro_dte": "033105626-5",
+      "codigo": "33038439",
+      "id_movimiento": 33038439,
+      "consignataria": "DARWASH SA",
+      "consignataria_scrape": "DARWASH SA",
+      "tipo_movimiento": "",
+      "emisor_nombre": "LA CAUTIVA S A",
+      "emisor_cuit": "30-58165555-6",
+      "receptor_nombre": "GANADERA SAN RAFAEL S A",
+      "receptor_cuit": "30-67723445-4",
+      "renspa_origen": "03.014.1.00234/00",
+      "renspa_destino": "03.014.3.15513/00",
+      "tipo": "EST-EST",
+      "estado": "EMITIDO",
+      "fecha_emision": "01/12/2026",
+      "fecha_carga": "03/12/2026",
+      "fecha_vencimiento": "05/12/2026",
+      "fecha_arribo": "-",
+      "autogestion": "NO",
+      "categoria": "-",
+      "enviado": 1,
+      "recibido": 0,
+      "ts_scrape": "2026-12-01T16:00:59",
+      "tipo_movimiento_detalle": "EST - EST",
+      "motivo_detalle": "Reproducción UE",
+      "estado_detalle": "EMITIDO",
+      "consignatario_nombre": "DARWASH S A (30-51163433-0)",
+      "usuario_faena_nombre": "",
+      "destino_es_frigorifico": false,
+      "destino_es_feria": false,
+      "fecha_emision_detalle": "01/12/2026 10:39",
+      "fecha_vencimiento_detalle": "05/12/2026",
+      "fecha_caduca": "10/12/2026",
+      "cantidad_enviados": 45,
+      "categoria_detalle": "Vaquillona",
+      "animales_detalle": [
+        {
+          "especie": "Bovinos",
+          "categoria": "Vaquillona",
+          "despachados": 45,
+          "recibidos": 0
+        }
+      ],
+      "total_despachados": 45,
+      "total_recibidos": 0,
+      "nro_tri": null,
+      "nro_guia": "3401414",
+      "nro_certificado_faena": null,
+      "fecha_ultima_aftosa": "FS 16/06/2026",
+      "fecha_anteultima_aftosa": "FS 08/06/2026",
+      "fecha_ultima_brucelosis": "19/03/2026",
+      "detalle_cargado": true,
+      "detalle_actualizado_ts": "2026-12-01T16:01:03",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true,
+      "consignataria_origen": "cuit"
+    },
+    {
+      "nro_dte": "033105319-8",
+      "codigo": "33038135",
+      "id_movimiento": 33038135,
+      "consignataria": "UT DW-FERNANDEZ",
+      "consignataria_scrape": "BULLTRADE",
+      "tipo_movimiento": "",
+      "emisor_nombre": "LA JUANITA DE GASTON Y FEDERICO VON WERNICH",
+      "emisor_cuit": "30-66643861-9",
+      "receptor_nombre": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA",
+      "receptor_cuit": "30-54808315-6",
+      "renspa_origen": "01.019.0.00058/01",
+      "renspa_destino": "01.074.0.00041/00",
+      "tipo": "EST-FRI",
+      "estado": "EMITIDO",
+      "fecha_emision": "01/12/2026",
+      "fecha_carga": "02/12/2026",
+      "fecha_vencimiento": "06/12/2026",
+      "fecha_arribo": "-",
+      "autogestion": "SI",
+      "categoria": "-",
+      "enviado": 1,
+      "recibido": 0,
+      "ts_scrape": "2026-12-01T16:07:25",
+      "tipo_movimiento_detalle": "EST - FRI",
+      "motivo_detalle": "Faena",
+      "estado_detalle": "EMITIDO",
+      "consignatario_nombre": "DARWASH S.A. - SILVIO R. FERNANDEZ S.A. U. T. (30-71939525-9)",
+      "usuario_faena_nombre": "",
+      "destino_es_frigorifico": true,
+      "destino_es_feria": false,
+      "fecha_emision_detalle": "01/12/2026 10:18",
+      "fecha_vencimiento_detalle": "06/12/2026",
+      "fecha_caduca": "13/12/2026",
+      "cantidad_enviados": 40,
+      "categoria_detalle": "Novillito",
+      "animales_detalle": [
+        {
+          "especie": "Bovinos",
+          "categoria": "Novillito",
+          "despachados": 39,
+          "recibidos": 0
+        },
+        {
+          "especie": "Bovinos",
+          "categoria": "Vaquillona",
+          "despachados": 1,
+          "recibidos": 0
+        }
+      ],
+      "total_despachados": 40,
+      "total_recibidos": 0,
+      "nro_tri": null,
+      "nro_guia": null,
+      "nro_certificado_faena": null,
+      "fecha_ultima_aftosa": "FS 14/07/2026",
+      "fecha_anteultima_aftosa": "FS 27/04/2026",
+      "fecha_ultima_brucelosis": "05/04/2026",
+      "detalle_cargado": true,
+      "detalle_actualizado_ts": "2026-12-01T16:01:04",
+      "recibidos_key": "cantidadAlCierre",
+      "recibidos_verificado": true,
       "consignataria_origen": "cuit"
     }
   ]
