@@ -872,7 +872,10 @@ function renderDtes(){
     const filtros='<div class="filters-bar">'
       +'<div class="filter-field search"><span class="lbl">Buscar</span><input class="input" id="q" placeholder="N° DTE, productor, CUIT, RENSPA…" value="'+esc(st.q)+'"/></div>'
       +'<div class="filter-field"><span class="lbl">Período (carga)</span><select class="select" id="d-periodo">'+PERIODOS.map(([v,l])=>'<option value="'+v+'" '+(st.periodo===v?'selected':'')+'>'+l+'</option>').join('')+'</select>'
-        +(st.periodo==='custom'?'<div class="date-pair"><input type="date" class="input" id="d-desde" value="'+esc(st.fechaDesde)+'" title="Desde"/><input type="date" class="input" id="d-hasta" value="'+esc(st.fechaHasta)+'" title="Hasta"/></div>':'')+'</div>'
+      +'</div>'
+      +(st.periodo==='custom'?'<div class="filter-field date-range"><span class="lbl">Desde · Hasta</span><div class="date-pair">'
+        +'<input type="date" class="input" id="d-desde" min="2000-01-01" max="'+esc(st.fechaHasta||'2099-12-31')+'" value="'+esc(st.fechaDesde)+'" title="Desde"/>'
+        +'<input type="date" class="input" id="d-hasta" min="'+esc(st.fechaDesde||'2000-01-01')+'" max="2099-12-31" value="'+esc(st.fechaHasta)+'" title="Hasta"/></div></div>':'')
       +'<div class="filter-field"><span class="lbl">Consignataria</span><select class="select" id="cons"><option value="todas">Todas</option>'+consOpts.map(v=>'<option '+(v===st.cons?'selected':'')+' value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select></div>'
       +'<div class="filter-field"><span class="lbl">Estado</span><select class="select" id="est"><option value="todos">Todos</option>'+estOpts.map(v=>'<option '+(v===st.est?'selected':'')+' value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select></div>'
       +'<div class="filter-actions">'
@@ -914,8 +917,11 @@ function renderDtes(){
     $('#cons').onchange=e=>{st.cons=e.target.value;st.limite=300;draw();};
     $('#est').onchange=e=>{st.est=e.target.value;st.limite=300;draw();};
     $('#d-periodo').onchange=e=>{st.periodo=e.target.value;st.limite=300;draw();};
-    const dd=$('#d-desde'); if(dd) dd.onchange=e=>{st.fechaDesde=e.target.value;draw();};
-    const dh=$('#d-hasta'); if(dh) dh.onchange=e=>{st.fechaHasta=e.target.value;draw();};
+    // El input date dispara change con cada dígito del año (0002, 0020, 0202…): si redibujamos ahí,
+    // se pierde lo que se está tipeando y queda un año tipo 0019. Sólo aplicamos fechas vacías o con año razonable.
+    const fechaOk=v=>!v||(/^(\d{4})-\d{2}-\d{2}$/.test(v)&&+v.slice(0,4)>=2000&&+v.slice(0,4)<=2099);
+    const dd=$('#d-desde'); if(dd) dd.onchange=e=>{const v=e.target.value; if(!fechaOk(v)||v===st.fechaDesde) return; st.fechaDesde=v;st.limite=300;draw();};
+    const dh=$('#d-hasta'); if(dh) dh.onchange=e=>{const v=e.target.value; if(!fechaOk(v)||v===st.fechaHasta) return; st.fechaHasta=v;st.limite=300;draw();};
     const clr=()=>{st=Object.assign({},ini);draw();};
     $('#d-clear').onclick=clr; wrap.querySelectorAll('.js-clear').forEach(b=>b.onclick=clr);
     $('#d-export').onclick=()=>exportDtes(rows);
