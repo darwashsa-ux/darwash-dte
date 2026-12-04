@@ -368,3 +368,12 @@
 .ev-warn .ev-warn-txt { flex: 1; }
 .ev-warn .btn { background: var(--surface); }
 .vfna-tag { display: inline-block; margin-left: 2px; font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: .8px; color: var(--red); border: 1px solid rgba(214,59,71,.45); background: var(--red-soft); border-radius: 3px; padding: 1px 4px; vertical-align: 1px; }
+
+/* ===== Período personalizado: el rango desde/hasta va en su propio campo de la barra
+   (antes vivía adentro del campo Período, de 140px, y se pisaba con Consignataria/Estado) ===== */
+.filters-bar .filter-field.date-range { flex: 0 1 300px; min-width: 260px; }
+.filters-bar .date-pair { display: flex; gap: 6px; margin-top: 0; }
+.filters-bar .date-pair .input { flex: 1 1 0; min-width: 0; }
+@media (max-width: 720px) {
+  .filters-bar .filter-field.date-range { flex: 1 1 100%; min-width: 0; }
+}
