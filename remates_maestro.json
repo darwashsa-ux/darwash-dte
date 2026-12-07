@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-06T20:07:31.442864",
+      "fecha_extraccion": "2026-12-07T10:38:30.654208",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -94580,10 +94580,6 @@
           "enviado": 142,
           "recibido": 142
         },
-        "Carnero": {
-          "enviado": 2,
-          "recibido": 2
-        },
         "Cordero/a": {
           "enviado": 33,
           "recibido": 30
@@ -94591,6 +94587,10 @@
         "Borrego/a": {
           "enviado": 11,
           "recibido": 11
+        },
+        "Carnero": {
+          "enviado": 2,
+          "recibido": 2
         }
       },
       "filas": [
@@ -109440,7 +109440,7 @@
     },
     {
       "codigo": "01.019.0.00001/0B-2026",
-      "fecha_extraccion": "2026-12-06T20:07:30.334264",
+      "fecha_extraccion": "2026-12-07T10:38:29.153658",
       "info": {
         "Inicio": "19/11/2026",
         "Fin": "24/11/2026",
@@ -116448,7 +116448,7 @@
     },
     {
       "codigo": "03.014.3.00015/0K-2026",
-      "fecha_extraccion": "2026-12-06T20:07:29.286210",
+      "fecha_extraccion": "2026-12-07T10:38:28.047360",
       "info": {
         "Inicio": "25/11/2026",
         "Fin": "26/11/2026",
@@ -119787,7 +119787,7 @@
     },
     {
       "codigo": "03.014.3.00015/0L-2026",
-      "fecha_extraccion": "2026-12-06T20:07:28.190108",
+      "fecha_extraccion": "2026-12-07T10:38:26.807677",
       "info": {
         "Inicio": "09/12/2026",
         "Fin": "10/12/2026",
@@ -119796,10 +119796,10 @@
         "Apto China": "",
         "Predio ferial": "DARWASH S A"
       },
-      "total_dtes": 37,
+      "total_dtes": 38,
       "total_dtes_salida": 0,
-      "total_filas": 43,
-      "total_animales": 2058,
+      "total_filas": 45,
+      "total_animales": 2062,
       "totales_categoria": {},
       "filas": [
         {
@@ -120186,8 +120186,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "11/06/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 63,
+          "categoria": "Novillo",
+          "enviado": 25,
           "recibido": 0,
           "emisor_nombre": "MUNICIPALIDAD DEL PUEBLO RANQUEL",
           "emisor_cuit": "30-71110153-1",
@@ -120208,8 +120208,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "11/06/26",
           "especie": "Bovinos",
-          "categoria": "Novillo",
-          "enviado": 25,
+          "categoria": "Vaquillona",
+          "enviado": 63,
           "recibido": 0,
           "emisor_nombre": "MUNICIPALIDAD DEL PUEBLO RANQUEL",
           "emisor_cuit": "30-71110153-1",
@@ -120274,8 +120274,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "11/06/26",
           "especie": "Bovinos",
-          "categoria": "Novillito",
-          "enviado": 34,
+          "categoria": "Vaquillona",
+          "enviado": 11,
           "recibido": 0,
           "emisor_nombre": "ROCHA TOMAS HECTOR",
           "emisor_cuit": "20-06078655-1",
@@ -120296,8 +120296,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "11/06/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 11,
+          "categoria": "Novillito",
+          "enviado": 34,
           "recibido": 0,
           "emisor_nombre": "ROCHA TOMAS HECTOR",
           "emisor_cuit": "20-06078655-1",
@@ -120604,8 +120604,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "26/05/26",
           "especie": "Bovinos",
-          "categoria": "Novillo",
-          "enviado": 8,
+          "categoria": "Vaquillona",
+          "enviado": 6,
           "recibido": 0,
           "emisor_nombre": "ROSSI OSCAR ALFREDO",
           "emisor_cuit": "20-13484887-2",
@@ -120626,8 +120626,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "26/05/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 6,
+          "categoria": "Novillo",
+          "enviado": 8,
           "recibido": 0,
           "emisor_nombre": "ROSSI OSCAR ALFREDO",
           "emisor_cuit": "20-13484887-2",
@@ -120648,8 +120648,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "16/07/26",
           "especie": "Bovinos",
-          "categoria": "Novillito",
-          "enviado": 27,
+          "categoria": "Vaquillona",
+          "enviado": 20,
           "recibido": 0,
           "emisor_nombre": "LAS TRES T S A",
           "emisor_cuit": "33-70889220-9",
@@ -120670,8 +120670,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "16/07/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 20,
+          "categoria": "Novillito",
+          "enviado": 27,
           "recibido": 0,
           "emisor_nombre": "LAS TRES T S A",
           "emisor_cuit": "33-70889220-9",
@@ -120714,8 +120714,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "30/06/26",
           "especie": "Bovinos",
-          "categoria": "Novillo",
-          "enviado": 5,
+          "categoria": "Vaca",
+          "enviado": 9,
           "recibido": 0,
           "emisor_nombre": "ARMANDO HUGO",
           "emisor_cuit": "20-11049261-9",
@@ -120736,11 +120736,55 @@
           "apto_china": "SI",
           "fecha_aftosa": "30/06/26",
           "especie": "Bovinos",
-          "categoria": "Vaca",
-          "enviado": 9,
+          "categoria": "Novillo",
+          "enviado": 5,
           "recibido": 0,
           "emisor_nombre": "ARMANDO HUGO",
           "emisor_cuit": "20-11049261-9",
+          "receptor_nombre": "DARWASH S A",
+          "receptor_cuit": "30-51163433-0",
+          "usuario_faena_nombre": "",
+          "destino_es_frigorifico": false,
+          "destino_es_feria": true,
+          "comprador": ""
+        },
+        {
+          "tipo_movimiento": "ENTRADA",
+          "documento": "033142895-7",
+          "origen": "03.014.3.00368/00",
+          "motivo": "Invernada",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "08/12/2026",
+          "apto_china": "NO",
+          "fecha_aftosa": "27/06/26",
+          "especie": "Bovinos",
+          "categoria": "Vaquillona",
+          "enviado": 3,
+          "recibido": 0,
+          "emisor_nombre": "SOLA NORA MABEL",
+          "emisor_cuit": "23-23213727-4",
+          "receptor_nombre": "DARWASH S A",
+          "receptor_cuit": "30-51163433-0",
+          "usuario_faena_nombre": "",
+          "destino_es_frigorifico": false,
+          "destino_es_feria": true,
+          "comprador": ""
+        },
+        {
+          "tipo_movimiento": "ENTRADA",
+          "documento": "033142895-7",
+          "origen": "03.014.3.00368/00",
+          "motivo": "Invernada",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "08/12/2026",
+          "apto_china": "NO",
+          "fecha_aftosa": "27/06/26",
+          "especie": "Bovinos",
+          "categoria": "Vaca",
+          "enviado": 1,
+          "recibido": 0,
+          "emisor_nombre": "SOLA NORA MABEL",
+          "emisor_cuit": "23-23213727-4",
           "receptor_nombre": "DARWASH S A",
           "receptor_cuit": "30-51163433-0",
           "usuario_faena_nombre": "",
@@ -120760,5 +120804,5 @@
       ]
     }
   ],
-  "fecha_extraccion": "2026-12-06T20:07:28.190108"
+  "fecha_extraccion": "2026-12-07T10:38:26.807677"
 }
