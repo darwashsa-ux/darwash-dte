@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-08T00:11:44.309341",
+      "fecha_extraccion": "2026-12-08T01:39:12.771828",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -94580,13 +94580,13 @@
           "enviado": 142,
           "recibido": 142
         },
-        "Cordero/a": {
-          "enviado": 33,
-          "recibido": 30
-        },
         "Carnero": {
           "enviado": 2,
           "recibido": 2
+        },
+        "Cordero/a": {
+          "enviado": 33,
+          "recibido": 30
         },
         "Borrego/a": {
           "enviado": 11,
@@ -109440,7 +109440,7 @@
     },
     {
       "codigo": "01.019.0.00001/0B-2026",
-      "fecha_extraccion": "2026-12-08T00:11:42.426428",
+      "fecha_extraccion": "2026-12-08T01:39:11.481885",
       "info": {
         "Inicio": "19/11/2026",
         "Fin": "24/11/2026",
@@ -116448,7 +116448,7 @@
     },
     {
       "codigo": "03.014.3.00015/0K-2026",
-      "fecha_extraccion": "2026-12-08T00:11:41.183279",
+      "fecha_extraccion": "2026-12-08T01:39:10.471723",
       "info": {
         "Inicio": "25/11/2026",
         "Fin": "26/11/2026",
@@ -119787,7 +119787,7 @@
     },
     {
       "codigo": "03.014.3.00015/0L-2026",
-      "fecha_extraccion": "2026-12-08T00:11:40.017931",
+      "fecha_extraccion": "2026-12-08T01:39:09.247375",
       "info": {
         "Inicio": "09/12/2026",
         "Fin": "10/12/2026",
@@ -119796,10 +119796,10 @@
         "Apto China": "",
         "Predio ferial": "DARWASH S A"
       },
-      "total_dtes": 55,
+      "total_dtes": 56,
       "total_dtes_salida": 0,
-      "total_filas": 78,
-      "total_animales": 2301,
+      "total_filas": 79,
+      "total_animales": 2303,
       "totales_categoria": {},
       "filas": [
         {
@@ -120824,8 +120824,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "16/06/26",
           "especie": "Bovinos",
-          "categoria": "Vaca",
-          "enviado": 10,
+          "categoria": "Ternera",
+          "enviado": 27,
           "recibido": 0,
           "emisor_nombre": "AGRO RATTO S.A.S.",
           "emisor_cuit": "30-71837125-9",
@@ -120846,8 +120846,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "16/06/26",
           "especie": "Bovinos",
-          "categoria": "Ternera",
-          "enviado": 27,
+          "categoria": "Vaca",
+          "enviado": 10,
           "recibido": 0,
           "emisor_nombre": "AGRO RATTO S.A.S.",
           "emisor_cuit": "30-71837125-9",
@@ -121066,8 +121066,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "06/07/26",
           "especie": "Bovinos",
-          "categoria": "Vaca",
-          "enviado": 6,
+          "categoria": "Vaquillona",
+          "enviado": 1,
           "recibido": 0,
           "emisor_nombre": "ALVAREZ VICTOR CLEVER",
           "emisor_cuit": "20-06649134-0",
@@ -121088,8 +121088,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "06/07/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 1,
+          "categoria": "Vaca",
+          "enviado": 6,
           "recibido": 0,
           "emisor_nombre": "ALVAREZ VICTOR CLEVER",
           "emisor_cuit": "20-06649134-0",
@@ -121242,8 +121242,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "22/06/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 1,
+          "categoria": "Toro",
+          "enviado": 2,
           "recibido": 0,
           "emisor_nombre": "BRIDGER ANALI LUCIA",
           "emisor_cuit": "27-16629857-7",
@@ -121264,8 +121264,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "22/06/26",
           "especie": "Bovinos",
-          "categoria": "Toro",
-          "enviado": 2,
+          "categoria": "Vaquillona",
+          "enviado": 1,
           "recibido": 0,
           "emisor_nombre": "BRIDGER ANALI LUCIA",
           "emisor_cuit": "27-16629857-7",
@@ -121308,8 +121308,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "22/06/26",
           "especie": "Bovinos",
-          "categoria": "Torito/MEJ",
-          "enviado": 1,
+          "categoria": "Vaca",
+          "enviado": 3,
           "recibido": 0,
           "emisor_nombre": "BRIDGER ANALI LUCIA",
           "emisor_cuit": "27-16629857-7",
@@ -121330,8 +121330,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "22/06/26",
           "especie": "Bovinos",
-          "categoria": "Vaca",
-          "enviado": 3,
+          "categoria": "Torito/MEJ",
+          "enviado": 1,
           "recibido": 0,
           "emisor_nombre": "BRIDGER ANALI LUCIA",
           "emisor_cuit": "27-16629857-7",
@@ -121462,8 +121462,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "02/07/26",
           "especie": "Bovinos",
-          "categoria": "Novillo",
-          "enviado": 10,
+          "categoria": "Vaquillona",
+          "enviado": 12,
           "recibido": 0,
           "emisor_nombre": "VARGAS ALONSO",
           "emisor_cuit": "20-08578148-1",
@@ -121484,8 +121484,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "02/07/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 12,
+          "categoria": "Novillo",
+          "enviado": 10,
           "recibido": 0,
           "emisor_nombre": "VARGAS ALONSO",
           "emisor_cuit": "20-08578148-1",
@@ -121517,6 +121517,28 @@
           "destino_es_frigorifico": false,
           "destino_es_feria": true,
           "comprador": ""
+        },
+        {
+          "tipo_movimiento": "ENTRADA",
+          "documento": "033146606-9",
+          "origen": "03.014.3.12362/00",
+          "motivo": "Invernada",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "08/12/2026",
+          "apto_china": "SI",
+          "fecha_aftosa": "01/07/26",
+          "especie": "Bovinos",
+          "categoria": "Vaca",
+          "enviado": 2,
+          "recibido": 0,
+          "emisor_nombre": "",
+          "emisor_cuit": "",
+          "receptor_nombre": "",
+          "receptor_cuit": "",
+          "usuario_faena_nombre": "",
+          "destino_es_frigorifico": false,
+          "destino_es_feria": false,
+          "comprador": ""
         }
       ],
       "compartido": false,
@@ -121530,5 +121552,5 @@
       ]
     }
   ],
-  "fecha_extraccion": "2026-12-08T00:11:40.017931"
+  "fecha_extraccion": "2026-12-08T01:39:09.247375"
 }
