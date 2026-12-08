@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-08T07:08:41.472124",
+      "fecha_extraccion": "2026-12-08T08:38:40.156400",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -109440,7 +109440,7 @@
     },
     {
       "codigo": "01.019.0.00001/0B-2026",
-      "fecha_extraccion": "2026-12-08T07:08:39.805102",
+      "fecha_extraccion": "2026-12-08T08:38:38.515335",
       "info": {
         "Inicio": "19/11/2026",
         "Fin": "24/11/2026",
@@ -116448,7 +116448,7 @@
     },
     {
       "codigo": "03.014.3.00015/0K-2026",
-      "fecha_extraccion": "2026-12-08T07:08:38.338769",
+      "fecha_extraccion": "2026-12-08T08:38:37.151631",
       "info": {
         "Inicio": "25/11/2026",
         "Fin": "26/11/2026",
@@ -119787,7 +119787,7 @@
     },
     {
       "codigo": "03.014.3.00015/0L-2026",
-      "fecha_extraccion": "2026-12-08T07:08:36.892184",
+      "fecha_extraccion": "2026-12-08T08:38:35.866758",
       "info": {
         "Inicio": "09/12/2026",
         "Fin": "10/12/2026",
@@ -119796,10 +119796,10 @@
         "Apto China": "",
         "Predio ferial": "DARWASH S A"
       },
-      "total_dtes": 57,
+      "total_dtes": 58,
       "total_dtes_salida": 0,
-      "total_filas": 80,
-      "total_animales": 2325,
+      "total_filas": 81,
+      "total_animales": 2332,
       "totales_categoria": {},
       "filas": [
         {
@@ -121132,8 +121132,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "27/06/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 3,
+          "categoria": "Novillito",
+          "enviado": 7,
           "recibido": 0,
           "emisor_nombre": "MARCHISIO PEDRO SEBASTIAN",
           "emisor_cuit": "20-30967498-8",
@@ -121154,8 +121154,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "27/06/26",
           "especie": "Bovinos",
-          "categoria": "Novillito",
-          "enviado": 7,
+          "categoria": "Vaquillona",
+          "enviado": 3,
           "recibido": 0,
           "emisor_nombre": "MARCHISIO PEDRO SEBASTIAN",
           "emisor_cuit": "20-30967498-8",
@@ -121242,8 +121242,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "22/06/26",
           "especie": "Bovinos",
-          "categoria": "Novillito",
-          "enviado": 7,
+          "categoria": "Torito/MEJ",
+          "enviado": 1,
           "recibido": 0,
           "emisor_nombre": "BRIDGER ANALI LUCIA",
           "emisor_cuit": "27-16629857-7",
@@ -121286,8 +121286,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "22/06/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 1,
+          "categoria": "Novillito",
+          "enviado": 7,
           "recibido": 0,
           "emisor_nombre": "BRIDGER ANALI LUCIA",
           "emisor_cuit": "27-16629857-7",
@@ -121308,7 +121308,7 @@
           "apto_china": "SI",
           "fecha_aftosa": "22/06/26",
           "especie": "Bovinos",
-          "categoria": "Torito/MEJ",
+          "categoria": "Vaquillona",
           "enviado": 1,
           "recibido": 0,
           "emisor_nombre": "BRIDGER ANALI LUCIA",
@@ -121484,7 +121484,7 @@
           "apto_china": "SI",
           "fecha_aftosa": "02/07/26",
           "especie": "Bovinos",
-          "categoria": "Novillo",
+          "categoria": "Vaca",
           "enviado": 10,
           "recibido": 0,
           "emisor_nombre": "VARGAS ALONSO",
@@ -121506,7 +121506,7 @@
           "apto_china": "SI",
           "fecha_aftosa": "02/07/26",
           "especie": "Bovinos",
-          "categoria": "Vaca",
+          "categoria": "Novillo",
           "enviado": 10,
           "recibido": 0,
           "emisor_nombre": "VARGAS ALONSO",
@@ -121561,6 +121561,28 @@
           "destino_es_frigorifico": false,
           "destino_es_feria": true,
           "comprador": ""
+        },
+        {
+          "tipo_movimiento": "ENTRADA",
+          "documento": "033146964-5",
+          "origen": "03.014.3.12071/00",
+          "motivo": "Invernada",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "08/12/2026",
+          "apto_china": "SI",
+          "fecha_aftosa": "24/06/26",
+          "especie": "Bovinos",
+          "categoria": "Vaca",
+          "enviado": 7,
+          "recibido": 0,
+          "emisor_nombre": "",
+          "emisor_cuit": "",
+          "receptor_nombre": "",
+          "receptor_cuit": "",
+          "usuario_faena_nombre": "",
+          "destino_es_frigorifico": false,
+          "destino_es_feria": false,
+          "comprador": ""
         }
       ],
       "compartido": false,
@@ -121574,5 +121596,5 @@
       ]
     }
   ],
-  "fecha_extraccion": "2026-12-08T07:08:36.892184"
+  "fecha_extraccion": "2026-12-08T08:38:35.866758"
 }
