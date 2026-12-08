@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-08T01:39:12.771828",
+      "fecha_extraccion": "2026-12-08T07:08:41.472124",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -94568,25 +94568,25 @@
           "enviado": 61,
           "recibido": 59
         },
-        "Toro": {
-          "enviado": 46,
-          "recibido": 43
+        "Novillo": {
+          "enviado": 142,
+          "recibido": 142
         },
         "Novillito": {
           "enviado": 225,
           "recibido": 225
         },
-        "Novillo": {
-          "enviado": 142,
-          "recibido": 142
-        },
-        "Carnero": {
-          "enviado": 2,
-          "recibido": 2
+        "Toro": {
+          "enviado": 46,
+          "recibido": 43
         },
         "Cordero/a": {
           "enviado": 33,
           "recibido": 30
+        },
+        "Carnero": {
+          "enviado": 2,
+          "recibido": 2
         },
         "Borrego/a": {
           "enviado": 11,
@@ -109440,7 +109440,7 @@
     },
     {
       "codigo": "01.019.0.00001/0B-2026",
-      "fecha_extraccion": "2026-12-08T01:39:11.481885",
+      "fecha_extraccion": "2026-12-08T07:08:39.805102",
       "info": {
         "Inicio": "19/11/2026",
         "Fin": "24/11/2026",
@@ -116448,7 +116448,7 @@
     },
     {
       "codigo": "03.014.3.00015/0K-2026",
-      "fecha_extraccion": "2026-12-08T01:39:10.471723",
+      "fecha_extraccion": "2026-12-08T07:08:38.338769",
       "info": {
         "Inicio": "25/11/2026",
         "Fin": "26/11/2026",
@@ -119787,7 +119787,7 @@
     },
     {
       "codigo": "03.014.3.00015/0L-2026",
-      "fecha_extraccion": "2026-12-08T01:39:09.247375",
+      "fecha_extraccion": "2026-12-08T07:08:36.892184",
       "info": {
         "Inicio": "09/12/2026",
         "Fin": "10/12/2026",
@@ -119796,10 +119796,10 @@
         "Apto China": "",
         "Predio ferial": "DARWASH S A"
       },
-      "total_dtes": 56,
+      "total_dtes": 57,
       "total_dtes_salida": 0,
-      "total_filas": 79,
-      "total_animales": 2303,
+      "total_filas": 80,
+      "total_animales": 2325,
       "totales_categoria": {},
       "filas": [
         {
@@ -121066,8 +121066,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "06/07/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 1,
+          "categoria": "Vaca",
+          "enviado": 6,
           "recibido": 0,
           "emisor_nombre": "ALVAREZ VICTOR CLEVER",
           "emisor_cuit": "20-06649134-0",
@@ -121088,8 +121088,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "06/07/26",
           "especie": "Bovinos",
-          "categoria": "Vaca",
-          "enviado": 6,
+          "categoria": "Vaquillona",
+          "enviado": 1,
           "recibido": 0,
           "emisor_nombre": "ALVAREZ VICTOR CLEVER",
           "emisor_cuit": "20-06649134-0",
@@ -121242,6 +121242,28 @@
           "apto_china": "SI",
           "fecha_aftosa": "22/06/26",
           "especie": "Bovinos",
+          "categoria": "Novillito",
+          "enviado": 7,
+          "recibido": 0,
+          "emisor_nombre": "BRIDGER ANALI LUCIA",
+          "emisor_cuit": "27-16629857-7",
+          "receptor_nombre": "DARWASH S A",
+          "receptor_cuit": "30-51163433-0",
+          "usuario_faena_nombre": "",
+          "destino_es_frigorifico": false,
+          "destino_es_feria": true,
+          "comprador": ""
+        },
+        {
+          "tipo_movimiento": "ENTRADA",
+          "documento": "033145636-5",
+          "origen": "20.006.1.00388/00",
+          "motivo": "Invernada",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "08/12/2026",
+          "apto_china": "SI",
+          "fecha_aftosa": "22/06/26",
+          "especie": "Bovinos",
           "categoria": "Toro",
           "enviado": 2,
           "recibido": 0,
@@ -121286,8 +121308,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "22/06/26",
           "especie": "Bovinos",
-          "categoria": "Novillito",
-          "enviado": 7,
+          "categoria": "Torito/MEJ",
+          "enviado": 1,
           "recibido": 0,
           "emisor_nombre": "BRIDGER ANALI LUCIA",
           "emisor_cuit": "27-16629857-7",
@@ -121322,28 +121344,6 @@
         },
         {
           "tipo_movimiento": "ENTRADA",
-          "documento": "033145636-5",
-          "origen": "20.006.1.00388/00",
-          "motivo": "Invernada",
-          "estado": "EMITIDO",
-          "fecha_movimiento": "08/12/2026",
-          "apto_china": "SI",
-          "fecha_aftosa": "22/06/26",
-          "especie": "Bovinos",
-          "categoria": "Torito/MEJ",
-          "enviado": 1,
-          "recibido": 0,
-          "emisor_nombre": "BRIDGER ANALI LUCIA",
-          "emisor_cuit": "27-16629857-7",
-          "receptor_nombre": "DARWASH S A",
-          "receptor_cuit": "30-51163433-0",
-          "usuario_faena_nombre": "",
-          "destino_es_frigorifico": false,
-          "destino_es_feria": true,
-          "comprador": ""
-        },
-        {
-          "tipo_movimiento": "ENTRADA",
           "documento": "033145961-5",
           "origen": "03.014.3.12040/00",
           "motivo": "Invernada",
@@ -121352,8 +121352,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "23/06/26",
           "especie": "Bovinos",
-          "categoria": "Ternero",
-          "enviado": 5,
+          "categoria": "Ternera",
+          "enviado": 8,
           "recibido": 0,
           "emisor_nombre": "SUCESION DE ECHEVERRIA FRANCISCO",
           "emisor_cuit": "23-06636523-9",
@@ -121374,8 +121374,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "23/06/26",
           "especie": "Bovinos",
-          "categoria": "Ternera",
-          "enviado": 8,
+          "categoria": "Ternero",
+          "enviado": 5,
           "recibido": 0,
           "emisor_nombre": "SUCESION DE ECHEVERRIA FRANCISCO",
           "emisor_cuit": "23-06636523-9",
@@ -121531,13 +121531,35 @@
           "categoria": "Vaca",
           "enviado": 2,
           "recibido": 0,
-          "emisor_nombre": "",
-          "emisor_cuit": "",
-          "receptor_nombre": "",
-          "receptor_cuit": "",
+          "emisor_nombre": "ALBED S. A.",
+          "emisor_cuit": "30-70770009-9",
+          "receptor_nombre": "DARWASH S A",
+          "receptor_cuit": "30-51163433-0",
           "usuario_faena_nombre": "",
           "destino_es_frigorifico": false,
-          "destino_es_feria": false,
+          "destino_es_feria": true,
+          "comprador": ""
+        },
+        {
+          "tipo_movimiento": "ENTRADA",
+          "documento": "033146637-9",
+          "origen": "12.016.0.00050/01",
+          "motivo": "Invernada",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "08/12/2026",
+          "apto_china": "NO",
+          "fecha_aftosa": "23/05/26",
+          "especie": "Bovinos",
+          "categoria": "Vaca",
+          "enviado": 22,
+          "recibido": 0,
+          "emisor_nombre": "PORRAS BAEZA RODRIGO FERNANDO",
+          "emisor_cuit": "20-26838471-6",
+          "receptor_nombre": "DARWASH S A",
+          "receptor_cuit": "30-51163433-0",
+          "usuario_faena_nombre": "",
+          "destino_es_frigorifico": false,
+          "destino_es_feria": true,
           "comprador": ""
         }
       ],
@@ -121552,5 +121574,5 @@
       ]
     }
   ],
-  "fecha_extraccion": "2026-12-08T01:39:09.247375"
+  "fecha_extraccion": "2026-12-08T07:08:36.892184"
 }
