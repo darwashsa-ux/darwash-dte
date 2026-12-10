@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-10T13:34:23.914503",
+      "fecha_extraccion": "2026-12-10T15:04:22.976743",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -94568,25 +94568,25 @@
           "enviado": 61,
           "recibido": 59
         },
-        "Toro": {
-          "enviado": 46,
-          "recibido": 43
+        "Novillo": {
+          "enviado": 142,
+          "recibido": 142
         },
         "Novillito": {
           "enviado": 225,
           "recibido": 225
         },
-        "Novillo": {
-          "enviado": 142,
-          "recibido": 142
-        },
-        "Cordero/a": {
-          "enviado": 33,
-          "recibido": 30
+        "Toro": {
+          "enviado": 46,
+          "recibido": 43
         },
         "Carnero": {
           "enviado": 2,
           "recibido": 2
+        },
+        "Cordero/a": {
+          "enviado": 33,
+          "recibido": 30
         },
         "Borrego/a": {
           "enviado": 11,
@@ -119787,7 +119787,7 @@
     },
     {
       "codigo": "03.014.3.00015/0L-2026",
-      "fecha_extraccion": "2026-12-10T13:34:22.094805",
+      "fecha_extraccion": "2026-12-10T15:04:21.651521",
       "info": {
         "Inicio": "09/12/2026",
         "Fin": "10/12/2026",
@@ -119797,8 +119797,8 @@
         "Predio ferial": "DARWASH S A"
       },
       "total_dtes": 94,
-      "total_dtes_salida": 23,
-      "total_filas": 158,
+      "total_dtes_salida": 24,
+      "total_filas": 159,
       "total_animales": 3738,
       "totales_categoria": {
         "Vaquillona": {
@@ -119819,7 +119819,7 @@
         },
         "Novillo": {
           "enviado": 165,
-          "recibido": 0
+          "recibido": 25
         },
         "Toro": {
           "enviado": 10,
@@ -119827,7 +119827,7 @@
         },
         "Novillito": {
           "enviado": 1974,
-          "recibido": 65
+          "recibido": 71
         },
         "Ternera": {
           "enviado": 40,
@@ -122243,8 +122243,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "18/06/26",
           "especie": "Bovinos",
-          "categoria": "Vaca",
-          "enviado": 19,
+          "categoria": "Vaquillona",
+          "enviado": 4,
           "recibido": 0,
           "emisor_nombre": "MINIK S. A.",
           "emisor_cuit": "30-71777592-5",
@@ -122265,8 +122265,8 @@
           "apto_china": "NO",
           "fecha_aftosa": "18/06/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 4,
+          "categoria": "Vaca",
+          "enviado": 19,
           "recibido": 0,
           "emisor_nombre": "MINIK S. A.",
           "emisor_cuit": "30-71777592-5",
@@ -122397,9 +122397,9 @@
           "apto_china": "SI",
           "fecha_aftosa": "24/06/26",
           "especie": "Bovinos",
-          "categoria": "Ternero",
-          "enviado": 2,
-          "recibido": 2,
+          "categoria": "Ternera",
+          "enviado": 5,
+          "recibido": 5,
           "emisor_nombre": "RINAUDO SILVINA MARIA",
           "emisor_cuit": "27-16655867-6",
           "receptor_nombre": "DARWASH S A",
@@ -122419,9 +122419,9 @@
           "apto_china": "SI",
           "fecha_aftosa": "24/06/26",
           "especie": "Bovinos",
-          "categoria": "Ternera",
-          "enviado": 5,
-          "recibido": 5,
+          "categoria": "Ternero",
+          "enviado": 2,
+          "recibido": 2,
           "emisor_nombre": "RINAUDO SILVINA MARIA",
           "emisor_cuit": "27-16655867-6",
           "receptor_nombre": "DARWASH S A",
@@ -122656,14 +122656,14 @@
           "documento": "033160834-3",
           "origen": "03.014.3.15565/04",
           "motivo": "Invernada",
-          "estado": "EMITIDO",
+          "estado": "CERRADO",
           "fecha_movimiento": "09/12/2026",
           "apto_china": "NO",
           "fecha_aftosa": "11/06/26",
           "especie": "Bovinos",
           "categoria": "Novillo",
           "enviado": 25,
-          "recibido": 0,
+          "recibido": 25,
           "emisor_nombre": "DARWASH S A",
           "emisor_cuit": "30-51163433-0",
           "receptor_nombre": "FATU S.A.S.",
@@ -122678,14 +122678,14 @@
           "documento": "033160834-3",
           "origen": "03.014.3.15565/04",
           "motivo": "Invernada",
-          "estado": "EMITIDO",
+          "estado": "CERRADO",
           "fecha_movimiento": "09/12/2026",
           "apto_china": "NO",
           "fecha_aftosa": "11/06/26",
           "especie": "Bovinos",
           "categoria": "Novillito",
           "enviado": 6,
-          "recibido": 0,
+          "recibido": 6,
           "emisor_nombre": "DARWASH S A",
           "emisor_cuit": "30-51163433-0",
           "receptor_nombre": "FATU S.A.S.",
@@ -122705,8 +122705,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "16/06/26",
           "especie": "Bovinos",
-          "categoria": "Novillito",
-          "enviado": 45,
+          "categoria": "Vaquillona",
+          "enviado": 20,
           "recibido": 0,
           "emisor_nombre": "DARWASH S A",
           "emisor_cuit": "30-51163433-0",
@@ -122727,8 +122727,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "16/06/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 20,
+          "categoria": "Novillito",
+          "enviado": 45,
           "recibido": 0,
           "emisor_nombre": "DARWASH S A",
           "emisor_cuit": "30-51163433-0",
@@ -123211,8 +123211,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "21/04/26",
           "especie": "Bovinos",
-          "categoria": "Novillito",
-          "enviado": 14,
+          "categoria": "Novillo",
+          "enviado": 28,
           "recibido": 0,
           "emisor_nombre": "DARWASH S A",
           "emisor_cuit": "30-51163433-0",
@@ -123233,30 +123233,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "21/04/26",
           "especie": "Bovinos",
-          "categoria": "Novillo",
-          "enviado": 28,
-          "recibido": 0,
-          "emisor_nombre": "DARWASH S A",
-          "emisor_cuit": "30-51163433-0",
-          "receptor_nombre": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA",
-          "receptor_cuit": "30-54808315-6",
-          "usuario_faena_nombre": "",
-          "destino_es_frigorifico": true,
-          "destino_es_feria": false,
-          "comprador": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA"
-        },
-        {
-          "tipo_movimiento": "SALIDA",
-          "documento": "033164959-7",
-          "origen": "01.074.0.00041/00",
-          "motivo": "Faena",
-          "estado": "EMITIDO",
-          "fecha_movimiento": "10/12/2026",
-          "apto_china": "SI",
-          "fecha_aftosa": "11/06/26",
-          "especie": "Bovinos",
           "categoria": "Novillito",
-          "enviado": 25,
+          "enviado": 14,
           "recibido": 0,
           "emisor_nombre": "DARWASH S A",
           "emisor_cuit": "30-51163433-0",
@@ -123291,6 +123269,28 @@
         },
         {
           "tipo_movimiento": "SALIDA",
+          "documento": "033164959-7",
+          "origen": "01.074.0.00041/00",
+          "motivo": "Faena",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "10/12/2026",
+          "apto_china": "SI",
+          "fecha_aftosa": "11/06/26",
+          "especie": "Bovinos",
+          "categoria": "Novillito",
+          "enviado": 25,
+          "recibido": 0,
+          "emisor_nombre": "DARWASH S A",
+          "emisor_cuit": "30-51163433-0",
+          "receptor_nombre": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA",
+          "receptor_cuit": "30-54808315-6",
+          "usuario_faena_nombre": "",
+          "destino_es_frigorifico": true,
+          "destino_es_feria": false,
+          "comprador": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA"
+        },
+        {
+          "tipo_movimiento": "SALIDA",
           "documento": "033165504-5",
           "origen": "03.014.2.06438/03",
           "motivo": "Invernada",
@@ -123310,6 +123310,28 @@
           "destino_es_frigorifico": false,
           "destino_es_feria": false,
           "comprador": ""
+        },
+        {
+          "tipo_movimiento": "SALIDA",
+          "documento": "033167827-9",
+          "origen": "01.074.0.00041/00",
+          "motivo": "Faena",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "10/12/2026",
+          "apto_china": "NO",
+          "fecha_aftosa": "06/11/25",
+          "especie": "Bovinos",
+          "categoria": "Vaquillona",
+          "enviado": 68,
+          "recibido": 0,
+          "emisor_nombre": "DARWASH S A",
+          "emisor_cuit": "30-51163433-0",
+          "receptor_nombre": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA",
+          "receptor_cuit": "30-54808315-6",
+          "usuario_faena_nombre": "",
+          "destino_es_frigorifico": true,
+          "destino_es_feria": false,
+          "comprador": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA"
         }
       ],
       "compartido": false,
@@ -123324,7 +123346,7 @@
     },
     {
       "codigo": "01.054.0.00001/0J-2026",
-      "fecha_extraccion": "2026-12-10T13:34:20.980437",
+      "fecha_extraccion": "2026-12-10T15:04:20.679314",
       "info": {
         "Inicio": "16/12/2026",
         "Fin": "18/12/2026",
@@ -123350,5 +123372,5 @@
       ]
     }
   ],
-  "fecha_extraccion": "2026-12-10T13:34:20.980437"
+  "fecha_extraccion": "2026-12-10T15:04:20.679314"
 }
