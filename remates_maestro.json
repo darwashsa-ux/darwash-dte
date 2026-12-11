@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-11T07:09:00.132096",
+      "fecha_extraccion": "2026-12-11T13:37:54.458791",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -94568,17 +94568,17 @@
           "enviado": 61,
           "recibido": 59
         },
-        "Toro": {
-          "enviado": 46,
-          "recibido": 43
+        "Novillo": {
+          "enviado": 142,
+          "recibido": 142
         },
         "Novillito": {
           "enviado": 225,
           "recibido": 225
         },
-        "Novillo": {
-          "enviado": 142,
-          "recibido": 142
+        "Toro": {
+          "enviado": 46,
+          "recibido": 43
         },
         "Cordero/a": {
           "enviado": 33,
@@ -124600,7 +124600,7 @@
     },
     {
       "codigo": "01.054.0.00001/0J-2026",
-      "fecha_extraccion": "2026-12-11T07:08:56.505455",
+      "fecha_extraccion": "2026-12-11T13:37:53.305754",
       "info": {
         "Inicio": "16/12/2026",
         "Fin": "18/12/2026",
@@ -124624,7 +124624,34 @@
           "cuit": "30-51163433-0"
         }
       ]
+    },
+    {
+      "codigo": "01.019.0.00001/0C-2026",
+      "fecha_extraccion": "2026-12-11T13:37:51.235811",
+      "info": {
+        "Inicio": "17/12/2026",
+        "Fin": "22/12/2026",
+        "Estado": "PENDIENTE",
+        "Finalidad": "",
+        "Apto China": "",
+        "Predio ferial": "SOCIEDAD RURAL DE CARLOS CASARES"
+      },
+      "total_dtes": 0,
+      "total_dtes_salida": 0,
+      "total_filas": 0,
+      "total_animales": 0,
+      "totales_categoria": {},
+      "filas": [],
+      "compartido": false,
+      "organizador": "DARWASH S.A. - SILVIO R. FERNANDEZ S.A. U. T.",
+      "consignatarios": [
+        {
+          "nombre": "DARWASH S.A. - SILVIO R. FERNANDEZ S.A. U. T.",
+          "oncca": "69678",
+          "cuit": "30-71939525-9"
+        }
+      ]
     }
   ],
-  "fecha_extraccion": "2026-12-11T07:08:56.505455"
+  "fecha_extraccion": "2026-12-11T13:37:51.235811"
 }
