@@ -1419,7 +1419,7 @@ async function verEgresos(codigoRemate){
 
     // los remitos anulados (v2) se listan, pero no suman
     const vivos=rows.filter(r=>!r.anulado_at);
-    const sinDte=vivos.filter(r=>!r.dte_normalizado).length;
+    const sinDte=vivos.filter(r=>!dteReal(r)).length;
     const totalCab=vivos.reduce((a,r)=>a+(r.total_cabezas||0),0);
     const catTotals={};
     vivos.forEach(r=>{Object.entries(agruparCategoriasReg(r.categorias)).forEach(([k,v])=>{catTotals[k]=(catTotals[k]||0)+v;});});
@@ -1434,7 +1434,9 @@ async function verEgresos(codigoRemate){
       const ts=r.ts?new Date(r.ts).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
       // DTE: el atado (validado) manda; lo tipeado sin validar se ve aparte
       const ORIG={cargado:'cargado',atado_auto:'atado auto',atado_manual:'atado a mano'};
-      const dteCell=r.dte_normalizado
+      const dteCell=esDteCeros(r.dte_normalizado)
+        ?'<span style="font-family:var(--sans);font-size:11px;color:var(--amber)">DTE pendiente</span><br><span style="color:var(--muted)">cargado '+esc(r.dte_normalizado)+'</span>'
+        :r.dte_normalizado
         ?esc(r.dte_normalizado)+'<br><span style="font-family:var(--sans);font-size:11px;color:var(--muted)">'+esc(ORIG[r.dte_origen]||r.dte_origen||'')+'</span>'
         :r.nro_dte?'<span style="color:var(--muted)">'+esc(r.nro_dte)+'</span><br><span style="font-family:var(--sans);font-size:11px;color:var(--amber)">sin validar</span>'
         :'<span style="font-family:var(--sans);font-size:11px;color:var(--amber)">sin DTE</span>';
@@ -1524,6 +1526,10 @@ function leerAtadoToken(){try{return localStorage.getItem(ATADO_KEY)||'';}catch(
 function guardarAtadoToken(v){try{if(v)localStorage.setItem(ATADO_KEY,v);else localStorage.removeItem(ATADO_KEY);}catch(e){}}
 (function(){try{const u=new URL(location.href);const q=(u.searchParams.get('ta')||'').trim();if(q){guardarAtadoToken(q);u.searchParams.delete('ta');history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}})();
 
+// DTE cargado como 000000000-0: el dígito verificador lo da por válido, pero no es un DTE.
+// El panel lo trata como pendiente; el dato en la base no se toca.
+function esDteCeros(s){return /^0{9}-?0$/.test(String(s||'').replace(/\s+/g,''));}
+function dteReal(r){return !!r.dte_normalizado&&!esDteCeros(r.dte_normalizado);}
 function normDte(s){
   s=String(s||'').replace(/\s+/g,'');
   if(/^\d{9}\.\d$/.test(s)) s=s.replace('.','-');
@@ -1586,6 +1592,7 @@ function calcularAtado(codigo,rows){
   const rs=[];
   for(const r of rows){
     if(r.anulado_at){porId[r.id]={nivel:'anulado'};continue;}
+    if(esDteCeros(r.dte_normalizado)){porId[r.id]={nivel:'ceros'};continue;}
     if(r.dte_normalizado){porId[r.id]={nivel:'atado',dte:r.dte_normalizado,origen:r.dte_origen};usados.add(r.dte_normalizado);usadoPor.set(r.dte_normalizado,r.id);continue;}
     rs.push({id:r.id,dia:diaIso(r.fecha),total:+r.total_cabezas||0,est:r.destino_establecimiento||null,
       cats:catsGruesa(Object.entries(r.categorias||{})),nombres:atadoToks(r.destino,r.tropa),tipeado:normDte(r.nro_dte)});
@@ -1622,7 +1629,7 @@ function calcularAtado(codigo,rows){
   return {porId,dtes:dset,libres};
 }
 function resumenAtado(calc){
-  const c={atado:0,cargado:0,seguro:0,probable:0,ambiguo:0,sin_candidato:0,repetido:0,anulado:0};
+  const c={atado:0,cargado:0,seguro:0,probable:0,ambiguo:0,sin_candidato:0,repetido:0,anulado:0,ceros:0};
   for(const p of Object.values(calc.porId)) c[p.nivel]=(c[p.nivel]||0)+1;
   return c;
 }
@@ -1702,7 +1709,9 @@ async function verAtadoDte(codigoRemate,rowsIniciales){
       }
       return '<tr>'+filaRem(r)+'<td>'+sug+'</td><td style="white-space:nowrap">'+acc+'</td></tr>';
     }).join('');
-    const atados=rows.filter(r=>!r.anulado_at&&r.dte_normalizado);
+    const atados=rows.filter(r=>!r.anulado_at&&dteReal(r));
+    const enCeros=rows.filter(r=>!r.anulado_at&&esDteCeros(r.dte_normalizado));
+    const filasCeros=enCeros.map(r=>'<tr>'+filaRem(r)+'<td>'+badge('DTE pendiente','var(--amber)')+'<br><span style="font-size:12px;color:var(--muted)">cargado '+esc(r.dte_normalizado)+'</span></td><td></td></tr>').join('');
     const filasAt=atados.map(r=>'<tr>'+filaRem(r)+'<td><span style="font-family:var(--mono);font-size:12px">'+dteTxt(calc,r.dte_normalizado)+'</span><br>'
       +badge(ORIGEN[r.dte_origen]||r.dte_origen,r.dte_origen==='cargado'?'var(--cyan)':'var(--green)')+'</td>'
       +'<td>'+(r.dte_origen==='cargado'?'':'<a href="#" class="atd-desatar" data-id="'+r.id+'" style="font-size:12px;color:var(--muted)">desatar</a>')+'</td></tr>').join('');
@@ -1711,6 +1720,7 @@ async function verAtadoDte(codigoRemate,rowsIniciales){
       +'<div class="modal-summary">'
         +'<div class="modal-summary-kpi"><span class="label">Sin DTE</span><span class="value">'+sinDte.length+'</span></div>'
         +'<div class="modal-summary-kpi"><span class="label">Con DTE</span><span class="value">'+atados.length+'</span></div>'
+        +(enCeros.length?'<div class="modal-summary-kpi"><span class="label">DTE en ceros</span><span class="value" style="color:var(--amber)">'+enCeros.length+'</span></div>':'')
         +'<div class="modal-summary-chips" style="font-size:12px;color:var(--muted)">'
           +[c.cargado?pl(c.cargado,'tipeado','tipeados'):'',pl(c.seguro,'seguro','seguros'),pl(c.probable,'probable','probables'),
             pl(c.ambiguo,'con varios posibles','con varios posibles'),pl(c.sin_candidato,'sin candidato','sin candidato'),
@@ -1722,6 +1732,9 @@ async function verAtadoDte(codigoRemate,rowsIniciales){
         +(DATOS_DTES.fecha_extraccion?'<div style="font-size:12px;color:var(--muted);margin:6px 0">DTE al '+esc(fmtFH(parseExtraccion(DATOS_DTES.fecha_extraccion),true))+'. Un DTE más nuevo aparece cuando corre el scraper.</div>':'')
         +'<div class="modal-table-wrap" style="margin-top:8px"><table class="modal-table">'+th+'<tbody>'
           +(filasSin||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">Todos los remitos tienen DTE.</td></tr>')+'</tbody></table></div>'
+        +(enCeros.length?'<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;color:var(--amber)">Cargados con DTE 000000000-0 ('+enCeros.length+')</summary>'
+          +'<div style="font-size:12px;color:var(--muted);margin:6px 0">Se cargaron sin el número real. Cuentan como pendientes. Todavía no se les puede atar el DTE desde acá.</div>'
+          +'<div class="modal-table-wrap" style="margin-top:8px"><table class="modal-table">'+th+'<tbody>'+filasCeros+'</tbody></table></div></details>':'')
         +(atados.length?'<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Remitos con DTE ('+atados.length+')</summary>'
           +'<div class="modal-table-wrap" style="margin-top:8px"><table class="modal-table">'+th+'<tbody>'+filasAt+'</tbody></table></div></details>':'')
       +'</div>'
