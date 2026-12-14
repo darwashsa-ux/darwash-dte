@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-14T14:38:46.721634",
+      "fecha_extraccion": "2026-12-14T16:09:02.392902",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -94580,13 +94580,13 @@
           "enviado": 46,
           "recibido": 43
         },
-        "Cordero/a": {
-          "enviado": 33,
-          "recibido": 30
-        },
         "Carnero": {
           "enviado": 2,
           "recibido": 2
+        },
+        "Cordero/a": {
+          "enviado": 33,
+          "recibido": 30
         },
         "Borrego/a": {
           "enviado": 11,
@@ -124600,7 +124600,7 @@
     },
     {
       "codigo": "01.054.0.00001/0J-2026",
-      "fecha_extraccion": "2026-12-14T14:38:44.588156",
+      "fecha_extraccion": "2026-12-14T16:09:00.209945",
       "info": {
         "Inicio": "16/12/2026",
         "Fin": "18/12/2026",
@@ -124848,7 +124848,7 @@
     },
     {
       "codigo": "01.019.0.00001/0C-2026",
-      "fecha_extraccion": "2026-12-14T14:38:42.636289",
+      "fecha_extraccion": "2026-12-14T16:08:58.204450",
       "info": {
         "Inicio": "17/12/2026",
         "Fin": "22/12/2026",
@@ -124963,5 +124963,5 @@
       ]
     }
   ],
-  "fecha_extraccion": "2026-12-14T14:38:42.636289"
+  "fecha_extraccion": "2026-12-14T16:08:58.204450"
 }
