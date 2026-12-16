@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-16T13:45:10.219763",
+      "fecha_extraccion": "2026-12-16T15:09:19.154691",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -94568,17 +94568,17 @@
           "enviado": 61,
           "recibido": 59
         },
-        "Toro": {
-          "enviado": 46,
-          "recibido": 43
+        "Novillo": {
+          "enviado": 142,
+          "recibido": 142
         },
         "Novillito": {
           "enviado": 225,
           "recibido": 225
         },
-        "Novillo": {
-          "enviado": 142,
-          "recibido": 142
+        "Toro": {
+          "enviado": 46,
+          "recibido": 43
         },
         "Cordero/a": {
           "enviado": 33,
@@ -124600,7 +124600,7 @@
     },
     {
       "codigo": "01.054.0.00001/0J-2026",
-      "fecha_extraccion": "2026-12-16T13:45:08.559571",
+      "fecha_extraccion": "2026-12-16T15:09:17.876881",
       "info": {
         "Inicio": "16/12/2026",
         "Fin": "18/12/2026",
@@ -127631,7 +127631,7 @@
     },
     {
       "codigo": "01.019.0.00001/0C-2026",
-      "fecha_extraccion": "2026-12-16T13:45:06.494229",
+      "fecha_extraccion": "2026-12-16T15:09:16.044521",
       "info": {
         "Inicio": "17/12/2026",
         "Fin": "22/12/2026",
@@ -127661,12 +127661,12 @@
           "enviado": 1,
           "recibido": 0
         },
-        "Toro": {
-          "enviado": 8,
-          "recibido": 0
-        },
         "Novillo": {
           "enviado": 13,
+          "recibido": 0
+        },
+        "Toro": {
+          "enviado": 8,
           "recibido": 0
         },
         "Novillito": {
@@ -129583,5 +129583,5 @@
       ]
     }
   ],
-  "fecha_extraccion": "2026-12-16T13:45:06.494229"
+  "fecha_extraccion": "2026-12-16T15:09:16.044521"
 }
