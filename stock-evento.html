@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Darwash · Stock del evento (apto China)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F3EE;--surface:#FFFFFF;--surface-2:#FAFAF7;
+  --border:#DEDCD3;--border-strong:#C9C7BD;
+  --text:#161616;--text-2:#45443F;--muted:#5C5A53;--faint:#A9A79E;
+  --teal:#007475;--teal-text:#005E5F;--teal-soft:#E3F4F4;
+  --green:#0B7A4B;--green-text:#0B6B42;--green-soft:#E5F4EC;
+  --amber:#8A5A00;--amber-text:#6B4600;--amber-soft:#FDF3D9;
+  --red:#B42318;--red-soft:#FEF3F2;
+  --china:#9F1D20;--china-soft:#FBEAEA;
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',Consolas,Monaco,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px}
+button{font-family:var(--sans);cursor:pointer}
+input,select{font-family:var(--sans)}
+.hd{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.hd img{height:28px}
+.hd-t{border-left:1px solid var(--border);padding-left:12px;display:flex;flex-direction:column}
+.hd-t b{font-size:17px}
+.hd-t span{font-size:12px;color:var(--muted)}
+.hd-sp{flex:1}
+.sel,.txt{height:36px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);padding:0 10px;font-size:14px;color:var(--text)}
+.txt.mono{font-family:var(--mono)}
+.btn{height:36px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);padding:0 12px;font-weight:600;font-size:13px;color:var(--text)}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.ok{background:var(--green);border-color:var(--green);color:#fff}
+.btn.sm{height:30px;padding:0 10px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.main{max-width:1180px;margin:0 auto;padding:16px 18px 80px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.card h2{font-size:15px;margin-bottom:4px}
+.card .sub{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.45}
+.msg{border-radius:10px;padding:12px 14px;font-weight:600;line-height:1.45}
+.msg.err{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
+.msg.warn{background:var(--amber-soft);color:var(--amber-text);border:1px solid var(--amber)}
+.msg.info{background:var(--teal-soft);color:var(--teal-text)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+td.n{font-family:var(--mono)}
+.grp-si{background:var(--china-soft)}
+.grp-no{background:var(--surface-2)}
+.disp{font-weight:700;font-size:15px}
+.neg{color:var(--red)!important}
+.tach{color:var(--faint)}
+tr.cat{cursor:pointer}
+tr.cat:hover td{background:#F7F6F1}
+tr.det td{background:var(--surface-2);font-size:12px;white-space:normal}
+.mini{width:100%;font-size:12px}
+.mini td,.mini th{padding:3px 6px}
+.chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.chip.si{background:var(--china-soft);color:var(--china)}
+.chip.no{background:#EEEDE7;color:var(--text-2)}
+.chip.plan{background:var(--amber-soft);color:var(--amber-text)}
+.chip.emi{background:var(--green-soft);color:var(--green-text)}
+.chip.sig{background:var(--teal-soft);color:var(--teal-text)}
+.chip.nada{background:#EEEDE7;color:var(--muted)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tropas{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+.tr{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.tr.china{border-color:var(--china);box-shadow:inset 4px 0 0 var(--china)}
+.tr.emitido{background:#F6FBF8}
+.tr-h{display:flex;gap:8px;align-items:flex-start}
+.tr-h .nm{flex:1;min-width:0}
+.tr-h .nm b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.tr-h .nm span{font-size:12px;color:var(--muted)}
+.tot{font-family:var(--mono);font-weight:700;font-size:16px}
+.sw{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+.sw input{width:18px;height:18px;accent-color:var(--china)}
+.q{width:64px;height:30px;border:1px solid var(--border-strong);border-radius:6px;text-align:right;padding:0 6px;font-family:var(--mono);font-size:14px;font-weight:600}
+.q.si{background:var(--china-soft)}
+.q:disabled{background:transparent;border-color:transparent;color:var(--text)}
+.alerta{font-size:12px;color:var(--red);font-weight:600}
+.aviso{font-size:12px;color:var(--amber-text);font-weight:600}
+.okm{font-size:12px;color:var(--green-text);font-weight:600}
+.acc{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.acc .txt{height:30px;width:132px;font-size:13px}
+.muted{color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="hd">
+  <img src="drw-logo-full.png" alt="Darwash"/>
+  <div class="hd-t"><b>Stock del evento</b><span>Armado de tropas y DTE · apto China</span></div>
+  <div class="hd-sp"></div>
+  <select id="selRemate" class="sel"></select>
+  <input id="usuario" class="txt" style="width:130px" placeholder="¿Quién sos?"/>
+  <button id="btnRef" class="btn">Actualizar</button>
+</div>
+<div class="main" id="main">
+  <div class="msg info">Cargando…</div>
+</div>
+
+<script>
+const SB_URL='https://qkrrumlbvspbxjoxvxho.supabase.co';
+const SB_KEY='sb_publishable_ZKjsxf9lkh4tgkhAayDvbA_6DOE7E6d';
+const H={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY};
+const qs=new URLSearchParams(location.search);
+const TOKEN=(()=>{const t=qs.get('t');if(t){try{localStorage.setItem('stock_evento_token',t);}catch(_){}return t;}try{return localStorage.getItem('stock_evento_token')||'';}catch(_){return '';}})();
+
+// Categorías: remates-app (sigla) ↔ SIGSA (nombre). NOV junta Novillo + Novillito.
+const CATS=[['VA','Vaca'],['VQ','Vaquillona'],['NOV','Novillo / Novillito'],['TORO','Toro'],['MEJ','Torito/MEJ'],['TM','Ternero'],['TH','Ternera'],['OTRO','Otros']];
+const CATN=Object.fromEntries(CATS);
+const SIGSA2B={'Vaca':'VA','Vaquillona':'VQ','Novillo':'NOV','Novillito':'NOV','Toro':'TORO','Torito/MEJ':'MEJ','Ternero':'TM','Ternera':'TH'};
+const bucketSigsa=c=>SIGSA2B[c]||'OTRO';
+const bucketApp=s=>CATN[s]?s:'OTRO';
+const FILAS_MUERTAS=new Set(['ANULADO','ELIMINADO']);
+
+const S={maestro:null,remate:'',ev:null,tropas:[],marcas:{},err:'',busca:'',ocultarEmitidas:false,abiertas:new Set(),edit:{}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const fmt=n=>Number(n||0).toLocaleString('es-AR');
+const z=()=>({si:0,no:0});
+const keyT=t=>t.grupo+'|'+t.clave;
+
+async function rpc(fn,args){
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(args)});
+    let d=null;try{d=await r.json();}catch(_){}
+    if(!r.ok) return {ok:false,error:'http_'+r.status};
+    return (d&&typeof d==='object')?d:{ok:false,error:'respuesta_vacia'};
+  }catch(e){return {ok:false,error:'red'};}
+}
+const ERR={token_invalido:'El link no tiene un token válido. Pedile a Leo el link de "Stock del evento".',token_otro_remate:'El link es de otro remate.',red:'Sin conexión. No se guardó: reintentá.',dte_formato:'El N° de DTE no tiene el formato correcto (ej. 033227553-4).',dte_requerido:'Para marcar emitido cargá el N° de DTE.'};
+const errTxt=r=>ERR[r&&r.error]||('Error: '+((r&&r.error)||'desconocido'));
+
+function dteDigits(v){return String(v||'').replace(/\D/g,'').slice(0,10);}
+function dteFmt(d){return d.length>9?d.slice(0,9)+'-'+d.slice(9):d;}
+function dteOk(d){
+  if(d.length!==10) return false;
+  const w=[2,3,4,5,6,7];let s=0;
+  for(let i=0;i<9;i++) s+=Number(d[8-i])*w[i%6];
+  let r=11-(s%11); if(r===11) r=0; else if(r===10) r=5;
+  return r===Number(d[9]);
+}
+
+/* ---------------- carga ---------------- */
+async function cargarMaestro(){
+  const r=await fetch('remates_maestro.json?_='+Date.now(),{cache:'no-store'});
+  if(!r.ok) throw new Error('No se pudo leer remates_maestro.json');
+  S.maestro=await r.json();
+  const evs=(S.maestro.remates||[]).filter(e=>(e.info||{}).Estado!=='ANULADA');
+  const fd=s=>{const m=/(\d+)\/(\d+)\/(\d+)/.exec(s||'');return m?m[3]+m[2]+m[1]:'';};
+  evs.sort((a,b)=>fd((b.info||{}).Inicio).localeCompare(fd((a.info||{}).Inicio)));
+  const pedido=qs.get('remate');
+  const abierta=evs.find(e=>(e.info||{}).Estado==='ABIERTA'&&e.total_dtes_salida>=0&&e.filas&&e.filas.length);
+  S.remate=(pedido&&evs.some(e=>e.codigo===pedido))?pedido:(abierta||evs[0]||{}).codigo||'';
+  $('selRemate').innerHTML=evs.map(e=>{const i=e.info||{};return '<option value="'+esc(e.codigo)+'"'+(e.codigo===S.remate?' selected':'')+'>'+esc((i.Inicio||'')+' · '+(i['Predio ferial']||'')+' · '+e.codigo.split('/')[1]+' · '+(i.Estado||''))+'</option>';}).join('');
+}
+
+async function cargarRemate(){
+  S.err='';S.edit={};
+  S.ev=(S.maestro.remates||[]).find(e=>e.codigo===S.remate)||null;
+  render();
+  if(!TOKEN){S.err=ERR.token_invalido;render();return;}
+  const [rt,rm]=await Promise.all([
+    rpc('tropas_para_egreso',{p_token:TOKEN,p_remate:S.remate,p_q:null}),
+    rpc('stock_evento_leer',{p_token:TOKEN,p_remate:S.remate})
+  ]);
+  if(!rt.ok){S.err='Tropas: '+errTxt(rt);S.tropas=[];}
+  else S.tropas=(rt.tropas||[]).map(t=>({...t,clave:t.tropa==='Sin nombre'?'':String(t.tropa||'').trim().replace(/\s+/g,' ').toUpperCase()}));
+  S.marcas={};
+  if(!rm.ok){S.err=(S.err?S.err+' · ':'')+'Marcas: '+errTxt(rm);}
+  else (rm.marcas||[]).forEach(m=>{S.marcas[m.grupo+'|'+m.clave]=m;});
+  render();
+}
+
+/* ---------------- cálculo de stock ---------------- */
+function calcular(){
+  const ent={},sal={},docsSal=new Set(),detalle={};
+  CATS.forEach(([b])=>{ent[b]=z();sal[b]=z();detalle[b]=[];});
+  const filas=(S.ev&&S.ev.filas)||[];
+  filas.forEach(f=>{
+    if(FILAS_MUERTAS.has(String(f.estado||'').toUpperCase())) return;
+    const b=bucketSigsa(f.categoria),a=String(f.apto_china||'').toUpperCase()==='SI'?'si':'no',n=Number(f.enviado)||0;
+    if(f.tipo_movimiento==='ENTRADA'){ent[b][a]+=n;detalle[b].push(f);}
+    else {sal[b][a]+=n;docsSal.add(f.documento);}
+  });
+  // marcas de la página
+  const emi={},res={};CATS.forEach(([b])=>{emi[b]=z();res[b]=z();});
+  Object.values(S.marcas).forEach(m=>{
+    const enSigsa=m.estado==='emitido'&&m.nro_dte&&docsSal.has(m.nro_dte);
+    if(enSigsa) return; // ya está descontado en las salidas SIGSA
+    const dst=m.estado==='emitido'?emi:res;
+    Object.entries(m.asignacion||{}).forEach(([s,v])=>{const b=bucketApp(s);dst[b].si+=Number(v.si)||0;dst[b].no+=Number(v.no)||0;});
+  });
+  const disp={};CATS.forEach(([b])=>{disp[b]={si:ent[b].si-sal[b].si-emi[b].si-res[b].si,no:ent[b].no-sal[b].no-emi[b].no-res[b].no};});
+  // sugerencias para tropas sin marca: primero las que van a China (sólo aptas), después el resto (primero NO aptas)
+  const libre={};CATS.forEach(([b])=>{libre[b]={si:Math.max(0,disp[b].si),no:Math.max(0,disp[b].no)};});
+  const sug={};
+  const sinMarca=S.tropas.filter(t=>!S.marcas[keyT(t)]);
+  const chinaDe=t=>{const e=S.edit[keyT(t)];return e?!!e.china:false;};
+  [...sinMarca.filter(chinaDe),...sinMarca.filter(t=>!chinaDe(t))].forEach(t=>{
+    const a={};
+    Object.entries(t.cabezas||{}).forEach(([s,n])=>{
+      n=Number(n)||0;if(!n) return;const b=bucketApp(s);
+      if(chinaDe(t)){a[s]={si:n,no:0};libre[b].si=Math.max(0,libre[b].si-n);}
+      else{const no=Math.min(n,libre[b].no);const si=n-no;a[s]={si,no};libre[b].no-=no;libre[b].si=Math.max(0,libre[b].si-si);}
+    });
+    sug[keyT(t)]=a;
+  });
+  return {ent,sal,emi,res,disp,docsSal,detalle,sug};
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  const M=$('main');
+  if(!S.ev){M.innerHTML='<div class="msg err">No encuentro el evento en remates_maestro.json.</div>';return;}
+  const C=calcular();
+  const i=S.ev.info||{};
+  let h='';
+  if(S.err) h+='<div class="msg err">'+esc(S.err)+'</div>';
+  h+=stockCard(C,i);
+  h+=tropasCard(C);
+  M.innerHTML=h;
+  bind(C);
+}
+
+function stockCard(C,i){
+  const ts=(S.ev.fecha_extraccion||S.maestro.fecha_extraccion||'').replace('T',' ').slice(0,16);
+  let rows='';let tot={e:z(),s:z(),x:z(),d:z()};
+  CATS.forEach(([b,lab])=>{
+    const e=C.ent[b],s=C.sal[b],x={si:C.emi[b].si+C.res[b].si,no:C.emi[b].no+C.res[b].no},d=C.disp[b];
+    if(!e.si&&!e.no&&!s.si&&!s.no&&!x.si&&!x.no) return;
+    ['si','no'].forEach(k=>{tot.e[k]+=e[k];tot.s[k]+=s[k];tot.x[k]+=x[k];tot.d[k]+=d[k];});
+    const ab=S.abiertas.has(b);
+    rows+='<tr class="cat" data-cat="'+b+'"><td><b>'+(ab?'▾ ':'▸ ')+esc(lab)+'</b></td>'
+      +celdas(e.si,s.si,x.si,d.si,'grp-si')+celdas(e.no,s.no,x.no,d.no,'grp-no')+'</tr>';
+    if(ab) rows+='<tr class="det"><td colspan="9">'+detalleCat(C,b)+'</td></tr>';
+  });
+  const tr='<tr><td><b>Total</b></td>'+celdas(tot.e.si,tot.s.si,tot.x.si,tot.d.si,'grp-si')+celdas(tot.e.no,tot.s.no,tot.x.no,tot.d.no,'grp-no')+'</tr>';
+  return '<div class="card"><h2>Stock SIGSA del evento · '+esc(i['Predio ferial']||'')+' '+esc(S.ev.codigo)+'</h2>'
+    +'<div class="sub">Entradas menos salidas del listado SIGSA (scrape '+esc(ts)+'), menos lo que marcaste acá y todavía no figura en SIGSA. Tocá una categoría para ver los DTE de entrada.</div>'
+    +'<div style="overflow-x:auto"><table><thead><tr><th></th><th class="grp-si" colspan="4" style="text-align:center;color:var(--china)">Apto China</th><th class="grp-no" colspan="4" style="text-align:center">NO apto China</th></tr>'
+    +'<tr><th>Categoría</th>'+'<th class="grp-si">Entró</th><th class="grp-si">Salió SIGSA</th><th class="grp-si">Marcado acá</th><th class="grp-si">Disponible</th>'
+    +'<th class="grp-no">Entró</th><th class="grp-no">Salió SIGSA</th><th class="grp-no">Marcado acá</th><th class="grp-no">Disponible</th></tr></thead><tbody>'+rows+tr+'</tbody></table></div></div>';
+}
+function celdas(e,s,x,d,cls){
+  return '<td class="n '+cls+'">'+fmt(e)+'</td><td class="n tach '+cls+'">'+(s?'−'+fmt(s):'·')+'</td><td class="n tach '+cls+'">'+(x?'−'+fmt(x):'·')+'</td><td class="n disp '+cls+(d<0?' neg':'')+'">'+fmt(d)+'</td>';
+}
+function detalleCat(C,b){
+  const fs=C.detalle[b];if(!fs.length) return '<span class="muted">Sin DTE de entrada.</span>';
+  const ord=[...fs].sort((a,c)=>(a.apto_china===c.apto_china?0:a.apto_china==='NO'?-1:1)||String(a.emisor_nombre).localeCompare(String(c.emisor_nombre)));
+  return '<table class="mini"><thead><tr><th>Vendedor</th><th>DTE entrada</th><th>RENSPA origen</th><th>Categoría</th><th>Motivo</th><th>China</th><th>Cab.</th></tr></thead><tbody>'
+    +ord.map(f=>'<tr><td>'+esc(f.emisor_nombre)+'</td><td class="n">'+esc(f.documento)+'</td><td class="n">'+esc(f.origen)+'</td><td>'+esc(f.categoria)+'</td><td>'+esc(f.motivo)+'</td><td>'+(f.apto_china==='SI'?'<span class="chip si">APTO</span>':'<span class="chip no">NO</span>')+'</td><td class="n">'+fmt(f.enviado)+'</td></tr>').join('')
+    +'</tbody></table>';
+}
+
+function estadoTropa(t,C){
+  const m=S.marcas[keyT(t)];
+  if(!m) return {k:'nada',txt:'Sin armar'};
+  if(m.estado==='emitido') return C.docsSal.has(m.nro_dte)?{k:'sig',txt:'En SIGSA '+m.nro_dte}:{k:'emi',txt:'DTE '+m.nro_dte}; 
+  return {k:'plan',txt:'Plan guardado'};
+}
+function valoresTropa(t,C){
+  const k=keyT(t),m=S.marcas[k],e=S.edit[k];
+  if(e&&e.asig) return {china:!!e.china,asig:e.asig,dirty:true};
+  if(m) return {china:!!(e?e.china:m.va_china),asig:m.asignacion||{},dirty:!!e};
+  return {china:!!(e&&e.china),asig:C.sug[k]||{},dirty:false,sugerido:true};
+}
+
+function tropasCard(C){
+  const q=norm(S.busca);
+  let lista=S.tropas.filter(t=>(Number(t.total_cabezas)||0)>0);
+  if(q) lista=lista.filter(t=>norm(t.comprador+' '+t.tropa+' '+(t.comprador_feria||'')+' '+(t.corrales||[]).join(' ')).includes(q));
+  if(S.ocultarEmitidas) lista=lista.filter(t=>{const m=S.marcas[keyT(t)];return !(m&&m.estado==='emitido');});
+  const n=S.tropas.length,emi=Object.values(S.marcas).filter(m=>m.estado==='emitido').length;
+  let h='<div class="card"><h2>Tropas del remate</h2><div class="sub">Cabezas de cada tropa según remates-app. Marcá si va a China: las que no van se arman primero con NO aptas y completan con aptas; las que van, sólo con aptas. Podés cambiar los números a mano. "Guardar plan" reserva el stock; "Emitido" lo tacha con el N° de DTE.</div>'
+    +'<div class="tools"><input id="busca" class="txt" style="width:260px" placeholder="Buscar comprador, tropa, corral…" value="'+esc(S.busca)+'"/>'
+    +'<label class="sw"><input type="checkbox" id="ocEmi"'+(S.ocultarEmitidas?' checked':'')+'/> Ocultar emitidas</label>'
+    +'<span class="muted">'+emi+' de '+n+' tropas con DTE marcado</span></div>';
+  if(!lista.length) h+='<div class="muted">No hay tropas para mostrar.</div>';
+  h+='<div class="tropas">'+lista.map(t=>tropaHtml(t,C)).join('')+'</div></div>';
+  return h;
+}
+
+function tropaHtml(t,C){
+  const k=keyT(t),m=S.marcas[k],v=valoresTropa(t,C),st=estadoTropa(t,C),bloq=m&&m.estado==='emitido'&&!(S.edit[k]&&S.edit[k].reabrir);
+  const cabs=Object.entries(t.cabezas||{}).filter(([,n])=>Number(n)>0).sort((a,b)=>CATS.findIndex(c=>c[0]===bucketApp(a[0]))-CATS.findIndex(c=>c[0]===bucketApp(b[0])));
+  let filas='',alertas=[];
+  cabs.forEach(([s,n])=>{
+    const a=v.asig[s]||{si:0,no:0},b=bucketApp(s),suma=(Number(a.si)||0)+(Number(a.no)||0);
+    filas+='<tr><td>'+esc(CATN[b]||s)+'</td><td class="n">'+fmt(n)+'</td>'
+      +'<td><input class="q si" data-k="'+esc(k)+'" data-s="'+esc(s)+'" data-a="si" inputmode="numeric" value="'+(Number(a.si)||0)+'"'+(bloq?' disabled':'')+'/></td>'
+      +'<td><input class="q" data-k="'+esc(k)+'" data-s="'+esc(s)+'" data-a="no" inputmode="numeric" value="'+(Number(a.no)||0)+'"'+(bloq?' disabled':'')+'/></td></tr>';
+    if(suma!==Number(n)) alertas.push('<div class="aviso">'+esc(CATN[b])+': asignaste '+suma+' de '+n+'.</div>');
+    if(v.china&&(Number(a.no)||0)>0) alertas.push('<div class="alerta">'+esc(CATN[b])+': va a China y lleva '+a.no+' NO aptas.</div>');
+    if(!bloq){
+      // ¿alcanza el stock? (se le devuelve a la tropa lo que ella misma ya tenía tachado)
+      const reservadoPropio=propioDe(m,C)[s]||{si:0,no:0};
+      const dSi=C.disp[b].si+(Number(reservadoPropio.si)||0),dNo=C.disp[b].no+(Number(reservadoPropio.no)||0);
+      if((Number(a.si)||0)>dSi) alertas.push('<div class="alerta">'+esc(CATN[b])+': pedís '+a.si+' aptas y hay '+Math.max(0,dSi)+' disponibles.</div>');
+      if((Number(a.no)||0)>dNo) alertas.push('<div class="alerta">'+esc(CATN[b])+': pedís '+a.no+' NO aptas y hay '+Math.max(0,dNo)+' disponibles.</div>');
+    }
+  });
+  const dteVal=(S.edit[k]&&S.edit[k].dte!=null)?S.edit[k].dte:(m&&m.nro_dte)||'';
+  const dd=dteDigits(dteVal);
+  let acc;
+  if(bloq){
+    acc='<span class="okm">'+esc(m.usuario||'')+'</span><button class="btn sm" data-act="reabrir" data-k="'+esc(k)+'">Corregir</button>';
+  }else{
+    acc='<button class="btn sm" data-act="sugerir" data-k="'+esc(k)+'">Usar sugerido</button>'
+      +'<button class="btn sm pri" data-act="plan" data-k="'+esc(k)+'">Guardar plan</button>'
+      +'<input class="txt mono dte" data-k="'+esc(k)+'" placeholder="N° DTE" value="'+esc(dteFmt(dd))+'"/>'
+      +'<button class="btn sm ok" data-act="emitir" data-k="'+esc(k)+'"'+(dteOk(dd)?'':' disabled')+'>Emitido</button>'
+      +(m?'<button class="btn sm" data-act="borrar" data-k="'+esc(k)+'" title="Borrar la marca y liberar el stock">Liberar</button>':'');
+  }
+  const cor=(t.corrales||[]).length?'Corral '+t.corrales.join(', '):'';
+  return '<div class="tr'+(v.china?' china':'')+(bloq?' emitido':'')+'">'
+    +'<div class="tr-h"><div class="nm"><b>'+esc(t.comprador)+'</b><span>'+esc(t.tropa)+(t.comprador_feria&&t.comprador_feria!==t.comprador?' · '+esc(t.comprador_feria):'')+(cor?' · '+esc(cor):'')+'</span></div>'
+    +'<div style="text-align:right"><div class="tot">'+fmt(t.total_cabezas)+'</div><span class="chip '+st.k+'">'+esc(st.txt)+'</span></div></div>'
+    +'<label class="sw"><input type="checkbox" class="china" data-k="'+esc(k)+'"'+(v.china?' checked':'')+(bloq?' disabled':'')+'/> Va a China (sólo aptas)</label>'
+    +'<table class="mini"><thead><tr><th>Cat.</th><th>Cab.</th><th style="color:var(--china)">Aptas</th><th>No aptas</th></tr></thead><tbody>'+filas+'</tbody></table>'
+    +(v.sugerido&&!bloq?'<div class="muted">Sugerido, sin guardar.</div>':'')+(v.dirty&&!bloq?'<div class="aviso">Cambios sin guardar.</div>':'')
+    +alertas.join('')
+    +'<div class="acc">'+acc+'</div></div>';
+}
+
+/* ---------------- eventos ---------------- */
+function editDe(k,C){
+  if(!S.edit[k]){const t=S.tropas.find(x=>keyT(x)===k);const v=valoresTropa(t,C);S.edit[k]={china:v.china,asig:JSON.parse(JSON.stringify(v.asig||{}))};}
+  if(!S.edit[k].asig){const t=S.tropas.find(x=>keyT(x)===k);const v=valoresTropa(t,C);S.edit[k].asig=JSON.parse(JSON.stringify(v.asig||{}));}
+  return S.edit[k];
+}
+function bind(C){
+  document.querySelectorAll('tr.cat').forEach(tr=>tr.onclick=()=>{const b=tr.dataset.cat;S.abiertas.has(b)?S.abiertas.delete(b):S.abiertas.add(b);render();});
+  const bu=$('busca');if(bu){bu.oninput=()=>{S.busca=bu.value;const p=bu.selectionStart;render();const nb=$('busca');nb.focus();nb.setSelectionRange(p,p);};}
+  const oe=$('ocEmi');if(oe) oe.onchange=()=>{S.ocultarEmitidas=oe.checked;render();};
+  document.querySelectorAll('input.china').forEach(el=>el.onchange=()=>{
+    const k=el.dataset.k,t=S.tropas.find(x=>keyT(x)===k),m=S.marcas[k];
+    if(!m&&!(S.edit[k]&&S.edit[k].asig)){S.edit[k]={china:el.checked};}  // sin marca: recalcula sugerencia
+    else{const e=editDe(k,C);e.china=el.checked;e.asig=sugerirUna(t,el.checked,C,k);}
+    render();
+  });
+  document.querySelectorAll('input.q').forEach(el=>el.onchange=()=>{
+    const k=el.dataset.k,e=editDe(k,C);const s=el.dataset.s;e.asig[s]=e.asig[s]||{si:0,no:0};
+    e.asig[s][el.dataset.a]=Math.max(0,parseInt(el.value,10)||0);render();
+  });
+  document.querySelectorAll('input.dte').forEach(el=>el.oninput=()=>{
+    const k=el.dataset.k;S.edit[k]=S.edit[k]||{china:valoresTropa(S.tropas.find(x=>keyT(x)===k),C).china};
+    const d=dteDigits(el.value);S.edit[k].dte=d;el.value=dteFmt(d);
+    const b=el.parentNode.querySelector('[data-act="emitir"]');if(b) b.disabled=!dteOk(d);
+  });
+  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>accion(b.dataset.act,b.dataset.k,C,b));
+}
+// lo que la marca de la tropa ya descuenta del disponible (nada si ya figura en SIGSA)
+function propioDe(m,C){if(!m) return {};if(m.estado==='emitido'&&m.nro_dte&&C.docsSal.has(m.nro_dte)) return {};return m.asignacion||{};}
+// sugerencia para una tropa puntual contra el disponible actual (+ lo que ella misma tenía reservado)
+function sugerirUna(t,china,C,k){
+  const m=S.marcas[k],prop=propioDe(m,C);const a={};const usado={};
+  Object.entries(t.cabezas||{}).forEach(([s,n])=>{
+    n=Number(n)||0;if(!n) return;const b=bucketApp(s);usado[b]=usado[b]||z();
+    const p=prop[s]||{si:0,no:0};
+    const dNo=Math.max(0,C.disp[b].no+(Number(p.no)||0)-usado[b].no);
+    if(china){a[s]={si:n,no:0};usado[b].si+=n;}
+    else{const no=Math.min(n,dNo);a[s]={si:n-no,no};usado[b].no+=no;usado[b].si+=n-no;}
+  });
+  return a;
+}
+async function accion(act,k,C,btn){
+  const t=S.tropas.find(x=>keyT(x)===k);if(!t) return;
+  const m=S.marcas[k];
+  if(act==='reabrir'){S.edit[k]={china:!!m.va_china,asig:JSON.parse(JSON.stringify(m.asignacion||{})),dte:dteDigits(m.nro_dte),reabrir:true};render();return;}
+  if(act==='sugerir'){const v=valoresTropa(t,C);S.edit[k]={...(S.edit[k]||{}),china:v.china,asig:sugerirUna(t,v.china,C,k)};render();return;}
+  if(act==='borrar'){
+    if(!confirmar(btn)) return;
+    const r=await rpc('stock_evento_borrar',{p_token:TOKEN,p_remate:S.remate,p_grupo:t.grupo,p_clave:t.clave});
+    if(!r.ok){alertar(errTxt(r));return;}
+    delete S.marcas[k];delete S.edit[k];render();return;
+  }
+  const v=valoresTropa(t,C);
+  const asig={};Object.entries(v.asig||{}).forEach(([s,a])=>{const si=Number(a.si)||0,no=Number(a.no)||0;if(si||no) asig[s]={si,no};});
+  const e=S.edit[k]||{};
+  const dte=act==='emitir'?dteFmt(e.dte!=null?e.dte:dteDigits(m&&m.nro_dte)):((e.dte!=null?(e.dte?dteFmt(e.dte):''):(m&&m.nro_dte)||''));
+  if(act==='emitir'&&!dteOk(dteDigits(dte))){alertar('El N° de DTE no es válido.');return;}
+  if(act==='plan'&&dte&&!dteOk(dteDigits(dte))){alertar('El N° de DTE no es válido: corregilo o borralo.');return;}
+  btn.disabled=true;
+  const r=await rpc('stock_evento_guardar',{p_token:TOKEN,p_remate:S.remate,p_grupo:t.grupo,p_clave:t.clave,p_china:!!v.china,p_asig:asig,p_dte:dte||null,p_estado:act==='emitir'?'emitido':'plan',p_usuario:usuario()});
+  if(!r.ok){btn.disabled=false;alertar(errTxt(r));return;}
+  S.marcas[k]={remate:S.remate,grupo:t.grupo,clave:t.clave,va_china:!!v.china,asignacion:asig,nro_dte:dte||null,estado:act==='emitir'?'emitido':'plan',usuario:usuario(),updated_at:new Date().toISOString()};
+  delete S.edit[k];render();
+}
+// confirmación en dos toques (sin diálogos del navegador)
+function confirmar(btn){if(btn.dataset.conf==='1') return true;btn.dataset.conf='1';btn.textContent='¿Seguro? tocá de nuevo';setTimeout(()=>{btn.dataset.conf='';btn.textContent='Liberar';},3000);return false;}
+function alertar(txt){S.err=txt;render();window.scrollTo({top:0,behavior:'smooth'});}
+function usuario(){return ($('usuario').value||'').trim()||'sin nombre';}
+
+/* ---------------- inicio ---------------- */
+(async function(){
+  try{$('usuario').value=localStorage.getItem('stock_evento_usuario')||'';}catch(_){}
+  $('usuario').onchange=()=>{try{localStorage.setItem('stock_evento_usuario',$('usuario').value.trim());}catch(_){}};
+  $('selRemate').onchange=()=>{S.remate=$('selRemate').value;const u=new URL(location.href);u.searchParams.set('remate',S.remate);u.searchParams.delete('t');history.replaceState(null,'',u);cargarRemate();};
+  $('btnRef').onclick=async()=>{try{await cargarMaestro();}catch(e){}await cargarRemate();};
+  try{await cargarMaestro();}catch(e){$('main').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';return;}
+  // sacar el token de la barra de direcciones (queda guardado en este navegador)
+  if(qs.get('t')){const u=new URL(location.href);u.searchParams.delete('t');history.replaceState(null,'',u);}
+  await cargarRemate();
+})();
+</script>
+</body>
+</html>
