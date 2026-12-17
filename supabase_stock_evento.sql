@@ -3,6 +3,9 @@
 -- Marcas de Fernando por tropa: si va a China, de qué stock sale (apto / no apto
 -- por categoría) y el N° de DTE cuando lo emite. Todo aditivo: no toca tablas
 -- existentes. Acceso sólo por RPC con token (mismo esquema que egreso.html).
+-- APLICADO en prod el 17/12/2026. El token usa el alcance existente 'tropas_remate'
+-- (remito_tokens_alcance_chk no admite alcances nuevos) y sólo valen los tokens
+-- con nota 'stock del evento…' y sin 'egreso' (los links de remitos no sirven acá).
 -- Correr UNA vez en el SQL Editor de Supabase (proyecto qkrrumlbvspbxjoxvxho).
 -- ============================================================================
 
@@ -22,11 +25,23 @@ create table if not exists public.stock_evento_tropas (
 alter table public.stock_evento_tropas enable row level security;
 revoke all on public.stock_evento_tropas from anon, authenticated;
 
+create or replace function public.stock_evento_token(p_token text)
+returns public.remito_tokens language plpgsql stable security definer set search_path to 'public' as $$
+declare v public.remito_tokens;
+begin
+  v := public.remito_token_resolver(p_token, 'tropas_remate');
+  if v.id is null or 'egreso' = any (v.alcance) or coalesce(v.nota,'') not like 'stock del evento%' then
+    return null;
+  end if;
+  return v;
+end $$;
+revoke all on function public.stock_evento_token(text) from public, anon, authenticated;
+
 create or replace function public.stock_evento_leer(p_token text, p_remate text)
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare v_tok public.remito_tokens;
 begin
-  v_tok := public.remito_token_resolver(p_token, 'stock_evento');
+  v_tok := public.stock_evento_token(p_token);
   if v_tok.id is null then return jsonb_build_object('ok', false, 'error', 'token_invalido'); end if;
   if v_tok.remate is not null and v_tok.remate is distinct from p_remate then
     return jsonb_build_object('ok', false, 'error', 'token_otro_remate'); end if;
@@ -41,7 +56,7 @@ create or replace function public.stock_evento_guardar(
 returns jsonb language plpgsql volatile security definer set search_path to 'public' as $$
 declare v_tok public.remito_tokens; v_dte text := nullif(btrim(coalesce(p_dte,'')),'');
 begin
-  v_tok := public.remito_token_resolver(p_token, 'stock_evento');
+  v_tok := public.stock_evento_token(p_token);
   if v_tok.id is null then return jsonb_build_object('ok', false, 'error', 'token_invalido'); end if;
   if v_tok.remate is not null and v_tok.remate is distinct from p_remate then
     return jsonb_build_object('ok', false, 'error', 'token_otro_remate'); end if;
@@ -70,7 +85,7 @@ create or replace function public.stock_evento_borrar(p_token text, p_remate tex
 returns jsonb language plpgsql volatile security definer set search_path to 'public' as $$
 declare v_tok public.remito_tokens;
 begin
-  v_tok := public.remito_token_resolver(p_token, 'stock_evento');
+  v_tok := public.stock_evento_token(p_token);
   if v_tok.id is null then return jsonb_build_object('ok', false, 'error', 'token_invalido'); end if;
   if v_tok.remate is not null and v_tok.remate is distinct from p_remate then
     return jsonb_build_object('ok', false, 'error', 'token_otro_remate'); end if;
@@ -86,7 +101,7 @@ grant execute on function public.stock_evento_guardar(text,text,text,text,boolea
 grant execute on function public.stock_evento_borrar(text,text,text,text) to anon, authenticated;
 
 -- ---------------------------------------------------------------------------
--- Token para el link de Fernando (válido 1 año, todos los remates).
+-- Token para el link de Fernando (válido 1 año, todos los remates). Ya creado: id 47.
 -- Devuelve el token UNA sola vez: copialo y armá el link
 --   https://darwashsa-ux.github.io/darwash-dte/stock-evento.html?t=TOKEN
 -- (en la base queda sólo el hash; no lo pegues en el repo, que es público)
@@ -94,7 +109,7 @@ grant execute on function public.stock_evento_borrar(text,text,text,text) to ano
 with t as (select encode(extensions.gen_random_bytes(24), 'hex') as tok),
 ins as (
   insert into public.remito_tokens (token_hash, alcance, remate, valido_desde, valido_hasta, activo, nota, creado_por)
-  select extensions.digest(tok, 'sha256'), array['tropas_remate','stock_evento'], null, now(), now() + interval '1 year',
+  select extensions.digest(tok, 'sha256'), array['tropas_remate'], null, now(), now() + interval '1 year',
          true, 'stock del evento - Fernando', current_user
     from t
   returning id
