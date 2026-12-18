@@ -657,6 +657,7 @@ function renderEventos(){
           +'<button class="btn btn-ghost btn-xs ver-egr-btn" data-codigo="'+esc(r.codigo)+'">Egresos</button>'
           +'<button class="btn btn-ghost btn-xs link-rem-btn" data-codigo="'+esc(r.codigo)+'" data-tipo="ingreso">Link ingreso</button>'
           +'<button class="btn btn-ghost btn-xs link-rem-btn" data-codigo="'+esc(r.codigo)+'" data-tipo="egreso">Link egreso</button>'
+          +'<a class="btn btn-ghost btn-xs" style="text-decoration:none" target="_blank" rel="noopener" href="stock-evento.html?remate='+encodeURIComponent(r.codigo)+'" title="Armar tropas y DTE de salida tachando el stock SIGSA (apto China)">Stock y tropas</a>'
         +'</div>'
       +'</div>'
     +'</section>';

@@ -128,7 +128,7 @@ const SB_URL='https://qkrrumlbvspbxjoxvxho.supabase.co';
 const SB_KEY='sb_publishable_ZKjsxf9lkh4tgkhAayDvbA_6DOE7E6d';
 const H={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY};
 const qs=new URLSearchParams(location.search);
-const TOKEN=(()=>{const t=qs.get('t');if(t){try{localStorage.setItem('stock_evento_token',t);}catch(_){}return t;}try{return localStorage.getItem('stock_evento_token')||'';}catch(_){return '';}})();
+let TOKEN=(()=>{const t=qs.get('t');if(t){try{localStorage.setItem('stock_evento_token',t);}catch(_){}return t;}try{return localStorage.getItem('stock_evento_token')||'';}catch(_){return '';}})();
 
 // Categorías: remates-app (sigla) ↔ SIGSA (nombre). NOV junta Novillo + Novillito.
 const CATS=[['VA','Vaca'],['VQ','Vaquillona'],['NOV','Novillo / Novillito'],['TORO','Toro'],['MEJ','Torito/MEJ'],['TM','Ternero'],['TH','Ternera'],['OTRO','Otros']];
@@ -185,11 +185,12 @@ async function cargarRemate(){
   S.err='';S.edit={};
   S.ev=(S.maestro.remates||[]).find(e=>e.codigo===S.remate)||null;
   render();
-  if(!TOKEN){S.err=ERR.token_invalido;render();return;}
+  if(!TOKEN){pedirClave();return;}
   const [rt,rm]=await Promise.all([
     rpc('tropas_para_egreso',{p_token:TOKEN,p_remate:S.remate,p_q:null}),
     rpc('stock_evento_leer',{p_token:TOKEN,p_remate:S.remate})
   ]);
+  if(rt.error==='token_invalido'){pedirClave(true);return;}
   if(!rt.ok){S.err='Tropas: '+errTxt(rt);S.tropas=[];}
   else S.tropas=(rt.tropas||[]).map(t=>({...t,clave:t.tropa==='Sin nombre'?'':String(t.tropa||'').trim().replace(/\s+/g,' ').toUpperCase()}));
   S.marcas={};
@@ -424,6 +425,14 @@ async function accion(act,k,C,btn){
 function confirmar(btn){if(btn.dataset.conf==='1') return true;btn.dataset.conf='1';btn.textContent='¿Seguro? tocá de nuevo';setTimeout(()=>{btn.dataset.conf='';btn.textContent='Liberar';},3000);return false;}
 function alertar(txt){S.err=txt;render();window.scrollTo({top:0,behavior:'smooth'});}
 function usuario(){return ($('usuario').value||'').trim()||'sin nombre';}
+
+// Sin clave guardada en este navegador: se pide una sola vez (no va embebida en ninguna página)
+function pedirClave(mala){
+  $('main').innerHTML='<div class="card" style="max-width:520px"><h2>Clave de acceso</h2>'
+    +'<div class="sub">'+(mala?'La clave guardada no sirve. ':'')+'Pegá la clave de "Stock del evento" que te pasó Leo. Se guarda en este navegador y no se vuelve a pedir.</div>'
+    +'<div class="acc"><input id="clave" class="txt mono" style="width:100%;height:40px" placeholder="Clave"/><button id="clOk" class="btn pri">Entrar</button></div></div>';
+  $('clOk').onclick=()=>{const v=$('clave').value.trim();if(v.length<16) return;TOKEN=v;try{localStorage.setItem('stock_evento_token',v);}catch(_){}cargarRemate();};
+}
 
 /* ---------------- inicio ---------------- */
 (async function(){
