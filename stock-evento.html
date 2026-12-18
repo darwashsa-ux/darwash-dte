@@ -380,7 +380,7 @@ function tropaHtml(t,C){
   h+='<div class="acc" style="margin-top:8px">'+(bloq
     ?'<span class="okm">DTE '+esc(m.nro_dte)+(m.usuario?' · '+esc(m.usuario):'')+'</span><button class="btn sm" data-act="reabrir" data-k="'+esc(k)+'">Corregir</button>'
     :'<button class="btn sm pri" data-act="sugerir" data-k="'+esc(k)+'">Completar sugerido</button>'
-      +(totTom?'<button class="btn sm" data-act="ninguno" data-k="'+esc(k)+'">Limpiar</button>':'')
+      +(m?'<button class="btn sm" data-act="ninguno" data-k="'+esc(k)+'">Limpiar</button>':'')
       +'<input class="txt mono dte" data-k="'+esc(k)+'" placeholder="N° DTE" value="'+esc(dteFmt(dd))+'"/>'
       +'<button class="btn sm ok" data-act="emitir" data-k="'+esc(k)+'"'+(dteOk(dd)&&totTom?'':' disabled')+'>Emitido</button>')+'</div></div>';
   return h;
