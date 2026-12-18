@@ -1,4 +1,5 @@
 -- Guías provinciales (Bs As: Casares, Villegas) del stock del evento.
+-- APLICADO en prod 18/12/2026 con OK de Leo.
 -- Una fila por remisión/guía leída de los PDF "Ingreso a Feria" del municipio.
 -- Se accede sólo por RPC con el token de stock_evento (stock_evento_token).
 
