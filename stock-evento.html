@@ -121,6 +121,8 @@ table.libro tr.agot td.em{text-decoration:line-through}
 .tabs{display:flex;gap:6px}
 .tab{height:40px;padding:0 18px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);font-weight:700;font-size:14px;color:var(--text-2)}
 .tab.on{background:var(--text);border-color:var(--text);color:#fff}
+.catsel{align-items:center;gap:8px}
+.tab.catb{height:34px;padding:0 14px;font-size:13px}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pick label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
 .pick select{height:46px;font-size:15px;font-weight:600}
@@ -159,7 +161,7 @@ const bucketSigsa=c=>SIGSA2B[c]||'OTRO';
 const bucketApp=s=>CATN[s]?s:'OTRO';
 const FILAS_MUERTAS=new Set(['ANULADO','ELIMINADO']);
 
-const S={dest:{},lotes:{},china:{},sale:{},guardando:false,maestro:null,remate:'',ev:null,tropas:[],marcas:{},err:'',tab:'armar',comp:'',tk:'',abiertas:new Set(),edit:{},libro:{cat:'',q:'',solo:false,usado:false}};
+const S={catSel:{},dest:{},lotes:{},china:{},sale:{},guardando:false,maestro:null,remate:'',ev:null,tropas:[],marcas:{},err:'',tab:'armar',comp:'',tk:'',abiertas:new Set(),edit:{},libro:{cat:'',q:'',solo:false,usado:false}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -433,11 +435,20 @@ function tropaHtml(t,C){
     +(ls.length?'<div style="overflow-x:auto"><table class="lotes"><thead><tr><th>Corral</th><th style="text-align:left">Vendedor</th><th style="text-align:center">Cat</th><th>Cab</th><th>Kg prom</th><th style="text-align:left">DTE entrada</th></tr></thead><tbody>'+lrows
       +'<tr class="tot-row"><td></td><td style="text-align:left"><b>Total tropa</b></td><td></td><td class="n"><b>'+fmt(totNec)+'</b></td><td></td><td></td></tr></tbody></table></div>':'');
   // stock por DTE de entrada, por categoría
-  Object.entries(nec).sort((a,b)=>CATS.findIndex(c=>c[0]===a[0])-CATS.findIndex(c=>c[0]===b[0])).forEach(([b,n])=>{
+  const necOrd=Object.entries(nec).sort((a,b)=>CATS.findIndex(c=>c[0]===a[0])-CATS.findIndex(c=>c[0]===b[0]));
+  // tropa con más de una categoría: se elige cuál ver (arranca en la primera que falta completar)
+  let ver=null;
+  if(necOrd.length>1){
+    const est=necOrd.map(([b,n])=>{const tm=renglones(C,b,toma,ctx).reduce((a,r)=>a+r.mio,0);return {b,n,tm};});
+    ver=S.catSel[k];if(!est.some(e=>e.b===ver)) ver=(est.find(e=>e.tm!==e.n)||est[0]).b;S.catSel[k]=ver;
+    h+='<div class="st-h catsel"><b>Stock disponible</b>'+est.map(e=>'<button class="tab catb'+(e.b===ver?' on':'')+'" data-k="'+esc(k)+'" data-b="'+e.b+'">'+esc(CATN[e.b])+' '+fmt(e.tm)+'/'+fmt(e.n)+(e.tm===e.n?' ✓':'')+'</button>').join('')+'</div>';
+  }
+  necOrd.forEach(([b,n])=>{
+    if(ver&&b!==ver) return;
     const rs=renglones(C,b,toma,ctx),tomado=rs.reduce((a,r)=>a+r.mio,0),falta=n-tomado,d=C.disp[b];
     const tomadoNo=rs.reduce((a,r)=>a+(r.apto==='no'?r.mio:0),0),tomadoFaena=rs.reduce((a,r)=>a+(r.fin==='faena'?r.mio:0),0);
     const gMal=rs.filter(r=>r.mio&&r.gDisp!=null&&r.gDisp<0);
-    h+='<div class="st-h"><b>Stock disponible · '+esc(CATN[b])+'</b><span>Necesita <b>'+fmt(n)+'</b> · tomadas <b>'+fmt(tomado)+'</b> · '+(falta>0?'<span class="alerta">faltan '+fmt(falta)+'</span>':falta<0?'<span class="alerta">sobran '+fmt(-falta)+'</span>':'<span class="okm">completo ✓</span>')+'</span>'
+    h+='<div class="st-h"'+(ver?' style="border-top:0;margin-top:6px;padding-top:0"':'')+'><b>Stock disponible · '+esc(CATN[b])+'</b><span>Necesita <b>'+fmt(n)+'</b> · tomadas <b>'+fmt(tomado)+'</b> · '+(falta>0?'<span class="alerta">faltan '+fmt(falta)+'</span>':falta<0?'<span class="alerta">sobran '+fmt(-falta)+'</span>':'<span class="okm">completo ✓</span>')+'</span>'
       +'<span class="muted">Quedan en SIGSA: '+fmt(d.si)+' apto · '+fmt(d.no)+' NO apto</span></div>'
       +(china&&tomadoNo?'<div class="alerta">Va a China y tiene '+tomadoNo+' NO aptas tomadas.</div>':'')
       +(dest==='establecimiento'&&tomadoFaena?'<div class="alerta">Va a establecimiento y tiene '+tomadoFaena+' de DTE con motivo faena: tienen que ser de invernada.</div>':'')
@@ -470,6 +481,7 @@ function bind(C){
   const lq=$('lbQ');if(lq) lq.onchange=()=>{S.libro.q=lq.value.trim();render();};
   const ls=$('lbSolo');if(ls) ls.onchange=()=>{S.libro.solo=ls.checked;render();};
   const lu=$('lbUsado');if(lu) lu.onchange=()=>{S.libro.usado=lu.checked;render();};
+  document.querySelectorAll('.catb').forEach(b=>b.onclick=()=>{S.catSel[b.dataset.k]=b.dataset.b;render();});
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.aviso='';render();});
   const fg=$('fGuias');if(fg) fg.onchange=()=>{if(fg.files.length) cargarGuias([...fg.files]);};
   document.querySelectorAll('[data-borrar-ing]').forEach(b=>b.onclick=()=>{const t=b.textContent;if(!confirmar(b,t)) return;const v=b.dataset.borrarIng;borrarGuias(v==='*'?null:v);});
