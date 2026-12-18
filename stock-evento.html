@@ -90,6 +90,8 @@ tr.det td{background:var(--surface-2);font-size:12px;white-space:normal}
 .acc .txt{height:30px;width:132px;font-size:13px}
 .muted{color:var(--muted);font-size:12px}
 .hidden{display:none!important}
+.chip.fae{background:#FDECEC;color:#8A1C1C}
+.chip.inv{background:var(--green-soft);color:var(--green-text)}
 table.lotes{font-size:13px}
 table.lotes td,table.lotes th{padding:6px 8px}
 table.lotes input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);cursor:pointer}
@@ -112,6 +114,8 @@ table.stk .q{width:58px}
 .lista button{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:7px 10px;font-size:13px}
 .lista button:hover{border-color:var(--teal)}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
 </head>
 <body>
 <div class="hd">
@@ -141,7 +145,7 @@ const bucketSigsa=c=>SIGSA2B[c]||'OTRO';
 const bucketApp=s=>CATN[s]?s:'OTRO';
 const FILAS_MUERTAS=new Set(['ANULADO','ELIMINADO']);
 
-const S={lotes:{},china:{},sale:{},guardando:false,maestro:null,remate:'',ev:null,tropas:[],marcas:{},err:'',tab:'armar',comp:'',tk:'',abiertas:new Set(),edit:{}};
+const S={dest:{},lotes:{},china:{},sale:{},guardando:false,maestro:null,remate:'',ev:null,tropas:[],marcas:{},err:'',tab:'armar',comp:'',tk:'',abiertas:new Set(),edit:{}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -232,10 +236,15 @@ function calcular(){
   filas.forEach(f=>{
     if(f.tipo_movimiento!=='ENTRADA'||FILAS_MUERTAS.has(String(f.estado||'').toUpperCase())) return;
     const key=f.documento+'|'+f.categoria;
-    const e=entradas[key]=entradas[key]||{key,doc:f.documento,emisor:f.emisor_nombre,origen:f.origen,categoria:f.categoria,b:bucketSigsa(f.categoria),apto:String(f.apto_china||'').toUpperCase()==='SI'?'si':'no',n:0};
+    const e=entradas[key]=entradas[key]||{key,doc:f.documento,emisor:f.emisor_nombre,cuit:cuitDig(f.emisor_cuit),origen:f.origen,categoria:f.categoria,b:bucketSigsa(f.categoria),apto:String(f.apto_china||'').toUpperCase()==='SI'?'si':'no',motivo:f.motivo||'',fin:finDe(f.motivo),n:0};
     e.n+=Number(f.enviado)||0;
   });
   Object.values(entradas).forEach(e=>{e.usado=usado[e.key]||0;e.disp=e.n-e.usado;});
+  // guías provinciales (BsAs): stock por CUIT × categoría, menos lo tomado acá de DTE de ese CUIT
+  const G=guiasDe(S.remate);const gTot={},gDocs={},gUsado={};
+  (G?G.docs:[]).forEach(d=>Object.entries(d.cats).forEach(([cat,n])=>{const gk=d.cuit+'|'+cat;gTot[gk]=(gTot[gk]||0)+n;(gDocs[gk]=gDocs[gk]||[]).push((d.tipo==='Guia'?'Guía ':'Rem ')+d.nro+' ('+n+')');}));
+  Object.values(entradas).forEach(e=>{const gk=e.cuit+'|'+e.categoria;gUsado[gk]=(gUsado[gk]||0)+e.usado;});
+  Object.values(entradas).forEach(e=>{const gk=e.cuit+'|'+e.categoria;e.gk=gk;e.gTot=G?(gTot[gk]||0):null;e.gDocs=gDocs[gk]||[];e.gDisp=G?(gTot[gk]||0)-(gUsado[gk]||0):null;});
   return {ent,sal,emi,res,disp,docsSal,detalle,aptoDte,entradas:Object.values(entradas)};
 }
 
@@ -248,7 +257,8 @@ function render(){
   let h='';
   if(S.err) h+='<div class="msg err">'+esc(S.err)+'</div>';
   h+='<div class="tabs"><button class="tab'+(S.tab==='armar'?' on':'')+'" data-tab="armar">Armar tropa</button><button class="tab'+(S.tab==='stock'?' on':'')+'" data-tab="stock">Stock</button></div>';
-  h+=S.tab==='stock'?stockCard(C,i):armarCard(C);
+  if(S.aviso) h+='<div class="msg info">'+esc(S.aviso)+'</div>';
+  h+=S.tab==='stock'?stockCard(C,i)+guiasCard(C):armarCard(C);
   M.innerHTML=h;
   bind(C);
 }
@@ -291,6 +301,12 @@ function estadoTropa(t,C){
 }
 // asignación por categoría, sin las claves internas (_dtes)
 function siglas(a){const o={};Object.entries(a||{}).forEach(([k,v])=>{if(k[0]!=='_') o[k]=v;});return o;}
+const cuitDig=c=>String(c||'').replace(/\D/g,'');
+const finDe=m=>/^\s*faena/i.test(m||'')?'faena':'invernada';
+// destino de la tropa: frigorífico (faena) o establecimiento (invernada); por defecto sale del destino de los lotes
+function destDe(k){if(k in S.dest) return S.dest[k];const m=S.marcas[k];if(m&&m.asignacion&&m.asignacion._destino) return m.asignacion._destino;
+  const ls=S.lotes[k]||[];return ls.some(l=>String(l.destino||'').toLowerCase()==='invernada')&&!ls.some(l=>String(l.destino||'').toLowerCase()==='faena')?'establecimiento':'frigorifico';}
+function ctxDe(k){return {china:chinaDe(k),dest:destDe(k)};}
 function chinaDe(k){if(k in S.china) return S.china[k];const m=S.marcas[k];return !!(m&&m.va_china);}
 
 function armarCard(C){
@@ -334,10 +350,16 @@ function necesidad(t){
 }
 function tomaDe(m){return {...(((m||{}).asignacion||{})._dtes||{})};}
 // renglones de stock de una categoría para esta tropa: disponible = lo que queda + lo que ya tomó esta tropa
-function renglones(C,b,toma,china){
+// Orden: lo ya tomado; si va a frigorífico, primero motivo FAENA; si no va a China, primero NO aptas; después el que más tiene.
+// A establecimiento sólo sirven las de INVERNADA; a China sólo las aptas.
+function renglones(C,b,toma,ctx){
+  ctx=ctx||{};const china=!!ctx.china,dest=ctx.dest;
   return C.entradas.filter(e=>e.b===b).map(e=>({...e,mio:Number(toma[e.key])||0,libre:e.disp+(Number(toma[e.key])||0)}))
-    .filter(e=>e.mio>0||(e.libre>0&&(!china||e.apto==='si')))
-    .sort((x,y)=>(y.mio>0)-(x.mio>0)||(china?0:(x.apto===y.apto?0:x.apto==='no'?-1:1))||y.libre-x.libre||String(x.emisor).localeCompare(String(y.emisor)));
+    .filter(e=>e.mio>0||(e.libre>0&&(ctx.todo||((!china||e.apto==='si')&&(dest!=='establecimiento'||e.fin==='invernada')))))
+    .sort((x,y)=>(y.mio>0)-(x.mio>0)
+      ||(dest==='frigorifico'?(x.fin===y.fin?0:x.fin==='faena'?-1:1):0)
+      ||(china?0:(x.apto===y.apto?0:x.apto==='no'?-1:1))
+      ||y.libre-x.libre||String(x.emisor).localeCompare(String(y.emisor)));
 }
 function asigDeToma(C,toma){
   const a={};const por={};C.entradas.forEach(e=>{por[e.key]=e;});
@@ -346,7 +368,7 @@ function asigDeToma(C,toma){
 }
 
 function tropaHtml(t,C){
-  const k=keyT(t),m=S.marcas[k],st=estadoTropa(t,C),bloq=m&&m.estado==='emitido',china=chinaDe(k);
+  const k=keyT(t),m=S.marcas[k],st=estadoTropa(t,C),bloq=m&&m.estado==='emitido',china=chinaDe(k),dest=destDe(k),ctx={china,dest};
   const toma=tomaDe(m),nec=necesidad(t),ls=lotesDe(t);
   const cor=(t.corrales||[]).length?'Corral '+t.corrales.join(', '):'';
   const totNec=Object.values(nec).reduce((a,b)=>a+b,0),totTom=Object.values(toma).reduce((a,b)=>a+(Number(b)||0),0);
@@ -357,23 +379,29 @@ function tropaHtml(t,C){
   let h='<div class="tr card'+(china?' china':'')+(bloq?' emitido':'')+'">'
     +'<div class="tr-h"><div class="nm"><b>'+esc(t.comprador)+' · '+esc(t.tropa)+'</b><span>'+(t.comprador_feria&&t.comprador_feria!==t.comprador?esc(t.comprador_feria)+' · ':'')+esc(cor)+'</span></div>'
     +'<div style="text-align:right"><div class="tot">'+fmt(totTom)+' / '+fmt(totNec)+'</div><span class="chip '+st.k+'">'+esc(st.txt)+'</span></div></div>'
-    +'<label class="sw"><input type="checkbox" class="china" data-k="'+esc(k)+'"'+(china?' checked':'')+(bloq?' disabled':'')+'/> Va a China (sólo aptas)</label>'
+    +'<div class="acc"><label class="sw">Destino <select class="sel dest" data-k="'+esc(k)+'"'+(bloq?' disabled':'')+'><option value="frigorifico"'+(dest==='frigorifico'?' selected':'')+'>Frigorífico (faena primero)</option><option value="establecimiento"'+(dest==='establecimiento'?' selected':'')+'>Establecimiento (sólo invernada)</option></select></label>'
+    +'<label class="sw"><input type="checkbox" class="china" data-k="'+esc(k)+'"'+(china?' checked':'')+(bloq?' disabled':'')+'/> Va a China (sólo aptas)</label></div>'
     +(ls.length?'<div style="overflow-x:auto"><table class="lotes"><thead><tr><th>Corral</th><th style="text-align:left">Vendedor</th><th style="text-align:center">Cat</th><th>Cab</th><th>Kg prom</th><th style="text-align:left">DTE entrada</th></tr></thead><tbody>'+lrows
       +'<tr class="tot-row"><td></td><td style="text-align:left"><b>Total tropa</b></td><td></td><td class="n"><b>'+fmt(totNec)+'</b></td><td></td><td></td></tr></tbody></table></div>':'');
   // stock por DTE de entrada, por categoría
   Object.entries(nec).sort((a,b)=>CATS.findIndex(c=>c[0]===a[0])-CATS.findIndex(c=>c[0]===b[0])).forEach(([b,n])=>{
-    const rs=renglones(C,b,toma,china),tomado=rs.reduce((a,r)=>a+r.mio,0),falta=n-tomado,d=C.disp[b];
-    const tomadoNo=rs.reduce((a,r)=>a+(r.apto==='no'?r.mio:0),0);
+    const rs=renglones(C,b,toma,ctx),tomado=rs.reduce((a,r)=>a+r.mio,0),falta=n-tomado,d=C.disp[b];
+    const tomadoNo=rs.reduce((a,r)=>a+(r.apto==='no'?r.mio:0),0),tomadoFaena=rs.reduce((a,r)=>a+(r.fin==='faena'?r.mio:0),0);
+    const gMal=rs.filter(r=>r.mio&&r.gDisp!=null&&r.gDisp<0);
     h+='<div class="st-h"><b>Stock disponible · '+esc(CATN[b])+'</b><span>Necesita <b>'+fmt(n)+'</b> · tomadas <b>'+fmt(tomado)+'</b> · '+(falta>0?'<span class="alerta">faltan '+fmt(falta)+'</span>':falta<0?'<span class="alerta">sobran '+fmt(-falta)+'</span>':'<span class="okm">completo ✓</span>')+'</span>'
       +'<span class="muted">Quedan en SIGSA: '+fmt(d.si)+' apto · '+fmt(d.no)+' NO apto</span></div>'
       +(china&&tomadoNo?'<div class="alerta">Va a China y tiene '+tomadoNo+' NO aptas tomadas.</div>':'')
-      +(rs.length?'<div style="overflow-x:auto"><table class="lotes stk"><thead><tr><th></th><th style="text-align:left">Vendedor (emisor)</th><th style="text-align:left">DTE entrada</th><th style="text-align:left">RENSPA origen</th><th style="text-align:left">Cat SIGSA</th><th style="text-align:center">China</th><th>Disponible</th><th>Tomar</th></tr></thead><tbody>'
+      +(dest==='establecimiento'&&tomadoFaena?'<div class="alerta">Va a establecimiento y tiene '+tomadoFaena+' de DTE con motivo faena: tienen que ser de invernada.</div>':'')
+      +(gMal.length?'<div class="alerta">Te pasaste de la guía provincial en: '+gMal.map(r=>esc(r.emisor)).join(', ')+'.</div>':'')
+      +(rs.length?'<div style="overflow-x:auto"><table class="lotes stk"><thead><tr><th></th><th style="text-align:left">Vendedor (emisor)</th><th style="text-align:left">DTE entrada</th><th style="text-align:left">RENSPA origen</th><th style="text-align:left">Cat SIGSA</th><th style="text-align:left">Motivo</th><th style="text-align:center">China</th><th>Disponible</th><th style="text-align:left">Guía prov.</th><th>Tomar</th></tr></thead><tbody>'
         +rs.map(r=>'<tr class="'+(r.mio?'lt-ok':'')+'"><td><input type="checkbox" class="tk" data-key="'+esc(r.key)+'" data-b="'+b+'"'+(r.mio?' checked':'')+(bloq?' disabled':'')+'/></td>'
           +'<td style="text-align:left">'+esc(r.emisor)+'</td><td class="n" style="text-align:left">'+esc(r.doc)+'</td><td class="n" style="text-align:left">'+esc(r.origen)+'</td><td style="text-align:left">'+esc(r.categoria)+'</td>'
+          +'<td style="text-align:left"><span class="chip '+(r.fin==='faena'?'fae':'inv')+'">'+esc(r.motivo||'—')+'</span></td>'
           +'<td style="text-align:center"><span class="chip '+r.apto+'">'+(r.apto==='si'?'APTO':'NO')+'</span></td>'
           +'<td class="n disp">'+fmt(r.libre-r.mio)+'</td>'
+          +'<td style="text-align:left;white-space:normal;font-size:12px">'+(r.gTot==null?'<span class="muted">sin cargar</span>':!r.gTot?'<span class="alerta">no figura</span>':'<span class="'+(r.gDisp<0?'alerta':'')+'">quedan '+fmt(r.gDisp)+'</span><br><span class="muted">'+esc(r.gDocs.join(', '))+'</span>')+'</td>'
           +'<td><input class="q'+(r.apto==='si'?' si':'')+'" data-key="'+esc(r.key)+'" inputmode="numeric" value="'+(r.mio||'')+'"'+(bloq?' disabled':'')+'/></td></tr>').join('')
-        +'</tbody></table></div>':'<div class="alerta">No queda stock '+(china?'apto China ':'')+'de '+esc(CATN[b])+' en los DTE de entrada.</div>');
+        +'</tbody></table></div>':'<div class="alerta">No queda stock '+(china?'apto China ':'')+(dest==='establecimiento'?'de invernada ':'')+'de '+esc(CATN[b])+' en los DTE de entrada.</div>');
   });
   const dteVal=(S.edit[k]&&S.edit[k].dte!=null)?S.edit[k].dte:(m&&m.nro_dte)||'';
   const dd=dteDigits(dteVal);
@@ -389,17 +417,20 @@ function tropaHtml(t,C){
 /* ---------------- eventos ---------------- */
 function bind(C){
   document.querySelectorAll('tr.cat').forEach(tr=>tr.onclick=()=>{const b=tr.dataset.cat;S.abiertas.has(b)?S.abiertas.delete(b):S.abiertas.add(b);render();});
-  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render();});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.aviso='';render();});
+  const fg=$('fGuias');if(fg) fg.onchange=()=>{if(fg.files.length) cargarGuias([...fg.files]);};
+  const bg=$('bBorrarGuias');if(bg) bg.onclick=()=>{if(!confirmar(bg,'Borrar')) return;try{localStorage.removeItem('guias_prov|'+S.remate);}catch(_){}render();};
   const sc=$('selComp');if(sc) sc.onchange=()=>{S.comp=sc.value;S.tk='';render();};
   const st=$('selTropa');if(st) st.onchange=()=>{S.tk=st.value;render();};
   document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{S.tk=b.dataset.pick;render();});
   const t=S.tropas.find(x=>keyT(x)===S.tk);if(!t) return;
   const k=keyT(t);
   document.querySelectorAll('input.china').forEach(el=>el.onchange=()=>{S.china[k]=el.checked;if(S.marcas[k]) guardar(t,C,tomaDe(S.marcas[k])); else render();});
+  document.querySelectorAll('select.dest').forEach(el=>el.onchange=()=>{S.dest[k]=el.value;if(S.marcas[k]) guardar(t,C,tomaDe(S.marcas[k])); else render();});
   document.querySelectorAll('input.tk').forEach(el=>el.onchange=()=>{
     const toma=tomaDe(S.marcas[k]),key=el.dataset.key,b=el.dataset.b;
     if(!el.checked) delete toma[key];
-    else{const r=renglones(C,b,toma,false).find(x=>x.key===key);const nec=necesidad(t)[b]||0;
+    else{const r=renglones(C,b,toma,{todo:true}).find(x=>x.key===key);const nec=necesidad(t)[b]||0;
       const ya=Object.entries(toma).reduce((a,[kk,n])=>a+(C.entradas.find(e=>e.key===kk&&e.b===b)?Number(n)||0:0),0);
       const n=Math.max(0,Math.min(r?r.libre:0,nec-ya));if(!n){render();return;}toma[key]=n;}
     guardar(t,C,toma);
@@ -426,7 +457,7 @@ async function guardar(t,C,toma,estado,dte){
     if(m){const r=await rpc('stock_evento_borrar',{p_token:TOKEN,p_remate:S.remate,p_grupo:t.grupo,p_clave:t.clave});if(!r.ok){alertar(errTxt(r));return false;}delete S.marcas[k];}
     render();return true;
   }
-  const asig=asigDeToma(C,toma),china=chinaDe(k);
+  const asig=asigDeToma(C,toma),china=chinaDe(k);asig._destino=destDe(k);
   const r=await rpc('stock_evento_guardar',{p_token:TOKEN,p_remate:S.remate,p_grupo:t.grupo,p_clave:t.clave,p_china:china,p_asig:asig,p_dte:dte||null,p_estado:estado,p_usuario:usuario()});
   if(!r.ok){alertar(errTxt(r));return false;}
   S.marcas[k]={remate:S.remate,grupo:t.grupo,clave:t.clave,va_china:china,asignacion:asig,nro_dte:dte||null,estado,usuario:usuario(),updated_at:new Date().toISOString()};
@@ -437,10 +468,10 @@ async function accion(act,k,C,btn){
   const m=S.marcas[k],toma=tomaDe(m);
   if(act==='sugerir'){
     // completa lo que falta en cada categoría: si no va a China, primero NO aptas; de los DTE con más disponible
-    const china=chinaDe(k);
+    const ctx=ctxDe(k);
     Object.entries(necesidad(t)).forEach(([b,n])=>{
-      let falta=n-renglones(C,b,toma,china).reduce((a,r)=>a+r.mio,0);
-      renglones(C,b,toma,china).forEach(r=>{if(falta<=0) return;const libre=r.libre-r.mio;if(libre<=0) return;const x=Math.min(libre,falta);toma[r.key]=(Number(toma[r.key])||0)+x;falta-=x;});
+      let falta=n-renglones(C,b,toma,ctx).reduce((a,r)=>a+r.mio,0);
+      renglones(C,b,toma,ctx).forEach(r=>{if(falta<=0) return;const libre=r.libre-r.mio;if(libre<=0) return;const x=Math.min(libre,falta);toma[r.key]=(Number(toma[r.key])||0)+x;falta-=x;});
     });
     await guardar(t,C,toma);return;
   }
@@ -463,6 +494,58 @@ function pedirClave(mala){
     +'<div class="sub">'+(mala?'La clave guardada no sirve. ':'')+'Pegá la clave de "Stock del evento" que te pasó Leo. Se guarda en este navegador y no se vuelve a pedir.</div>'
     +'<div class="acc"><input id="clave" class="txt mono" style="width:100%;height:40px" placeholder="Clave"/><button id="clOk" class="btn pri">Entrar</button></div></div>';
   $('clOk').onclick=()=>{const v=$('clave').value.trim();if(v.length<16) return;TOKEN=v;try{localStorage.setItem('stock_evento_token',v);}catch(_){}cargarRemate();};
+}
+
+/* ---------------- guías provinciales (BsAs) ---------------- */
+// Se cargan los PDF "Ingreso a Feria" del municipio (Casares, Villegas). Quedan guardados en este navegador por remate.
+const CAT_PROV={VACAS:'Vaca',VACA:'Vaca',VAQUILLONAS:'Vaquillona',VAQUILLONA:'Vaquillona',NOVILLOS:'Novillo',NOVILLO:'Novillo',NOVILLITOS:'Novillito',NOVILLITO:'Novillito',TOROS:'Toro',TORO:'Toro',TORITOS:'Torito/MEJ',TORITO:'Torito/MEJ',TERNEROS:'Ternero',TERNERO:'Ternero',TERNERAS:'Ternera',TERNERA:'Ternera'};
+function guiasDe(rem){try{return JSON.parse(localStorage.getItem('guias_prov|'+rem)||'null');}catch(_){return null;}}
+function guardarGuias(rem,g){try{localStorage.setItem('guias_prov|'+rem,JSON.stringify(g));}catch(_){}}
+const arreglar=x=>{try{return /Ã/.test(x)?decodeURIComponent(escape(x)):x;}catch(_){return x;}};
+function parsearGuias(lineas){
+  const docs=[],ingresos=[];let cur=null;
+  lineas.forEach(raw=>{
+    const l=arreglar(raw);
+    let m=/Ingreso a Feria N[°º]?\s*:?\s*(\d+)/i.exec(l);if(m&&!/Continuacion/i.test(l)) ingresos.push(m[1]);
+    m=/^(.*?)\s+(\d{2}-\d{8}-\d)\s+(Remision\s*Nro\.?\s*(\d+)|Gu[ií]a\s+(\d+))/i.exec(l);
+    if(m){cur={nombre:m[1].trim(),cuit:cuitDig(m[2]),tipo:m[4]?'Remision':'Guia',nro:m[4]||m[5],cats:{}};docs.push(cur);return;}
+    if(!cur) return;
+    const re=/\b([A-ZÑ]{4,})\s+(\d+)\s*c\./g;let x;
+    while((x=re.exec(l))){const cat=CAT_PROV[x[1]];if(cat) cur.cats[cat]=(cur.cats[cat]||0)+Number(x[2]);}
+  });
+  return {docs:docs.filter(d=>Object.keys(d.cats).length),ingresos};
+}
+async function leerPdf(file){
+  if(!window.pdfjsLib) throw new Error('No cargó el lector de PDF');
+  const doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const lineas=[];
+  for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();const by={};
+    tc.items.forEach(it=>{if(!it.str.trim()) return;const y=Math.round(it.transform[5]/3)*3;(by[y]=by[y]||[]).push(it);});
+    Object.keys(by).map(Number).sort((a,b)=>b-a).forEach(y=>lineas.push(by[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(' ').replace(/\s+/g,' ').trim()));}
+  return lineas;
+}
+async function cargarGuias(files){
+  const prev=guiasDe(S.remate)||{docs:[],ingresos:[]};const vistos=new Set(prev.docs.map(d=>d.tipo+d.nro));let nuevos=0;
+  for(const f of files){
+    try{const g=parsearGuias(await leerPdf(f));g.docs.forEach(d=>{if(!vistos.has(d.tipo+d.nro)){vistos.add(d.tipo+d.nro);prev.docs.push(d);nuevos++;}});g.ingresos.forEach(i=>{if(!prev.ingresos.includes(i)) prev.ingresos.push(i);});}
+    catch(e){alertar('No pude leer '+f.name+': '+e.message);return;}
+  }
+  guardarGuias(S.remate,prev);S.err='';S.aviso='Guías provinciales: '+nuevos+' documentos nuevos ('+prev.docs.length+' en total).';render();
+}
+function guiasCard(C){
+  const G=guiasDe(S.remate);
+  let h='<div class="card"><h2>Guías provinciales</h2><div class="sub">Para remates en Buenos Aires (Casares, Villegas): cargá los PDF de "Ingreso a Feria" del municipio. Se cruzan por CUIT y categoría con los DTE de entrada y en cada renglón ves cuánto queda en la guía.</div>'
+    +'<div class="acc"><label class="btn pri" style="display:inline-flex;align-items:center">Cargar PDF<input type="file" id="fGuias" accept="application/pdf" multiple style="display:none"/></label>'
+    +(G?'<span class="muted">'+G.docs.length+' documentos · ingreso'+(G.ingresos.length>1?'s':'')+' '+esc(G.ingresos.join(', '))+'</span><button class="btn sm" id="bBorrarGuias">Borrar</button>':'<span class="muted">Sin guías cargadas para este remate.</span>')+'</div>';
+  if(G){
+    // diferencias SIGSA vs guía por CUIT × categoría
+    const sig={},nom={};C.entradas.forEach(e=>{sig[e.gk]=(sig[e.gk]||0)+e.n;nom[e.cuit]=e.emisor;});
+    const gt={};G.docs.forEach(d=>{nom[d.cuit]=nom[d.cuit]||d.nombre;Object.entries(d.cats).forEach(([c,n])=>{const k=d.cuit+'|'+c;gt[k]=(gt[k]||0)+n;});});
+    const ks=[...new Set([...Object.keys(sig),...Object.keys(gt)])].filter(k=>(sig[k]||0)!==(gt[k]||0)).sort((a,b)=>String(nom[a.split('|')[0]]).localeCompare(String(nom[b.split('|')[0]])));
+    h+=ks.length?'<div class="aviso" style="margin-top:8px">'+ks.length+' diferencias entre SIGSA y las guías:</div><table class="lotes" style="margin-top:4px"><thead><tr><th style="text-align:left">Productor</th><th style="text-align:left">Categoría</th><th>DTE SIGSA</th><th>Guía prov.</th></tr></thead><tbody>'
+      +ks.map(k=>{const [c,cat]=k.split('|');return '<tr><td style="text-align:left">'+esc(nom[c]||c)+'</td><td style="text-align:left">'+esc(cat)+'</td><td class="n">'+fmt(sig[k]||0)+'</td><td class="n">'+fmt(gt[k]||0)+'</td></tr>';}).join('')+'</tbody></table>'
+      :'<div class="okm" style="margin-top:8px">SIGSA y guías coinciden por productor y categoría.</div>';
+  }
+  return h+'</div>';
 }
 
 /* ---------------- inicio ---------------- */
