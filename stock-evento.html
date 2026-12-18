@@ -122,6 +122,18 @@ table.libro tr.agot td.em{text-decoration:line-through}
 .tab{height:40px;padding:0 18px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);font-weight:700;font-size:14px;color:var(--text-2)}
 .tab.on{background:var(--text);border-color:var(--text);color:#fff}
 .catsel{align-items:center;gap:8px}
+table.det td{white-space:nowrap;vertical-align:top}
+em.fx{font-style:normal;font-weight:700;color:var(--text)}
+table.det td.cant{font-size:15px;font-weight:700}
+@media print{
+  body{background:#fff}
+  .hd,.tabs,.msg,.noprint,.main>.card:not(#detalle){display:none!important}
+  .main{max-width:none;padding:0}
+  #detalle{border:0;padding:0}
+  #detalle table{font-size:11px}
+  #detalle table td,#detalle table th{padding:4px 5px}
+  @page{size:A4 landscape;margin:10mm}
+}
 .tab.catb{height:34px;padding:0 14px;font-size:13px}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pick label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
@@ -161,7 +173,7 @@ const bucketSigsa=c=>SIGSA2B[c]||'OTRO';
 const bucketApp=s=>CATN[s]?s:'OTRO';
 const FILAS_MUERTAS=new Set(['ANULADO','ELIMINADO']);
 
-const S={catSel:{},dest:{},lotes:{},china:{},sale:{},guardando:false,maestro:null,remate:'',ev:null,tropas:[],marcas:{},err:'',tab:'armar',comp:'',tk:'',abiertas:new Set(),edit:{},libro:{cat:'',q:'',solo:false,usado:false}};
+const S={detalle:'',catSel:{},dest:{},lotes:{},china:{},sale:{},guardando:false,maestro:null,remate:'',ev:null,tropas:[],marcas:{},err:'',tab:'armar',comp:'',tk:'',abiertas:new Set(),edit:{},libro:{cat:'',q:'',solo:false,usado:false}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -266,7 +278,15 @@ function calcular(){
   (G?G.docs:[]).forEach(d=>Object.entries(d.cats).forEach(([cat,n])=>{const gk=d.cuit+'|'+cat;gTot[gk]=(gTot[gk]||0)+n;(gDocs[gk]=gDocs[gk]||[]).push((d.tipo==='Guia'?'Guía ':'Rem ')+d.nro+' ('+n+')');}));
   Object.values(entradas).forEach(e=>{const gk=e.cuit+'|'+e.categoria;gUsado[gk]=(gUsado[gk]||0)+e.usado;});
   Object.values(entradas).forEach(e=>{const gk=e.cuit+'|'+e.categoria;e.gk=gk;e.gTot=G?(gTot[gk]||0):null;e.gDocs=gDocs[gk]||[];e.gDisp=G?(gTot[gk]||0)-(gUsado[gk]||0):null;});
-  return {ent,sal,emi,res,disp,docsSal,detalle,aptoDte,entradas:Object.values(entradas)};
+  const resto={};(G?G.docs:[]).forEach(d=>Object.entries(d.cats).forEach(([cat,n])=>{(resto[d.cuit+'|'+cat]=resto[d.cuit+'|'+cat]||[]).push({tipo:d.tipo,nro:d.nro,inm:d.inm?Object.keys(d.inm):[],q:Number(n)||0});}));
+  const gAsig={};
+  Object.values(S.marcas).slice().sort((a,b)=>String(a.updated_at||'').localeCompare(String(b.updated_at||''))).forEach(m=>{
+    const mk=m.grupo+'|'+m.clave;gAsig[mk]={};
+    Object.entries(((m.asignacion||{})._dtes)||{}).forEach(([key,n])=>{n=Number(n)||0;const e=entradas[key];if(!n||!e) return;
+      const out=[];(resto[e.gk]||[]).forEach(d=>{if(n<=0||d.q<=0) return;const x=Math.min(n,d.q);d.q-=x;n-=x;out.push({tipo:d.tipo,nro:d.nro,inm:d.inm,n:x});});
+      if(n>0) out.push({falta:n});gAsig[mk][key]=out;});
+  });
+  return {ent,sal,emi,res,disp,docsSal,detalle,aptoDte,entradas:Object.values(entradas),gAsig,hayGuias:!!G};
 }
 
 /* ---------------- render ---------------- */
@@ -370,7 +390,7 @@ function armarCard(C){
     +'<label>Tropa<select id="selTropa" class="sel"'+(S.comp?'':' disabled')+'><option value="">'+(S.comp?'Elegí la tropa…':'—')+'</option>'+deComp.map(t=>'<option value="'+esc(keyT(t))+'"'+(keyT(t)===S.tk?' selected':'')+'>'+esc(t.tropa+' · '+t.total_cabezas+' cab'+marcaTxt(t))+'</option>').join('')+'</select></label>'
     +'</div></div>';
   const t=deComp.find(x=>keyT(x)===S.tk);
-  if(t) h+=tropaHtml(t,C);
+  if(t) h+=(S.detalle===keyT(t)&&Object.keys(tomaDe(S.marcas[keyT(t)])).length)?detalleHtml(t,C):tropaHtml(t,C);
   else if(!vivas.length) h+='<div class="muted">No hay tropas cargadas en este remate.</div>';
   else if(S.comp) h+='<div class="card lista">'+deComp.map(x=>'<button data-pick="'+esc(keyT(x))+'"><span><b>'+esc(x.tropa)+'</b> · '+fmt(x.total_cabezas)+' cab</span><span class="chip '+estadoTropa(x,C).k+'">'+esc(estadoTropa(x,C).txt)+'</span></button>').join('')+'</div>';
   return h;
@@ -470,8 +490,36 @@ function tropaHtml(t,C){
     :'<button class="btn sm pri" data-act="sugerir" data-k="'+esc(k)+'">Completar sugerido</button>'
       +(m?'<button class="btn sm" data-act="ninguno" data-k="'+esc(k)+'">Limpiar</button>':'')
       +'<input class="txt mono dte" data-k="'+esc(k)+'" placeholder="N° DTE" value="'+esc(dteFmt(dd))+'"/>'
-      +'<button class="btn sm ok" data-act="emitir" data-k="'+esc(k)+'"'+(dteOk(dd)&&totTom?'':' disabled')+'>Emitido</button>')+'</div></div>';
+      +'<button class="btn sm ok" data-act="emitir" data-k="'+esc(k)+'"'+(dteOk(dd)&&totTom?'':' disabled')+'>Emitido</button>')
+    +(totTom?'<button class="btn pri" style="margin-left:auto" data-act="detalle" data-k="'+esc(k)+'">Guardar y ver detalle para SIGSA</button>':'')+'</div></div>';
   return h;
+}
+
+// Detalle de la tropa armada, para tener al lado al cargar en SIGSA (y para imprimir)
+function detalleHtml(t,C){
+  const k=keyT(t),m=S.marcas[k],toma=tomaDe(m),china=chinaDe(k),dest=destDe(k),nec=necesidad(t),i=S.ev.info||{};
+  const por={};C.entradas.forEach(e=>{por[e.key]=e;});const asig=C.gAsig[k]||{};
+  const rs=Object.entries(toma).map(([key,n])=>({e:por[key],n:Number(n)||0,key})).filter(r=>r.e&&r.n)
+    .sort((a,b)=>CATS.findIndex(c=>c[0]===a.e.b)-CATS.findIndex(c=>c[0]===b.e.b)||String(a.e.emisor).localeCompare(String(b.e.emisor))||String(a.e.doc).localeCompare(String(b.e.doc)));
+  const tot=rs.reduce((a,r)=>a+r.n,0),totNec=Object.values(nec).reduce((a,b)=>a+b,0);
+  const guiaTd=r=>{if(!C.hayGuias) return '<td></td><td></td>';const a=asig[r.key]||[];
+    const docs=a.filter(x=>!x.falta),f=a.find(x=>x.falta);
+    return '<td style="text-align:left">'+(docs.map(x=>'<div>'+(x.tipo==='Guia'?'Guía ':'Rem. ')+esc(x.nro)+': <b>'+fmt(x.n)+'</b></div>').join('')||'')+(f?'<div class="alerta">'+fmt(f.falta)+' sin guía</div>':'')+'</td>'
+      +'<td class="n" style="text-align:left">'+docs.map(x=>'<div>'+(x.inm.length?esc(x.inm.join(', ')):'—')+'</div>').join('')+'</td>';};
+  let body='';
+  CATS.forEach(([b,lab])=>{const g=rs.filter(r=>r.e.b===b);if(!g.length) return;const sub=g.reduce((a,r)=>a+r.n,0),n=nec[b]||0;
+    body+='<tr class="grp"><td colspan="7" style="text-align:left"><b>'+esc(lab)+'</b>'+(sub!==n?' <span class="alerta">· la tropa lleva '+fmt(n)+'</span>':'')+'</td><td class="n"><b>'+fmt(sub)+'</b></td><td colspan="2"></td></tr>';
+    body+=g.map(r=>'<tr><td style="text-align:left">'+esc(r.e.emisor)+'</td><td class="n" style="text-align:left">'+esc(r.e.cuit)+'</td><td class="n" style="text-align:left"><b>'+esc(r.e.doc)+'</b></td><td class="n" style="text-align:left">'+esc(r.e.origen)+'</td><td style="text-align:left">'+esc(r.e.categoria)+'</td>'
+      +'<td style="text-align:left">'+esc(r.e.motivo||'—')+'</td><td style="text-align:center">'+(r.e.apto==='si'?'APTO':'NO')+'</td><td class="n cant">'+fmt(r.n)+'</td>'+guiaTd(r)+'</tr>').join('');});
+  return '<div class="card" id="detalle"><div class="tr-h"><div class="nm"><b>'+esc(t.comprador)+' · '+esc(t.tropa)+'</b>'
+    +'<span>'+esc((i.Inicio||'')+' · '+(i['Predio ferial']||'')+' · '+S.ev.codigo)+'</span>'
+    +'<span> · Destino: <em class="fx">'+(dest==='establecimiento'?'Establecimiento (invernada)':'Frigorífico (faena)')+'</em> · '+(china?'<em class="fx">Va a China</em>':'No va a China')
+    +(m&&m.nro_dte?' · DTE salida <em class="fx">'+esc(m.nro_dte)+'</em>':'')+((t.corrales||[]).length?' · Corral '+esc(t.corrales.join(', ')):'')+'</span></div>'
+    +'<div style="text-align:right"><div class="tot">'+fmt(tot)+' / '+fmt(totNec)+'</div><span class="okm">Guardado ✓</span></div></div>'
+    +(tot!==totNec?'<div class="alerta">Ojo: tomaste '+fmt(tot)+' y la tropa lleva '+fmt(totNec)+'.</div>':'')
+    +'<div style="overflow-x:auto"><table class="lotes det"><thead><tr><th style="text-align:left">Vendedor</th><th style="text-align:left">CUIT</th><th style="text-align:left">DTE entrada</th><th style="text-align:left">RENSPA origen</th><th style="text-align:left">Categoría</th><th style="text-align:left">Motivo</th><th style="text-align:center">China</th><th>Cantidad</th><th style="text-align:left">Guía / remisión</th><th style="text-align:left">N° inmutable</th></tr></thead><tbody>'
+    +body+'<tr class="tot-row"><td colspan="7" style="text-align:left"><b>Total</b></td><td class="n cant"><b>'+fmt(tot)+'</b></td><td colspan="2"></td></tr></tbody></table></div>'
+    +'<div class="acc noprint" style="margin-top:10px"><button class="btn pri" data-act="imprimir" data-k="'+esc(k)+'">Imprimir</button><button class="btn" data-act="editar" data-k="'+esc(k)+'">Volver a editar</button></div></div>';
 }
 
 /* ---------------- eventos ---------------- */
@@ -533,6 +581,9 @@ async function guardar(t,C,toma,estado,dte){
 async function accion(act,k,C,btn){
   const t=S.tropas.find(x=>keyT(x)===k);if(!t) return;
   const m=S.marcas[k],toma=tomaDe(m);
+  if(act==='detalle'){S.detalle=k;S.aviso='';render();window.scrollTo({top:0});return;}
+  if(act==='editar'){S.detalle='';render();return;}
+  if(act==='imprimir'){window.print();return;}
   if(act==='sugerir'){
     // completa lo que falta en cada categoría: si no va a China, primero NO aptas; de los DTE con más disponible
     const ctx=ctxDe(k);
@@ -571,11 +622,12 @@ function guiasDe(rem){const d=S.guias||[];if(!d.length) return null;const ingres
 async function leerGuias(){
   const r=await rpc('guias_prov_leer',{p_token:TOKEN,p_remate:S.remate});
   if(!r.ok){S.guias=[];S.guiasErr=r.error==='http_404'?'Falta crear la tabla de guías en la base.':errTxt(r);return;}
-  S.guiasErr='';S.guias=r.docs||[];
+  const norm=ds=>(ds||[]).map(d=>{const c={...(d.cats||{})};const inm=c._inm||null;delete c._inm;return {...d,cats:c,inm};});
+  S.guiasErr='';S.guias=norm(r.docs);
   // migración: guías que hayan quedado en este navegador (versión anterior) se suben una vez
   let viejo=null;try{viejo=JSON.parse(localStorage.getItem('guias_prov|'+S.remate)||'null');}catch(_){}
   if(viejo&&viejo.docs&&viejo.docs.length){const g=await rpc('guias_prov_guardar',{p_token:TOKEN,p_remate:S.remate,p_docs:viejo.docs,p_usuario:usuario()});
-    if(g.ok){try{localStorage.removeItem('guias_prov|'+S.remate);}catch(_){}const r2=await rpc('guias_prov_leer',{p_token:TOKEN,p_remate:S.remate});if(r2.ok) S.guias=r2.docs||[];}}
+    if(g.ok){try{localStorage.removeItem('guias_prov|'+S.remate);}catch(_){}const r2=await rpc('guias_prov_leer',{p_token:TOKEN,p_remate:S.remate});if(r2.ok) S.guias=norm(r2.docs);}}
 }
 // texto UTF-8 leído como Windows-1252 (ej. "CUÃ‘A" → "CUÑA")
 const CP1252={'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
@@ -588,6 +640,8 @@ function parsearGuias(lineas){
     m=/^(.*?)\s+(\d{2}-\d{8}-\d)\s+(Remision\s*Nro\.?\s*(\d+)|Gu[ií]a\s+(\d+))/i.exec(l);
     if(m){cur={nombre:m[1].trim(),cuit:cuitDig(m[2]),tipo:m[4]?'Remision':'Guia',nro:m[4]||m[5],ingreso:ing,cats:{}};docs.push(cur);return;}
     if(!cur) return;
+    const ri=/Inmutables?\s+(\d+)\s*-+>\s*(\d+)\s*c\./gi;let y;
+    while((y=ri.exec(l))){cur.inm=cur.inm||{};cur.inm[y[1]]=(cur.inm[y[1]]||0)+Number(y[2]);}
     const re=/\b([A-ZÑ]{4,})\s+(\d+)\s*c\./g;let x;
     while((x=re.exec(l))){const cat=CAT_PROV[x[1]];if(cat) cur.cats[cat]=(cur.cats[cat]||0)+Number(x[2]);}
   });
@@ -602,16 +656,20 @@ async function leerPdf(file){
   return lineas;
 }
 async function cargarGuias(files){
-  const vistos=new Set((S.guias||[]).map(d=>d.tipo+d.nro));const nuevos=[];let leidos=0;
+  // lo ya cargado sin N° de inmutable (versión anterior) se reemplaza al volver a subir el PDF de ese ingreso
+  const viejos=new Set((S.guias||[]).filter(d=>!d.inm).map(d=>d.ingreso||''));
+  const vistos=new Set((S.guias||[]).filter(d=>d.inm).map(d=>d.tipo+d.nro));const nuevos=[];let leidos=0;const reemplazar=new Set();
   for(const f of files){
     try{const g=parsearGuias(await leerPdf(f));if(!g.docs.length){alertar(f.name+': no encontré remisiones ni guías en el PDF.');continue;}
-      leidos++;g.docs.forEach(d=>{d.archivo=f.name;if(!vistos.has(d.tipo+d.nro)){vistos.add(d.tipo+d.nro);nuevos.push(d);}});}
+      leidos++;g.docs.forEach(d=>{d.archivo=f.name;if(d.inm&&viejos.has(d.ingreso||'')) reemplazar.add(d.ingreso||'');if(!vistos.has(d.tipo+d.nro)){vistos.add(d.tipo+d.nro);nuevos.push(d);}});}
     catch(e){alertar('No pude leer '+f.name+': '+e.message);}
   }
-  if(nuevos.length){const r=await rpc('guias_prov_guardar',{p_token:TOKEN,p_remate:S.remate,p_docs:nuevos,p_usuario:usuario()});
+  for(const ing of reemplazar){if(!ing) continue;const r=await rpc('guias_prov_borrar',{p_token:TOKEN,p_remate:S.remate,p_ingreso:ing});if(!r.ok){alertar('Guías: '+errTxt(r));return;}}
+  if(nuevos.length){const docs=nuevos.map(d=>({tipo:d.tipo,nro:d.nro,ingreso:d.ingreso,nombre:d.nombre,cuit:d.cuit,archivo:d.archivo,cats:d.inm?{...d.cats,_inm:d.inm}:d.cats}));
+    const r=await rpc('guias_prov_guardar',{p_token:TOKEN,p_remate:S.remate,p_docs:docs,p_usuario:usuario()});
     if(!r.ok){alertar('Guías: no se guardaron. '+errTxt(r));return;}}
   await leerGuias();
-  S.err='';S.aviso='Guías provinciales: '+leidos+' PDF leído'+(leidos===1?'':'s')+', '+nuevos.length+' documentos nuevos ('+(S.guias||[]).length+' en total).';render();
+  S.err='';S.aviso='Guías provinciales: '+leidos+' PDF leído'+(leidos===1?'':'s')+', '+nuevos.length+' documentos cargados ('+(S.guias||[]).length+' en total).';render();
 }
 async function borrarGuias(ing){
   const r=await rpc('guias_prov_borrar',{p_token:TOKEN,p_remate:S.remate,p_ingreso:ing==null?null:ing});
@@ -629,10 +687,10 @@ function guiasCard(C){
     const porIng={};G.docs.forEach(d=>{(porIng[d.ingreso||'?']=porIng[d.ingreso||'?']||[]).push(d);});
     const tot=G.docs.reduce((a,d)=>a+Object.values(d.cats).reduce((x,y)=>x+Number(y),0),0);
     h+='<div class="sub" style="margin-top:8px"><b>'+G.docs.length+'</b> documentos · <b>'+fmt(tot)+'</b> cab. · ingreso'+(G.ingresos.length>1?'s':'')+' '+esc(G.ingresos.join(', '))+' <button class="btn sm" data-borrar-ing="*">Borrar todas</button></div>';
-    h+='<table class="lotes" style="margin-top:4px"><thead><tr><th style="text-align:left">Documento</th><th style="text-align:left">Productor</th><th style="text-align:left">CUIT</th><th style="text-align:left">Categorías</th><th>Cab</th><th style="text-align:left">PDF</th></tr></thead><tbody>';
+    h+='<table class="lotes" style="margin-top:4px"><thead><tr><th style="text-align:left">Documento</th><th style="text-align:left">Productor</th><th style="text-align:left">CUIT</th><th style="text-align:left">Inmutable</th><th style="text-align:left">Categorías</th><th>Cab</th><th style="text-align:left">PDF</th></tr></thead><tbody>';
     Object.keys(porIng).sort().forEach(ing=>{const ds=porIng[ing];const c=ds.reduce((a,d)=>a+Object.values(d.cats).reduce((x,y)=>x+Number(y),0),0);
-      h+='<tr class="grp"><td colspan="4" style="text-align:left"><b>Ingreso a feria '+esc(ing)+'</b> · '+ds.length+' documentos</td><td class="n"><b>'+fmt(c)+'</b></td><td><button class="btn sm" data-borrar-ing="'+esc(ing)+'">Borrar</button></td></tr>';
-      h+=ds.map(d=>{const n=Object.values(d.cats).reduce((x,y)=>x+Number(y),0);return '<tr><td style="text-align:left">'+(d.tipo==='Guia'?'Guía ':'Rem. ')+esc(d.nro)+'</td><td style="text-align:left">'+esc(d.nombre||'')+'</td><td style="text-align:left">'+esc(d.cuit)+'</td><td style="text-align:left">'+esc(Object.entries(d.cats).map(([k,v])=>v+' '+k).join(' · '))+'</td><td class="n">'+fmt(n)+'</td><td style="text-align:left" class="muted">'+esc(d.archivo||'')+'</td></tr>';}).join('');});
+      h+='<tr class="grp"><td colspan="5" style="text-align:left"><b>Ingreso a feria '+esc(ing)+'</b> · '+ds.length+' documentos</td><td class="n"><b>'+fmt(c)+'</b></td><td><button class="btn sm" data-borrar-ing="'+esc(ing)+'">Borrar</button></td></tr>';
+      h+=ds.map(d=>{const n=Object.values(d.cats).reduce((x,y)=>x+Number(y),0);return '<tr><td style="text-align:left">'+(d.tipo==='Guia'?'Guía ':'Rem. ')+esc(d.nro)+'</td><td style="text-align:left">'+esc(d.nombre||'')+'</td><td style="text-align:left">'+esc(d.cuit)+'</td><td class="n" style="text-align:left">'+(d.inm?esc(Object.keys(d.inm).join(', ')):'<span class="aviso">volvé a subir el PDF</span>')+'</td><td style="text-align:left">'+esc(Object.entries(d.cats).map(([k,v])=>v+' '+k).join(' · '))+'</td><td class="n">'+fmt(n)+'</td><td style="text-align:left" class="muted">'+esc(d.archivo||'')+'</td></tr>';}).join('');});
     h+='</tbody></table>';
   } else h+='<div class="muted" style="margin-top:6px">Sin guías cargadas para este remate.</div>';
   if(G){
