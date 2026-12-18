@@ -99,6 +99,9 @@ button.sale{border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;
 button.sale.no{background:#EEEDE7;color:var(--text);border-color:var(--border-strong)}
 button.sale.si{background:var(--china-soft);color:var(--china);border-color:var(--china)}
 button.sale:disabled{cursor:default;opacity:1}
+.st-h{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.st-h b{font-size:14px}
+table.stk .q{width:58px}
 .tabs{display:flex;gap:6px}
 .tab{height:40px;padding:0 18px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);font-weight:700;font-size:14px;color:var(--text-2)}
 .tab.on{background:var(--text);border-color:var(--text);color:#fff}
@@ -223,7 +226,17 @@ function calcular(){
   });
   const disp={};CATS.forEach(([b])=>{disp[b]={si:ent[b].si-sal[b].si-emi[b].si-res[b].si,no:ent[b].no-sal[b].no-emi[b].no-res[b].no};});
   const aptoDte={};filas.forEach(f=>{if(f.tipo_movimiento==='ENTRADA'&&!FILAS_MUERTAS.has(String(f.estado||'').toUpperCase())) aptoDte[f.documento]=String(f.apto_china||'').toUpperCase()==='SI'?'si':'no';});
-  return {ent,sal,emi,res,disp,docsSal,detalle,aptoDte};
+  // renglones de stock: un DTE de entrada × categoría SIGSA, con lo que ya tomaron las tropas marcadas acá
+  const usado={};Object.values(S.marcas).forEach(m=>{Object.entries(((m.asignacion||{})._dtes)||{}).forEach(([key,n])=>{usado[key]=(usado[key]||0)+(Number(n)||0);});});
+  const entradas={};
+  filas.forEach(f=>{
+    if(f.tipo_movimiento!=='ENTRADA'||FILAS_MUERTAS.has(String(f.estado||'').toUpperCase())) return;
+    const key=f.documento+'|'+f.categoria;
+    const e=entradas[key]=entradas[key]||{key,doc:f.documento,emisor:f.emisor_nombre,origen:f.origen,categoria:f.categoria,b:bucketSigsa(f.categoria),apto:String(f.apto_china||'').toUpperCase()==='SI'?'si':'no',n:0};
+    e.n+=Number(f.enviado)||0;
+  });
+  Object.values(entradas).forEach(e=>{e.usado=usado[e.key]||0;e.disp=e.n-e.usado;});
+  return {ent,sal,emi,res,disp,docsSal,detalle,aptoDte,entradas:Object.values(entradas)};
 }
 
 /* ---------------- render ---------------- */
@@ -276,7 +289,7 @@ function estadoTropa(t,C){
   if(m.estado==='emitido') return C.docsSal.has(m.nro_dte)?{k:'sig',txt:'En SIGSA '+m.nro_dte}:{k:'emi',txt:'DTE '+m.nro_dte}; 
   return {k:'plan',txt:'Plan guardado'};
 }
-// asignación por categoría, sin las claves internas (_lotes)
+// asignación por categoría, sin las claves internas (_dtes)
 function siglas(a){const o={};Object.entries(a||{}).forEach(([k,v])=>{if(k[0]!=='_') o[k]=v;});return o;}
 function chinaDe(k){if(k in S.china) return S.china[k];const m=S.marcas[k];return !!(m&&m.va_china);}
 
@@ -300,80 +313,77 @@ function armarCard(C){
   return h;
 }
 
-// ---------- tropa por lote (como en la app de remates) ----------
+// ---------- tropa (como en la app de remates) + stock por DTE de entrada ----------
 function lotesDe(t){return S.lotes[keyT(t)]||[];}
 function kgProm(l){const kg=Number(l.kg_neto)||Number(l.kg_bruto)||0,c=Number(l.cabezas)||0;return c&&kg?Math.round(kg/c):'';}
-// Para cada lote: si está marcado (y con qué), y qué le sugiere el stock si no.
-function planTropa(t,C){
-  const k=keyT(t),m=S.marcas[k],china=chinaDe(k);
-  const marc=(m&&m.asignacion&&m.asignacion._lotes)||{};
-  const prop=propioDe(m,C);
-  const libre={};CATS.forEach(([b])=>{libre[b]={si:C.disp[b].si,no:C.disp[b].no};});
-  Object.entries(prop).forEach(([s,v])=>{const b=bucketApp(s);libre[b].si+=Number(v.si)||0;libre[b].no+=Number(v.no)||0;});
-  const ls=lotesDe(t);
-  // primero consumen los marcados
-  ls.forEach(l=>{const a=marc[l.id];if(a){libre[bucketApp(l.sigla)][a]-=Number(l.cabezas)||0;}});
-  const filas=ls.map(l=>{
-    const b=bucketApp(l.sigla),n=Number(l.cabezas)||0,a=marc[l.id];
-    if(a) return {l,b,n,marcado:true,sale:a,sinStock:libre[b][a]<0};
-    let sale=S.sale[l.id];
-    if(!sale) sale=china?'si':(libre[b].no>=n?'no':'si');
-    const sinStock=libre[b][sale]<n;
-    libre[b][sale]-=n;
-    return {l,b,n,marcado:false,sale,sinStock};
-  });
-  return {k,m,china,filas,libre};
+const STOP=new Set(['sa','s','a','srl','sas','sh','sociedad','anonima','de','del','la','el','los','las','y','e','hijos','hijo','sucesion','suc']);
+const toks=x=>norm(x).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w));
+// DTE de entrada del vendedor del lote: el que trae el lote o, si no, por nombre contra el emisor SIGSA
+function dtesDelLote(l,C){
+  if(l.dte_entrada) return [l.dte_entrada];
+  const a=toks(l.vendedor);if(!a.length) return [];
+  const docs=new Set();
+  C.entradas.forEach(e=>{if(e.b!==bucketApp(l.sigla)) return;const b=toks(e.emisor);if(b.length&&a[0]===b[0]&&(a.length<2||b.length<2||a[1]===b[1])) docs.add(e.doc);});
+  return [...docs];
 }
-function asigDeMarcas(t,marc){
-  const a={};lotesDe(t).forEach(l=>{const x=marc[l.id];if(!x) return;const s=l.sigla||'?';a[s]=a[s]||{si:0,no:0};a[s][x]+=Number(l.cabezas)||0;});
-  a._lotes=marc;return a;
+function necesidad(t){
+  const o={};const ls=lotesDe(t);
+  if(ls.length) ls.forEach(l=>{const b=bucketApp(l.sigla);o[b]=(o[b]||0)+(Number(l.cabezas)||0);});
+  else Object.entries(t.cabezas||{}).forEach(([s,n])=>{const b=bucketApp(s);o[b]=(o[b]||0)+(Number(n)||0);});
+  return o;
+}
+function tomaDe(m){return {...(((m||{}).asignacion||{})._dtes||{})};}
+// renglones de stock de una categoría para esta tropa: disponible = lo que queda + lo que ya tomó esta tropa
+function renglones(C,b,toma,china){
+  return C.entradas.filter(e=>e.b===b).map(e=>({...e,mio:Number(toma[e.key])||0,libre:e.disp+(Number(toma[e.key])||0)}))
+    .filter(e=>e.mio>0||(e.libre>0&&(!china||e.apto==='si')))
+    .sort((x,y)=>(y.mio>0)-(x.mio>0)||(china?0:(x.apto===y.apto?0:x.apto==='no'?-1:1))||y.libre-x.libre||String(x.emisor).localeCompare(String(y.emisor)));
+}
+function asigDeToma(C,toma){
+  const a={};const por={};C.entradas.forEach(e=>{por[e.key]=e;});
+  Object.entries(toma).forEach(([key,n])=>{n=Number(n)||0;const e=por[key];if(!n||!e) return;a[e.b]=a[e.b]||{si:0,no:0};a[e.b][e.apto]+=n;});
+  a._dtes=toma;return a;
 }
 
 function tropaHtml(t,C){
-  const P=planTropa(t,C),k=P.k,m=P.m,st=estadoTropa(t,C),bloq=m&&m.estado==='emitido';
-  const ls=P.filas;
-  if(!ls.length) return '<div class="card"><div class="msg warn">No pude traer los lotes de esta tropa. Probá Actualizar.</div></div>';
+  const k=keyT(t),m=S.marcas[k],st=estadoTropa(t,C),bloq=m&&m.estado==='emitido',china=chinaDe(k);
+  const toma=tomaDe(m),nec=necesidad(t),ls=lotesDe(t);
   const cor=(t.corrales||[]).length?'Corral '+t.corrales.join(', '):'';
-  const tot={cab:0,marc:0,si:0,no:0};
-  const rows=ls.map(f=>{
-    const l=f.l,apReal=C.aptoDte[l.dte_entrada];
-    tot.cab+=f.n;if(f.marcado){tot.marc+=f.n;tot[f.sale]+=f.n;}
-    return '<tr class="'+(f.marcado?'lt-ok':'')+'">'
-      +'<td><input type="checkbox" class="lt" data-id="'+esc(l.id)+'"'+(f.marcado?' checked':'')+(bloq?' disabled':'')+'/></td>'
-      +'<td class="n">'+esc(l.corral||'')+'</td>'
-      +'<td style="text-align:left">'+esc(l.vendedor||'')+'</td>'
-      +'<td style="text-align:center">'+esc(l.sigla)+'</td>'
-      +'<td class="n">'+fmt(f.n)+'</td>'
-      +'<td class="n">'+kgProm(l)+'</td>'
-      +'<td class="n" style="text-align:left">'+esc(l.dte_entrada||'—')+(apReal?' <span class="chip '+apReal+'">'+(apReal==='si'?'apto':'no apto')+'</span>':'')+'</td>'
-      +'<td style="text-align:center"><button class="sale '+f.sale+'" data-id="'+esc(l.id)+'"'+(bloq||f.marcado?' disabled':'')+' title="Tocá para cambiar">'+(f.sale==='si'?'Apto China':'NO apto')+'</button>'
-      +(f.sinStock?'<div class="alerta">sin stock</div>':'')+(Number(l.pendiente)===0?'<div class="muted">ya en remito</div>':'')+'</td></tr>';
-  }).join('');
-  // stock de las categorías de esta tropa
-  const bs=[...new Set(ls.map(f=>f.b))].sort((a,b)=>CATS.findIndex(c=>c[0]===a)-CATS.findIndex(c=>c[0]===b));
-  const enT=b=>{const o=z();ls.forEach(f=>{if(f.b===b&&f.marcado)o[f.sale]+=f.n;});return o;};
-  const falta=b=>ls.filter(f=>f.b===b&&!f.marcado).reduce((s,f)=>s+f.n,0);
-  const stRows=bs.map(b=>{const d=C.disp[b],e=enT(b);
-    return '<tr><td><b>'+esc(CATN[b])+'</b></td><td class="n grp-si disp'+(d.si<0?' neg':'')+'">'+fmt(d.si)+'</td><td class="n grp-no disp'+(d.no<0?' neg':'')+'">'+fmt(d.no)+'</td>'
-      +'<td class="n">'+(e.si?fmt(e.si)+' apto':'')+(e.si&&e.no?' · ':'')+(e.no?fmt(e.no)+' no apto':'')+(!e.si&&!e.no?'·':'')+'</td><td class="n">'+(falta(b)?fmt(falta(b)):'✓')+'</td></tr>';}).join('');
+  const totNec=Object.values(nec).reduce((a,b)=>a+b,0),totTom=Object.values(toma).reduce((a,b)=>a+(Number(b)||0),0);
+  // tropa
+  const lrows=ls.map(l=>{const ds=dtesDelLote(l,C);
+    return '<tr><td class="n">'+esc(l.corral||'')+'</td><td style="text-align:left">'+esc(l.vendedor||'')+'</td><td style="text-align:center">'+esc(l.sigla)+'</td><td class="n">'+fmt(l.cabezas)+'</td><td class="n">'+kgProm(l)+'</td>'
+      +'<td class="n" style="text-align:left;white-space:normal">'+(ds.length?ds.slice(0,3).map(d=>esc(d)+(C.aptoDte[d]?' <span class="chip '+C.aptoDte[d]+'">'+(C.aptoDte[d]==='si'?'apto':'no apto')+'</span>':'')).join('<br>')+(ds.length>3?' …':''):'—')+'</td></tr>';}).join('');
+  let h='<div class="tr card'+(china?' china':'')+(bloq?' emitido':'')+'">'
+    +'<div class="tr-h"><div class="nm"><b>'+esc(t.comprador)+' · '+esc(t.tropa)+'</b><span>'+(t.comprador_feria&&t.comprador_feria!==t.comprador?esc(t.comprador_feria)+' · ':'')+esc(cor)+'</span></div>'
+    +'<div style="text-align:right"><div class="tot">'+fmt(totTom)+' / '+fmt(totNec)+'</div><span class="chip '+st.k+'">'+esc(st.txt)+'</span></div></div>'
+    +'<label class="sw"><input type="checkbox" class="china" data-k="'+esc(k)+'"'+(china?' checked':'')+(bloq?' disabled':'')+'/> Va a China (sólo aptas)</label>'
+    +(ls.length?'<div style="overflow-x:auto"><table class="lotes"><thead><tr><th>Corral</th><th style="text-align:left">Vendedor</th><th style="text-align:center">Cat</th><th>Cab</th><th>Kg prom</th><th style="text-align:left">DTE entrada</th></tr></thead><tbody>'+lrows
+      +'<tr class="tot-row"><td></td><td style="text-align:left"><b>Total tropa</b></td><td></td><td class="n"><b>'+fmt(totNec)+'</b></td><td></td><td></td></tr></tbody></table></div>':'');
+  // stock por DTE de entrada, por categoría
+  Object.entries(nec).sort((a,b)=>CATS.findIndex(c=>c[0]===a[0])-CATS.findIndex(c=>c[0]===b[0])).forEach(([b,n])=>{
+    const rs=renglones(C,b,toma,china),tomado=rs.reduce((a,r)=>a+r.mio,0),falta=n-tomado,d=C.disp[b];
+    const tomadoNo=rs.reduce((a,r)=>a+(r.apto==='no'?r.mio:0),0);
+    h+='<div class="st-h"><b>Stock disponible · '+esc(CATN[b])+'</b><span>Necesita <b>'+fmt(n)+'</b> · tomadas <b>'+fmt(tomado)+'</b> · '+(falta>0?'<span class="alerta">faltan '+fmt(falta)+'</span>':falta<0?'<span class="alerta">sobran '+fmt(-falta)+'</span>':'<span class="okm">completo ✓</span>')+'</span>'
+      +'<span class="muted">Quedan en SIGSA: '+fmt(d.si)+' apto · '+fmt(d.no)+' NO apto</span></div>'
+      +(china&&tomadoNo?'<div class="alerta">Va a China y tiene '+tomadoNo+' NO aptas tomadas.</div>':'')
+      +(rs.length?'<div style="overflow-x:auto"><table class="lotes stk"><thead><tr><th></th><th style="text-align:left">Vendedor (emisor)</th><th style="text-align:left">DTE entrada</th><th style="text-align:left">RENSPA origen</th><th style="text-align:left">Cat SIGSA</th><th style="text-align:center">China</th><th>Disponible</th><th>Tomar</th></tr></thead><tbody>'
+        +rs.map(r=>'<tr class="'+(r.mio?'lt-ok':'')+'"><td><input type="checkbox" class="tk" data-key="'+esc(r.key)+'" data-b="'+b+'"'+(r.mio?' checked':'')+(bloq?' disabled':'')+'/></td>'
+          +'<td style="text-align:left">'+esc(r.emisor)+'</td><td class="n" style="text-align:left">'+esc(r.doc)+'</td><td class="n" style="text-align:left">'+esc(r.origen)+'</td><td style="text-align:left">'+esc(r.categoria)+'</td>'
+          +'<td style="text-align:center"><span class="chip '+r.apto+'">'+(r.apto==='si'?'APTO':'NO')+'</span></td>'
+          +'<td class="n disp">'+fmt(r.libre-r.mio)+'</td>'
+          +'<td><input class="q'+(r.apto==='si'?' si':'')+'" data-key="'+esc(r.key)+'" inputmode="numeric" value="'+(r.mio||'')+'"'+(bloq?' disabled':'')+'/></td></tr>').join('')
+        +'</tbody></table></div>':'<div class="alerta">No queda stock '+(china?'apto China ':'')+'de '+esc(CATN[b])+' en los DTE de entrada.</div>');
+  });
   const dteVal=(S.edit[k]&&S.edit[k].dte!=null)?S.edit[k].dte:(m&&m.nro_dte)||'';
   const dd=dteDigits(dteVal);
-  const acc=bloq
+  h+='<div class="acc" style="margin-top:8px">'+(bloq
     ?'<span class="okm">DTE '+esc(m.nro_dte)+(m.usuario?' · '+esc(m.usuario):'')+'</span><button class="btn sm" data-act="reabrir" data-k="'+esc(k)+'">Corregir</button>'
-    :'<button class="btn sm" data-act="todos" data-k="'+esc(k)+'">Marcar todo</button>'
-      +(tot.marc?'<button class="btn sm" data-act="ninguno" data-k="'+esc(k)+'">Desmarcar todo</button>':'')
+    :'<button class="btn sm pri" data-act="sugerir" data-k="'+esc(k)+'">Completar sugerido</button>'
+      +(totTom?'<button class="btn sm" data-act="ninguno" data-k="'+esc(k)+'">Limpiar</button>':'')
       +'<input class="txt mono dte" data-k="'+esc(k)+'" placeholder="N° DTE" value="'+esc(dteFmt(dd))+'"/>'
-      +'<button class="btn sm ok" data-act="emitir" data-k="'+esc(k)+'"'+(dteOk(dd)&&tot.marc?'':' disabled')+'>Emitido</button>';
-  return '<div class="tr card'+(P.china?' china':'')+(bloq?' emitido':'')+'">'
-    +'<div class="tr-h"><div class="nm"><b>'+esc(t.comprador)+' · '+esc(t.tropa)+'</b><span>'+(t.comprador_feria&&t.comprador_feria!==t.comprador?esc(t.comprador_feria)+' · ':'')+esc(cor)+'</span></div>'
-    +'<div style="text-align:right"><div class="tot">'+fmt(tot.marc)+' / '+fmt(tot.cab)+'</div><span class="chip '+st.k+'">'+esc(st.txt)+'</span></div></div>'
-    +'<label class="sw"><input type="checkbox" class="china" data-k="'+esc(k)+'"'+(P.china?' checked':'')+(bloq?' disabled':'')+'/> Va a China (sólo aptas)</label>'
-    +'<div style="overflow-x:auto"><table class="lotes"><thead><tr><th></th><th>Corral</th><th style="text-align:left">Vendedor</th><th style="text-align:center">Cat</th><th>Cab</th><th>Kg prom</th><th style="text-align:left">DTE entrada</th><th style="text-align:center">Sale como</th></tr></thead><tbody>'+rows
-    +'<tr class="tot-row"><td></td><td></td><td style="text-align:left"><b>Marcadas</b></td><td></td><td class="n"><b>'+fmt(tot.marc)+'</b></td><td></td><td colspan="2" style="text-align:left">'+(tot.no?fmt(tot.no)+' NO apto':'')+(tot.no&&tot.si?' · ':'')+(tot.si?fmt(tot.si)+' apto China':'')+'</td></tr></tbody></table></div>'
-    +'<div class="muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:6px">Stock disponible</div>'
-    +'<table class="lotes"><thead><tr><th style="text-align:left">Categoría</th><th class="grp-si" style="color:var(--china)">Apto China</th><th class="grp-no">NO apto</th><th>En esta tropa</th><th>Falta marcar</th></tr></thead><tbody>'+stRows+'</tbody></table>'
-    +(P.china&&ls.some(f=>f.marcado&&f.sale==='no')?'<div class="alerta">Va a China y tiene lotes marcados como NO apto.</div>':'')
-    +'<div class="acc">'+acc+'</div></div>';
+      +'<button class="btn sm ok" data-act="emitir" data-k="'+esc(k)+'"'+(dteOk(dd)&&totTom?'':' disabled')+'>Emitido</button>')+'</div></div>';
+  return h;
 }
 
 /* ---------------- eventos ---------------- */
@@ -383,34 +393,40 @@ function bind(C){
   const sc=$('selComp');if(sc) sc.onchange=()=>{S.comp=sc.value;S.tk='';render();};
   const st=$('selTropa');if(st) st.onchange=()=>{S.tk=st.value;render();};
   document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{S.tk=b.dataset.pick;render();});
-  const t=S.tropas.find(x=>keyT(x)===S.tk);
-  document.querySelectorAll('input.china').forEach(el=>el.onchange=()=>{S.china[el.dataset.k]=el.checked;lotesDe(t).forEach(l=>delete S.sale[l.id]);
-    const m=S.marcas[el.dataset.k];if(m) guardar(t,C,(m.asignacion||{})._lotes||{}); else render();});
-  document.querySelectorAll('button.sale').forEach(b=>b.onclick=()=>{S.sale[b.dataset.id]=b.classList.contains('si')?'no':'si';render();});
-  document.querySelectorAll('input.lt').forEach(el=>el.onchange=()=>{
-    const P=planTropa(t,C);const marc={...((P.m&&P.m.asignacion&&P.m.asignacion._lotes)||{})};
-    const f=P.filas.find(x=>x.l.id===el.dataset.id);
-    if(el.checked) marc[f.l.id]=f.sale; else delete marc[f.l.id];
-    guardar(t,C,marc);
+  const t=S.tropas.find(x=>keyT(x)===S.tk);if(!t) return;
+  const k=keyT(t);
+  document.querySelectorAll('input.china').forEach(el=>el.onchange=()=>{S.china[k]=el.checked;if(S.marcas[k]) guardar(t,C,tomaDe(S.marcas[k])); else render();});
+  document.querySelectorAll('input.tk').forEach(el=>el.onchange=()=>{
+    const toma=tomaDe(S.marcas[k]),key=el.dataset.key,b=el.dataset.b;
+    if(!el.checked) delete toma[key];
+    else{const r=renglones(C,b,toma,false).find(x=>x.key===key);const nec=necesidad(t)[b]||0;
+      const ya=Object.entries(toma).reduce((a,[kk,n])=>a+(C.entradas.find(e=>e.key===kk&&e.b===b)?Number(n)||0:0),0);
+      const n=Math.max(0,Math.min(r?r.libre:0,nec-ya));if(!n){render();return;}toma[key]=n;}
+    guardar(t,C,toma);
+  });
+  document.querySelectorAll('input.q').forEach(el=>el.onchange=()=>{
+    const toma=tomaDe(S.marcas[k]),key=el.dataset.key;const e=C.entradas.find(x=>x.key===key);
+    const max=e?e.disp+(Number(toma[key])||0):0;const n=Math.max(0,Math.min(max,parseInt(el.value,10)||0));
+    if(n) toma[key]=n; else delete toma[key];guardar(t,C,toma);
   });
   document.querySelectorAll('input.dte').forEach(el=>el.oninput=()=>{
-    const k=el.dataset.k;S.edit[k]=S.edit[k]||{};
-    const d=dteDigits(el.value);S.edit[k].dte=d;el.value=dteFmt(d);
-    const b=el.parentNode.querySelector('[data-act="emitir"]');if(b) b.disabled=!(dteOk(d)&&Object.keys(((S.marcas[k]||{}).asignacion||{})._lotes||{}).length);
+    S.edit[k]=S.edit[k]||{};const d=dteDigits(el.value);S.edit[k].dte=d;el.value=dteFmt(d);
+    const b=el.parentNode.querySelector('[data-act="emitir"]');if(b) b.disabled=!(dteOk(d)&&Object.keys(tomaDe(S.marcas[k])).length);
   });
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>accion(b.dataset.act,b.dataset.k,C,b));
 }
-// lo que la marca de la tropa ya descuenta del disponible (nada si ya figura en SIGSA)
+// lo que la marca de la tropa ya descuenta del disponible por categoría (nada si ya figura en SIGSA)
 function propioDe(m,C){if(!m) return {};if(m.estado==='emitido'&&m.nro_dte&&C.docsSal.has(m.nro_dte)) return {};return siglas(m.asignacion);}
 
-async function guardar(t,C,marc,estado,dte){
+async function guardar(t,C,toma,estado,dte){
   const k=keyT(t),m=S.marcas[k];
   estado=estado||'plan';
-  if(!Object.keys(marc).length&&estado==='plan'){
+  Object.keys(toma).forEach(x=>{if(!(Number(toma[x])>0)) delete toma[x];});
+  if(!Object.keys(toma).length&&estado==='plan'){
     if(m){const r=await rpc('stock_evento_borrar',{p_token:TOKEN,p_remate:S.remate,p_grupo:t.grupo,p_clave:t.clave});if(!r.ok){alertar(errTxt(r));return false;}delete S.marcas[k];}
     render();return true;
   }
-  const asig=asigDeMarcas(t,marc),china=chinaDe(k);
+  const asig=asigDeToma(C,toma),china=chinaDe(k);
   const r=await rpc('stock_evento_guardar',{p_token:TOKEN,p_remate:S.remate,p_grupo:t.grupo,p_clave:t.clave,p_china:china,p_asig:asig,p_dte:dte||null,p_estado:estado,p_usuario:usuario()});
   if(!r.ok){alertar(errTxt(r));return false;}
   S.marcas[k]={remate:S.remate,grupo:t.grupo,clave:t.clave,va_china:china,asignacion:asig,nro_dte:dte||null,estado,usuario:usuario(),updated_at:new Date().toISOString()};
@@ -418,14 +434,22 @@ async function guardar(t,C,marc,estado,dte){
 }
 async function accion(act,k,C,btn){
   const t=S.tropas.find(x=>keyT(x)===k);if(!t) return;
-  const P=planTropa(t,C),m=P.m,marc={...((m&&m.asignacion&&m.asignacion._lotes)||{})};
-  if(act==='todos'){P.filas.forEach(f=>{if(!f.marcado) marc[f.l.id]=f.sale;});await guardar(t,C,marc);return;}
-  if(act==='ninguno'){if(!confirmar(btn,'Desmarcar todo')) return;await guardar(t,C,{});return;}
-  if(act==='reabrir'){btn.disabled=true;await guardar(t,C,marc,'plan',m.nro_dte);return;}
+  const m=S.marcas[k],toma=tomaDe(m);
+  if(act==='sugerir'){
+    // completa lo que falta en cada categoría: si no va a China, primero NO aptas; de los DTE con más disponible
+    const china=chinaDe(k);
+    Object.entries(necesidad(t)).forEach(([b,n])=>{
+      let falta=n-renglones(C,b,toma,china).reduce((a,r)=>a+r.mio,0);
+      renglones(C,b,toma,china).forEach(r=>{if(falta<=0) return;const libre=r.libre-r.mio;if(libre<=0) return;const x=Math.min(libre,falta);toma[r.key]=(Number(toma[r.key])||0)+x;falta-=x;});
+    });
+    await guardar(t,C,toma);return;
+  }
+  if(act==='ninguno'){if(!confirmar(btn,'Limpiar')) return;await guardar(t,C,{});return;}
+  if(act==='reabrir'){btn.disabled=true;await guardar(t,C,toma,'plan',m.nro_dte);return;}
   if(act==='emitir'){
     const e=S.edit[k]||{},d=e.dte!=null?e.dte:dteDigits(m&&m.nro_dte);
     if(!dteOk(d)){alertar('El N° de DTE no es válido.');return;}
-    btn.disabled=true;if(await guardar(t,C,marc,'emitido',dteFmt(d))) delete S.edit[k];
+    btn.disabled=true;if(await guardar(t,C,toma,'emitido',dteFmt(d))) delete S.edit[k];
   }
 }
 // confirmación en dos toques (sin diálogos del navegador)
