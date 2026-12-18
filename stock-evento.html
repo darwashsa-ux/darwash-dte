@@ -86,6 +86,9 @@ tr.det td{background:var(--surface-2);font-size:12px;white-space:normal}
 .alerta{font-size:12px;color:var(--red);font-weight:600}
 .aviso{font-size:12px;color:var(--amber-text);font-weight:600}
 .okm{font-size:12px;color:var(--green-text);font-weight:600}
+.gdrop{border:1px dashed var(--border-strong);border-radius:8px;padding:8px}
+.gdrop.drag{background:var(--teal-soft)}
+table.lotes tr.grp td{background:var(--surface-2)}
 .acc{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .acc .txt{height:30px;width:132px;font-size:13px}
 .muted{color:var(--muted);font-size:12px}
@@ -198,6 +201,7 @@ async function cargarRemate(){
     rpc('stock_evento_leer',{p_token:TOKEN,p_remate:S.remate}),
     rpc('stock_evento_lotes',{p_token:TOKEN,p_remate:S.remate})
   ]);
+  await leerGuias();
   S.lotes={};
   if(rl.ok) (rl.lotes||[]).forEach(l=>{const k=l.grupo+'|'+l.clave;(S.lotes[k]=S.lotes[k]||[]).push(l);});
   if(rt.error==='token_invalido'){pedirClave(true);return;}
@@ -419,7 +423,9 @@ function bind(C){
   document.querySelectorAll('tr.cat').forEach(tr=>tr.onclick=()=>{const b=tr.dataset.cat;S.abiertas.has(b)?S.abiertas.delete(b):S.abiertas.add(b);render();});
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.aviso='';render();});
   const fg=$('fGuias');if(fg) fg.onchange=()=>{if(fg.files.length) cargarGuias([...fg.files]);};
-  const bg=$('bBorrarGuias');if(bg) bg.onclick=()=>{if(!confirmar(bg,'Borrar')) return;try{localStorage.removeItem('guias_prov|'+S.remate);}catch(_){}render();};
+  document.querySelectorAll('[data-borrar-ing]').forEach(b=>b.onclick=()=>{const t=b.textContent;if(!confirmar(b,t)) return;const v=b.dataset.borrarIng;borrarGuias(v==='*'?null:v);});
+  const fz=$('gDrop');if(fz){fz.ondragover=e=>{e.preventDefault();fz.classList.add('drag');};fz.ondragleave=()=>fz.classList.remove('drag');
+    fz.ondrop=e=>{e.preventDefault();fz.classList.remove('drag');const fs=[...e.dataTransfer.files].filter(f=>/pdf$/i.test(f.name)||f.type==='application/pdf');if(fs.length) cargarGuias(fs);};}
   const sc=$('selComp');if(sc) sc.onchange=()=>{S.comp=sc.value;S.tk='';render();};
   const st=$('selTropa');if(st) st.onchange=()=>{S.tk=st.value;render();};
   document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{S.tk=b.dataset.pick;render();});
@@ -499,16 +505,27 @@ function pedirClave(mala){
 /* ---------------- guías provinciales (BsAs) ---------------- */
 // Se cargan los PDF "Ingreso a Feria" del municipio (Casares, Villegas). Quedan guardados en este navegador por remate.
 const CAT_PROV={VACAS:'Vaca',VACA:'Vaca',VAQUILLONAS:'Vaquillona',VAQUILLONA:'Vaquillona',NOVILLOS:'Novillo',NOVILLO:'Novillo',NOVILLITOS:'Novillito',NOVILLITO:'Novillito',TOROS:'Toro',TORO:'Toro',TORITOS:'Torito/MEJ',TORITO:'Torito/MEJ',TERNEROS:'Ternero',TERNERO:'Ternero',TERNERAS:'Ternera',TERNERA:'Ternera'};
-function guiasDe(rem){try{return JSON.parse(localStorage.getItem('guias_prov|'+rem)||'null');}catch(_){return null;}}
-function guardarGuias(rem,g){try{localStorage.setItem('guias_prov|'+rem,JSON.stringify(g));}catch(_){}}
-const arreglar=x=>{try{return /Ã/.test(x)?decodeURIComponent(escape(x)):x;}catch(_){return x;}};
+// Quedan guardadas en Supabase (tabla guias_provinciales) por remate: se ven desde cualquier PC.
+function guiasDe(rem){const d=S.guias||[];if(!d.length) return null;const ingresos=[...new Set(d.map(x=>x.ingreso||'?'))];return {docs:d,ingresos};}
+async function leerGuias(){
+  const r=await rpc('guias_prov_leer',{p_token:TOKEN,p_remate:S.remate});
+  if(!r.ok){S.guias=[];S.guiasErr=r.error==='http_404'?'Falta crear la tabla de guías en la base.':errTxt(r);return;}
+  S.guiasErr='';S.guias=r.docs||[];
+  // migración: guías que hayan quedado en este navegador (versión anterior) se suben una vez
+  let viejo=null;try{viejo=JSON.parse(localStorage.getItem('guias_prov|'+S.remate)||'null');}catch(_){}
+  if(viejo&&viejo.docs&&viejo.docs.length){const g=await rpc('guias_prov_guardar',{p_token:TOKEN,p_remate:S.remate,p_docs:viejo.docs,p_usuario:usuario()});
+    if(g.ok){try{localStorage.removeItem('guias_prov|'+S.remate);}catch(_){}const r2=await rpc('guias_prov_leer',{p_token:TOKEN,p_remate:S.remate});if(r2.ok) S.guias=r2.docs||[];}}
+}
+// texto UTF-8 leído como Windows-1252 (ej. "CUÃ‘A" → "CUÑA")
+const CP1252={'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
+const arreglar=x=>{if(!/[ÃÂ]/.test(x)) return x;try{const by=[...x].map(c=>CP1252[c]!=null?CP1252[c]:c.charCodeAt(0));if(by.some(n=>n>255)) return x;return new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(by));}catch(_){return x;}};
 function parsearGuias(lineas){
-  const docs=[],ingresos=[];let cur=null;
+  const docs=[],ingresos=[];let cur=null,ing=null;
   lineas.forEach(raw=>{
     const l=arreglar(raw);
-    let m=/Ingreso a Feria N[°º]?\s*:?\s*(\d+)/i.exec(l);if(m&&!/Continuacion/i.test(l)) ingresos.push(m[1]);
+    let m=/Ingreso a Feria N[°º]?\s*:?\s*(\d+)/i.exec(l);if(m){ing=m[1];if(!ingresos.includes(ing)) ingresos.push(ing);}
     m=/^(.*?)\s+(\d{2}-\d{8}-\d)\s+(Remision\s*Nro\.?\s*(\d+)|Gu[ií]a\s+(\d+))/i.exec(l);
-    if(m){cur={nombre:m[1].trim(),cuit:cuitDig(m[2]),tipo:m[4]?'Remision':'Guia',nro:m[4]||m[5],cats:{}};docs.push(cur);return;}
+    if(m){cur={nombre:m[1].trim(),cuit:cuitDig(m[2]),tipo:m[4]?'Remision':'Guia',nro:m[4]||m[5],ingreso:ing,cats:{}};docs.push(cur);return;}
     if(!cur) return;
     const re=/\b([A-ZÑ]{4,})\s+(\d+)\s*c\./g;let x;
     while((x=re.exec(l))){const cat=CAT_PROV[x[1]];if(cat) cur.cats[cat]=(cur.cats[cat]||0)+Number(x[2]);}
@@ -524,18 +541,39 @@ async function leerPdf(file){
   return lineas;
 }
 async function cargarGuias(files){
-  const prev=guiasDe(S.remate)||{docs:[],ingresos:[]};const vistos=new Set(prev.docs.map(d=>d.tipo+d.nro));let nuevos=0;
+  const vistos=new Set((S.guias||[]).map(d=>d.tipo+d.nro));const nuevos=[];let leidos=0;
   for(const f of files){
-    try{const g=parsearGuias(await leerPdf(f));g.docs.forEach(d=>{if(!vistos.has(d.tipo+d.nro)){vistos.add(d.tipo+d.nro);prev.docs.push(d);nuevos++;}});g.ingresos.forEach(i=>{if(!prev.ingresos.includes(i)) prev.ingresos.push(i);});}
-    catch(e){alertar('No pude leer '+f.name+': '+e.message);return;}
+    try{const g=parsearGuias(await leerPdf(f));if(!g.docs.length){alertar(f.name+': no encontré remisiones ni guías en el PDF.');continue;}
+      leidos++;g.docs.forEach(d=>{d.archivo=f.name;if(!vistos.has(d.tipo+d.nro)){vistos.add(d.tipo+d.nro);nuevos.push(d);}});}
+    catch(e){alertar('No pude leer '+f.name+': '+e.message);}
   }
-  guardarGuias(S.remate,prev);S.err='';S.aviso='Guías provinciales: '+nuevos+' documentos nuevos ('+prev.docs.length+' en total).';render();
+  if(nuevos.length){const r=await rpc('guias_prov_guardar',{p_token:TOKEN,p_remate:S.remate,p_docs:nuevos,p_usuario:usuario()});
+    if(!r.ok){alertar('Guías: no se guardaron. '+errTxt(r));return;}}
+  await leerGuias();
+  S.err='';S.aviso='Guías provinciales: '+leidos+' PDF leído'+(leidos===1?'':'s')+', '+nuevos.length+' documentos nuevos ('+(S.guias||[]).length+' en total).';render();
+}
+async function borrarGuias(ing){
+  const r=await rpc('guias_prov_borrar',{p_token:TOKEN,p_remate:S.remate,p_ingreso:ing==null?null:ing});
+  if(!r.ok){alertar('Guías: '+errTxt(r));return;}
+  await leerGuias();S.aviso='Guías borradas: '+r.borrados+'.';render();
 }
 function guiasCard(C){
   const G=guiasDe(S.remate);
   let h='<div class="card"><h2>Guías provinciales</h2><div class="sub">Para remates en Buenos Aires (Casares, Villegas): cargá los PDF de "Ingreso a Feria" del municipio. Se cruzan por CUIT y categoría con los DTE de entrada y en cada renglón ves cuánto queda en la guía.</div>'
-    +'<div class="acc"><label class="btn pri" style="display:inline-flex;align-items:center">Cargar PDF<input type="file" id="fGuias" accept="application/pdf" multiple style="display:none"/></label>'
-    +(G?'<span class="muted">'+G.docs.length+' documentos · ingreso'+(G.ingresos.length>1?'s':'')+' '+esc(G.ingresos.join(', '))+'</span><button class="btn sm" id="bBorrarGuias">Borrar</button>':'<span class="muted">Sin guías cargadas para este remate.</span>')+'</div>';
+    +(S.guiasErr?'<div class="msg err">Guías: '+esc(S.guiasErr)+'</div>':'')
+    +'<div class="acc gdrop" id="gDrop"><label class="btn pri" style="display:inline-flex;align-items:center">Cargar PDFs<input type="file" id="fGuias" accept="application/pdf" multiple style="display:none"/></label>'
+    +'<span class="muted">Podés elegir varios a la vez o arrastrarlos acá. Se suman a los ya cargados, sin duplicar.</span></div>';
+  if(G){
+    // listado tipo DTE: una fila por remisión/guía, agrupado por ingreso a feria
+    const porIng={};G.docs.forEach(d=>{(porIng[d.ingreso||'?']=porIng[d.ingreso||'?']||[]).push(d);});
+    const tot=G.docs.reduce((a,d)=>a+Object.values(d.cats).reduce((x,y)=>x+Number(y),0),0);
+    h+='<div class="sub" style="margin-top:8px"><b>'+G.docs.length+'</b> documentos · <b>'+fmt(tot)+'</b> cab. · ingreso'+(G.ingresos.length>1?'s':'')+' '+esc(G.ingresos.join(', '))+' <button class="btn sm" data-borrar-ing="*">Borrar todas</button></div>';
+    h+='<table class="lotes" style="margin-top:4px"><thead><tr><th style="text-align:left">Documento</th><th style="text-align:left">Productor</th><th style="text-align:left">CUIT</th><th style="text-align:left">Categorías</th><th>Cab</th><th style="text-align:left">PDF</th></tr></thead><tbody>';
+    Object.keys(porIng).sort().forEach(ing=>{const ds=porIng[ing];const c=ds.reduce((a,d)=>a+Object.values(d.cats).reduce((x,y)=>x+Number(y),0),0);
+      h+='<tr class="grp"><td colspan="4" style="text-align:left"><b>Ingreso a feria '+esc(ing)+'</b> · '+ds.length+' documentos</td><td class="n"><b>'+fmt(c)+'</b></td><td><button class="btn sm" data-borrar-ing="'+esc(ing)+'">Borrar</button></td></tr>';
+      h+=ds.map(d=>{const n=Object.values(d.cats).reduce((x,y)=>x+Number(y),0);return '<tr><td style="text-align:left">'+(d.tipo==='Guia'?'Guía ':'Rem. ')+esc(d.nro)+'</td><td style="text-align:left">'+esc(d.nombre||'')+'</td><td style="text-align:left">'+esc(d.cuit)+'</td><td style="text-align:left">'+esc(Object.entries(d.cats).map(([k,v])=>v+' '+k).join(' · '))+'</td><td class="n">'+fmt(n)+'</td><td style="text-align:left" class="muted">'+esc(d.archivo||'')+'</td></tr>';}).join('');});
+    h+='</tbody></table>';
+  } else h+='<div class="muted" style="margin-top:6px">Sin guías cargadas para este remate.</div>';
   if(G){
     // diferencias SIGSA vs guía por CUIT × categoría
     const sig={},nom={};C.entradas.forEach(e=>{sig[e.gk]=(sig[e.gk]||0)+e.n;nom[e.cuit]=e.emisor;});
