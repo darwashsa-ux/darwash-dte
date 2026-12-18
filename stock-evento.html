@@ -124,6 +124,9 @@ table.libro tr.agot td.em{text-decoration:line-through}
 .catsel{align-items:center;gap:8px}
 table.det td{white-space:nowrap;vertical-align:top}
 em.fx{font-style:normal;font-weight:700;color:var(--text)}
+table.det .inm{font-family:var(--mono);font-size:20px;font-weight:800;letter-spacing:.5px;color:var(--text)}
+table.det .inmc{font-size:14px;font-weight:700;color:var(--text-2)}
+table.det td{vertical-align:middle}
 table.det td.cant{font-size:15px;font-weight:700}
 @media print{
   body{background:#fff}
@@ -131,6 +134,7 @@ table.det td.cant{font-size:15px;font-weight:700}
   .main{max-width:none;padding:0}
   #detalle{border:0;padding:0}
   #detalle table{font-size:11px}
+  #detalle table .inm{font-size:17px}
   #detalle table td,#detalle table th{padding:4px 5px}
   @page{size:A4 landscape;margin:10mm}
 }
@@ -426,6 +430,7 @@ function renglones(C,b,toma,ctx){
   return C.entradas.filter(e=>e.b===b).map(e=>({...e,mio:Number(toma[e.key])||0,libre:e.disp+(Number(toma[e.key])||0)}))
     .filter(e=>e.mio>0||(e.libre>0&&(ctx.todo||((!china||e.apto==='si')&&(dest!=='establecimiento'||e.fin==='invernada')))))
     .sort((x,y)=>(y.mio>0)-(x.mio>0)
+      ||(x.mio>0&&y.mio>0?String(x.origen).localeCompare(String(y.origen))||String(x.doc).localeCompare(String(y.doc)):0)
       ||(dest==='frigorifico'?(x.fin===y.fin?0:x.fin==='faena'?-1:1):0)
       ||(china?0:(x.apto===y.apto?0:x.apto==='no'?-1:1))
       ||y.libre-x.libre||String(x.emisor).localeCompare(String(y.emisor)));
@@ -502,11 +507,11 @@ function detalleHtml(t,C){
   const k=keyT(t),m=S.marcas[k],toma=tomaDe(m),china=chinaDe(k),dest=destDe(k),nec=necesidad(t),i=S.ev.info||{};
   const por={};C.entradas.forEach(e=>{por[e.key]=e;});const asig=C.gAsig[k]||{};
   const rs=Object.entries(toma).map(([key,n])=>({e:por[key],n:Number(n)||0,key})).filter(r=>r.e&&r.n)
-    .sort((a,b)=>CATS.findIndex(c=>c[0]===a.e.b)-CATS.findIndex(c=>c[0]===b.e.b)||String(a.e.emisor).localeCompare(String(b.e.emisor))||String(a.e.doc).localeCompare(String(b.e.doc)));
+    .sort((a,b)=>CATS.findIndex(c=>c[0]===a.e.b)-CATS.findIndex(c=>c[0]===b.e.b)||String(a.e.origen).localeCompare(String(b.e.origen))||String(a.e.doc).localeCompare(String(b.e.doc)));
   const tot=rs.reduce((a,r)=>a+r.n,0),totNec=Object.values(nec).reduce((a,b)=>a+b,0);
   const guiaTd=r=>{if(!C.hayGuias) return '<td></td><td></td>';const a=asig[r.key]||[];
     const docs=a.filter(x=>!x.falta),f=a.find(x=>x.falta);
-    return '<td class="n" style="text-align:left">'+(docs.map(x=>'<div>'+(x.inm?'<b>'+esc(x.inm)+'</b>':'<span class="aviso">sin inmutable</span>')+': <b>'+fmt(x.n)+'</b></div>').join('')||'')+(f?'<div class="alerta">'+fmt(f.falta)+' sin guía</div>':'')+'</td>'
+    return '<td class="n" style="text-align:left">'+(docs.map(x=>'<div>'+(x.inm?'<span class="inm">'+esc(x.inm)+'</span>':'<span class="aviso">sin inmutable</span>')+'<span class="inmc"> × '+fmt(x.n)+'</span></div>').join('')||'')+(f?'<div class="alerta">'+fmt(f.falta)+' sin guía</div>':'')+'</td>'
       +'<td style="text-align:left" class="muted">'+docs.map(x=>'<div>'+esc(x.docs.join(', '))+'</div>').join('')+'</td>';};
   let body='';
   CATS.forEach(([b,lab])=>{const g=rs.filter(r=>r.e.b===b);if(!g.length) return;const sub=g.reduce((a,r)=>a+r.n,0),n=nec[b]||0;
@@ -519,7 +524,7 @@ function detalleHtml(t,C){
     +(m&&m.nro_dte?' · DTE salida <em class="fx">'+esc(m.nro_dte)+'</em>':'')+((t.corrales||[]).length?' · Corral '+esc(t.corrales.join(', ')):'')+'</span></div>'
     +'<div style="text-align:right"><div class="tot">'+fmt(tot)+' / '+fmt(totNec)+'</div><span class="okm">Guardado ✓</span></div></div>'
     +(tot!==totNec?'<div class="alerta">Ojo: tomaste '+fmt(tot)+' y la tropa lleva '+fmt(totNec)+'.</div>':'')
-    +'<div style="overflow-x:auto"><table class="lotes det"><thead><tr><th style="text-align:left">Vendedor</th><th style="text-align:left">CUIT</th><th style="text-align:left">DTE entrada</th><th style="text-align:left">RENSPA origen</th><th style="text-align:left">Categoría</th><th style="text-align:left">Motivo</th><th style="text-align:center">China</th><th>Cantidad</th><th style="text-align:left">N° inmutable: cant.</th><th style="text-align:left">Guía / remisión</th></tr></thead><tbody>'
+    +'<div style="overflow-x:auto"><table class="lotes det"><thead><tr><th style="text-align:left">Vendedor</th><th style="text-align:left">CUIT</th><th style="text-align:left">DTE entrada</th><th style="text-align:left">RENSPA origen</th><th style="text-align:left">Categoría</th><th style="text-align:left">Motivo</th><th style="text-align:center">China</th><th>Cantidad</th><th style="text-align:left">N° inmutable × cant.</th><th style="text-align:left">Guía / remisión</th></tr></thead><tbody>'
     +body+'<tr class="tot-row"><td colspan="7" style="text-align:left"><b>Total</b></td><td class="n cant"><b>'+fmt(tot)+'</b></td><td colspan="2"></td></tr></tbody></table></div>'
     +'<div class="acc noprint" style="margin-top:10px"><button class="btn pri" data-act="imprimir" data-k="'+esc(k)+'">Imprimir</button><button class="btn" data-act="editar" data-k="'+esc(k)+'">Volver a editar</button></div></div>';
 }
