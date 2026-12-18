@@ -38,7 +38,7 @@ input,select{font-family:var(--sans)}
 .btn.ok{background:var(--green);border-color:var(--green);color:#fff}
 .btn.sm{height:30px;padding:0 10px;font-size:12px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.main{max-width:1180px;margin:0 auto;padding:16px 18px 80px;display:flex;flex-direction:column;gap:16px}
+.main{max-width:1560px;margin:0 auto;padding:16px 18px 80px;display:flex;flex-direction:column;gap:16px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
 .card h2{font-size:15px;margin-bottom:4px}
 .card .sub{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.45}
@@ -107,6 +107,17 @@ button.sale:disabled{cursor:default;opacity:1}
 .st-h{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
 .st-h b{font-size:14px}
 table.stk .q{width:58px}
+table.stk td,table.libro td{white-space:nowrap}
+td.guia{font-size:12px;text-align:left}
+td.guia .gd{white-space:nowrap}
+table.libro td.uso{white-space:normal;text-align:left;min-width:180px}
+table.libro td.guia{white-space:normal}
+table.libro tr.agot td{color:var(--muted)}
+table.libro tr.agot td.em{text-decoration:line-through}
+.uso .chip{margin:1px 3px 1px 0}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.filtros select,.filtros input[type=text]{height:34px;font-size:13px}
+.filtros label{font-size:13px;display:inline-flex;gap:5px;align-items:center}
 .tabs{display:flex;gap:6px}
 .tab{height:40px;padding:0 18px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);font-weight:700;font-size:14px;color:var(--text-2)}
 .tab.on{background:var(--text);border-color:var(--text);color:#fff}
@@ -148,7 +159,7 @@ const bucketSigsa=c=>SIGSA2B[c]||'OTRO';
 const bucketApp=s=>CATN[s]?s:'OTRO';
 const FILAS_MUERTAS=new Set(['ANULADO','ELIMINADO']);
 
-const S={dest:{},lotes:{},china:{},sale:{},guardando:false,maestro:null,remate:'',ev:null,tropas:[],marcas:{},err:'',tab:'armar',comp:'',tk:'',abiertas:new Set(),edit:{}};
+const S={dest:{},lotes:{},china:{},sale:{},guardando:false,maestro:null,remate:'',ev:null,tropas:[],marcas:{},err:'',tab:'armar',comp:'',tk:'',abiertas:new Set(),edit:{},libro:{cat:'',q:'',solo:false,usado:false}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -235,7 +246,11 @@ function calcular(){
   const disp={};CATS.forEach(([b])=>{disp[b]={si:ent[b].si-sal[b].si-emi[b].si-res[b].si,no:ent[b].no-sal[b].no-emi[b].no-res[b].no};});
   const aptoDte={};filas.forEach(f=>{if(f.tipo_movimiento==='ENTRADA'&&!FILAS_MUERTAS.has(String(f.estado||'').toUpperCase())) aptoDte[f.documento]=String(f.apto_china||'').toUpperCase()==='SI'?'si':'no';});
   // renglones de stock: un DTE de entrada × categoría SIGSA, con lo que ya tomaron las tropas marcadas acá
-  const usado={};Object.values(S.marcas).forEach(m=>{Object.entries(((m.asignacion||{})._dtes)||{}).forEach(([key,n])=>{usado[key]=(usado[key]||0)+(Number(n)||0);});});
+  const usado={},usoPor={};const tPor={};(S.tropas||[]).forEach(t=>{tPor[keyT(t)]=t;});
+  Object.values(S.marcas).forEach(m=>{const t=tPor[m.grupo+'|'+m.clave];
+    const lab=((t&&t.comprador)?t.comprador+' · ':'')+(m.clave||'Sin nombre');
+    const est=m.estado==='emitido'?(docsSal.has(m.nro_dte)?'sig':'emi'):'plan';
+    Object.entries(((m.asignacion||{})._dtes)||{}).forEach(([key,n])=>{n=Number(n)||0;if(!n) return;usado[key]=(usado[key]||0)+n;(usoPor[key]=usoPor[key]||[]).push({lab,n,est,dte:m.nro_dte||''});});});
   const entradas={};
   filas.forEach(f=>{
     if(f.tipo_movimiento!=='ENTRADA'||FILAS_MUERTAS.has(String(f.estado||'').toUpperCase())) return;
@@ -243,7 +258,7 @@ function calcular(){
     const e=entradas[key]=entradas[key]||{key,doc:f.documento,emisor:f.emisor_nombre,cuit:cuitDig(f.emisor_cuit),origen:f.origen,categoria:f.categoria,b:bucketSigsa(f.categoria),apto:String(f.apto_china||'').toUpperCase()==='SI'?'si':'no',motivo:f.motivo||'',fin:finDe(f.motivo),n:0};
     e.n+=Number(f.enviado)||0;
   });
-  Object.values(entradas).forEach(e=>{e.usado=usado[e.key]||0;e.disp=e.n-e.usado;});
+  Object.values(entradas).forEach(e=>{e.usado=usado[e.key]||0;e.disp=e.n-e.usado;e.uso=usoPor[e.key]||[];});
   // guías provinciales (BsAs): stock por CUIT × categoría, menos lo tomado acá de DTE de ese CUIT
   const G=guiasDe(S.remate);const gTot={},gDocs={},gUsado={};
   (G?G.docs:[]).forEach(d=>Object.entries(d.cats).forEach(([cat,n])=>{const gk=d.cuit+'|'+cat;gTot[gk]=(gTot[gk]||0)+n;(gDocs[gk]=gDocs[gk]||[]).push((d.tipo==='Guia'?'Guía ':'Rem ')+d.nro+' ('+n+')');}));
@@ -262,7 +277,7 @@ function render(){
   if(S.err) h+='<div class="msg err">'+esc(S.err)+'</div>';
   h+='<div class="tabs"><button class="tab'+(S.tab==='armar'?' on':'')+'" data-tab="armar">Armar tropa</button><button class="tab'+(S.tab==='stock'?' on':'')+'" data-tab="stock">Stock</button></div>';
   if(S.aviso) h+='<div class="msg info">'+esc(S.aviso)+'</div>';
-  h+=S.tab==='stock'?stockCard(C,i)+guiasCard(C):armarCard(C);
+  h+=S.tab==='stock'?stockCard(C,i)+libroCard(C)+guiasCard(C):armarCard(C);
   M.innerHTML=h;
   bind(C);
 }
@@ -274,14 +289,12 @@ function stockCard(C,i){
     const e=C.ent[b],s=C.sal[b],x={si:C.emi[b].si+C.res[b].si,no:C.emi[b].no+C.res[b].no},d=C.disp[b];
     if(!e.si&&!e.no&&!s.si&&!s.no&&!x.si&&!x.no) return;
     ['si','no'].forEach(k=>{tot.e[k]+=e[k];tot.s[k]+=s[k];tot.x[k]+=x[k];tot.d[k]+=d[k];});
-    const ab=S.abiertas.has(b);
-    rows+='<tr class="cat" data-cat="'+b+'"><td><b>'+(ab?'▾ ':'▸ ')+esc(lab)+'</b></td>'
+    rows+='<tr class="cat" data-cat="'+b+'"><td><b>'+esc(lab)+'</b></td>'
       +celdas(e.si,s.si,x.si,d.si,'grp-si')+celdas(e.no,s.no,x.no,d.no,'grp-no')+'</tr>';
-    if(ab) rows+='<tr class="det"><td colspan="9">'+detalleCat(C,b)+'</td></tr>';
   });
   const tr='<tr><td><b>Total</b></td>'+celdas(tot.e.si,tot.s.si,tot.x.si,tot.d.si,'grp-si')+celdas(tot.e.no,tot.s.no,tot.x.no,tot.d.no,'grp-no')+'</tr>';
   return '<div class="card"><h2>Stock SIGSA del evento · '+esc(i['Predio ferial']||'')+' '+esc(S.ev.codigo)+'</h2>'
-    +'<div class="sub">Entradas menos salidas del listado SIGSA (scrape '+esc(ts)+'), menos lo que marcaste acá y todavía no figura en SIGSA. Tocá una categoría para ver los DTE de entrada.</div>'
+    +'<div class="sub">Entradas menos salidas del listado SIGSA (scrape '+esc(ts)+'), menos lo que marcaste acá y todavía no figura en SIGSA. Tocá una categoría para verla en el libro de abajo.</div>'
     +'<div style="overflow-x:auto"><table><thead><tr><th></th><th class="grp-si" colspan="4" style="text-align:center;color:var(--china)">Apto China</th><th class="grp-no" colspan="4" style="text-align:center">NO apto China</th></tr>'
     +'<tr><th>Categoría</th>'+'<th class="grp-si">Entró</th><th class="grp-si">Salió SIGSA</th><th class="grp-si">Marcado acá</th><th class="grp-si">Disponible</th>'
     +'<th class="grp-no">Entró</th><th class="grp-no">Salió SIGSA</th><th class="grp-no">Marcado acá</th><th class="grp-no">Disponible</th></tr></thead><tbody>'+rows+tr+'</tbody></table></div></div>';
@@ -289,12 +302,40 @@ function stockCard(C,i){
 function celdas(e,s,x,d,cls){
   return '<td class="n '+cls+'">'+fmt(e)+'</td><td class="n tach '+cls+'">'+(s?'−'+fmt(s):'·')+'</td><td class="n tach '+cls+'">'+(x?'−'+fmt(x):'·')+'</td><td class="n disp '+cls+(d<0?' neg':'')+'">'+fmt(d)+'</td>';
 }
-function detalleCat(C,b){
-  const fs=C.detalle[b];if(!fs.length) return '<span class="muted">Sin DTE de entrada.</span>';
-  const ord=[...fs].sort((a,c)=>(a.apto_china===c.apto_china?0:a.apto_china==='NO'?-1:1)||String(a.emisor_nombre).localeCompare(String(c.emisor_nombre)));
-  return '<table class="mini"><thead><tr><th>Vendedor</th><th>DTE entrada</th><th>RENSPA origen</th><th>Categoría</th><th>Motivo</th><th>China</th><th>Cab.</th></tr></thead><tbody>'
-    +ord.map(f=>'<tr><td>'+esc(f.emisor_nombre)+'</td><td class="n">'+esc(f.documento)+'</td><td class="n">'+esc(f.origen)+'</td><td>'+esc(f.categoria)+'</td><td>'+esc(f.motivo)+'</td><td>'+(f.apto_china==='SI'?'<span class="chip si">APTO</span>':'<span class="chip no">NO</span>')+'</td><td class="n">'+fmt(f.enviado)+'</td></tr>').join('')
-    +'</tbody></table>';
+// Libro de stock: un renglón por DTE de entrada × categoría, con el inicial, lo que tomó cada tropa y lo que queda.
+function libroCard(C){
+  const F=S.libro,q=F.q.toLowerCase();
+  const cats=CATS.filter(([b])=>C.entradas.some(e=>e.b===b));
+  let h='<div class="card" id="libro"><h2>Libro de stock por DTE de entrada</h2>'
+    +'<div class="sub">Stock inicial de cada DTE de entrada (SIGSA), lo que se le fue tomando en cada tropa armada acá y lo que queda. Se actualiza solo al marcar en "Armar tropa".</div>'
+    +'<div class="filtros"><select id="lbCat"><option value="">Todas las categorías</option>'+cats.map(([b,l])=>'<option value="'+b+'"'+(F.cat===b?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>'
+    +'<input type="text" id="lbQ" placeholder="Buscar vendedor, DTE o RENSPA" value="'+esc(F.q)+'" style="width:260px"/>'
+    +'<label><input type="checkbox" id="lbSolo"'+(F.solo?' checked':'')+'/> Sólo con disponible</label>'
+    +'<label><input type="checkbox" id="lbUsado"'+(F.usado?' checked':'')+'/> Sólo lo usado</label></div>';
+  let body='';const T={n:0,u:0,d:0};
+  cats.forEach(([b,lab])=>{
+    if(F.cat&&F.cat!==b) return;
+    const todos=C.entradas.filter(e=>e.b===b);
+    const rs=todos.filter(e=>(!F.solo||e.disp>0)&&(!F.usado||e.usado>0)&&(!q||(e.emisor+' '+e.doc+' '+e.origen).toLowerCase().includes(q)))
+      .sort((x,y)=>String(x.emisor).localeCompare(String(y.emisor))||String(x.doc).localeCompare(String(y.doc)));
+    const n=todos.reduce((a,e)=>a+e.n,0),u=todos.reduce((a,e)=>a+e.usado,0),real=C.disp[b].si+C.disp[b].no,fuera=(n-u)-real;
+    T.n+=n;T.u+=u;T.d+=real;
+    body+='<tr class="grp"><td colspan="6" style="text-align:left"><b>'+esc(lab)+'</b> · '+todos.length+' renglones'
+      +(fuera>0?' · <span class="aviso">'+fmt(fuera)+' ya salieron en SIGSA sin tomarse acá de un DTE</span>':'')+'</td>'
+      +'<td class="n"><b>'+fmt(n)+'</b></td><td class="n tach"><b>'+(u?'−'+fmt(u):'·')+'</b></td><td class="n disp'+(real<0?' neg':'')+'"><b>'+fmt(real)+'</b></td><td colspan="2"></td></tr>';
+    body+=rs.map(e=>'<tr class="'+(e.disp<=0?'agot':'')+'"><td class="em" style="text-align:left">'+esc(e.emisor)+'</td><td class="n" style="text-align:left">'+esc(e.doc)+'</td><td class="n" style="text-align:left">'+esc(e.origen)+'</td><td style="text-align:left">'+esc(e.categoria)+'</td>'
+      +'<td style="text-align:left"><span class="chip '+(e.fin==='faena'?'fae':'inv')+'">'+esc(e.motivo||'—')+'</span></td>'
+      +'<td style="text-align:center"><span class="chip '+e.apto+'">'+(e.apto==='si'?'APTO':'NO')+'</span></td>'
+      +'<td class="n">'+fmt(e.n)+'</td><td class="n tach">'+(e.usado?'−'+fmt(e.usado):'·')+'</td><td class="n disp'+(e.disp<0?' neg':'')+'">'+fmt(e.disp)+'</td>'
+      +'<td class="uso">'+(e.uso.length?e.uso.map(x=>'<span class="chip '+x.est+'" title="'+esc(x.est==='plan'?'Plan guardado':'DTE '+x.dte)+'">'+esc(x.lab)+': '+fmt(x.n)+'</span>').join(''):'<span class="muted">—</span>')+'</td>'
+      +guiaCell(e)+'</tr>').join('');
+  });
+  if(!body) return h+'<div class="muted">Sin DTE de entrada para este remate.</div></div>';
+  h+='<div style="overflow-x:auto"><table class="lotes libro"><thead><tr><th style="text-align:left">Vendedor (emisor)</th><th style="text-align:left">DTE entrada</th><th style="text-align:left">RENSPA origen</th><th style="text-align:left">Cat SIGSA</th><th style="text-align:left">Motivo</th><th style="text-align:center">China</th><th>Inicial</th><th>Usado</th><th>Disponible</th><th style="text-align:left">Usado en tropas</th><th style="text-align:left">Guía prov.</th></tr></thead><tbody>'
+    +body+(F.cat?'':'<tr class="tot-row"><td colspan="6" style="text-align:left"><b>Total</b></td><td class="n"><b>'+fmt(T.n)+'</b></td><td class="n tach"><b>'+(T.u?'−'+fmt(T.u):'·')+'</b></td><td class="n disp"><b>'+fmt(T.d)+'</b></td><td colspan="2"></td></tr>')
+    +'</tbody></table></div>'
+    +'<div class="muted" style="margin-top:6px">Color de la tropa: amarillo = plan guardado, verde = DTE emitido, celeste = ya figura en SIGSA. El "Disponible" de cada categoría ya descuenta lo que salió en SIGSA.</div>';
+  return h+'</div>';
 }
 
 function estadoTropa(t,C){
@@ -365,6 +406,10 @@ function renglones(C,b,toma,ctx){
       ||(china?0:(x.apto===y.apto?0:x.apto==='no'?-1:1))
       ||y.libre-x.libre||String(x.emisor).localeCompare(String(y.emisor)));
 }
+function guiaCell(r){
+  return '<td class="guia">'+(r.gTot==null?'<span class="muted">sin cargar</span>':!r.gTot?'<span class="alerta">no figura</span>'
+    :'<b class="'+(r.gDisp<0?'alerta':'')+'">quedan '+fmt(r.gDisp)+'</b> <span class="muted">· '+r.gDocs.map(d=>'<span class="gd">'+esc(d)+'</span>').join(', ')+'</span>')+'</td>';
+}
 function asigDeToma(C,toma){
   const a={};const por={};C.entradas.forEach(e=>{por[e.key]=e;});
   Object.entries(toma).forEach(([key,n])=>{n=Number(n)||0;const e=por[key];if(!n||!e) return;a[e.b]=a[e.b]||{si:0,no:0};a[e.b][e.apto]+=n;});
@@ -403,7 +448,7 @@ function tropaHtml(t,C){
           +'<td style="text-align:left"><span class="chip '+(r.fin==='faena'?'fae':'inv')+'">'+esc(r.motivo||'—')+'</span></td>'
           +'<td style="text-align:center"><span class="chip '+r.apto+'">'+(r.apto==='si'?'APTO':'NO')+'</span></td>'
           +'<td class="n disp">'+fmt(r.libre-r.mio)+'</td>'
-          +'<td style="text-align:left;white-space:normal;font-size:12px">'+(r.gTot==null?'<span class="muted">sin cargar</span>':!r.gTot?'<span class="alerta">no figura</span>':'<span class="'+(r.gDisp<0?'alerta':'')+'">quedan '+fmt(r.gDisp)+'</span><br><span class="muted">'+esc(r.gDocs.join(', '))+'</span>')+'</td>'
+          +guiaCell(r)
           +'<td><input class="q'+(r.apto==='si'?' si':'')+'" data-key="'+esc(r.key)+'" inputmode="numeric" value="'+(r.mio||'')+'"'+(bloq?' disabled':'')+'/></td></tr>').join('')
         +'</tbody></table></div>':'<div class="alerta">No queda stock '+(china?'apto China ':'')+(dest==='establecimiento'?'de invernada ':'')+'de '+esc(CATN[b])+' en los DTE de entrada.</div>');
   });
@@ -420,7 +465,11 @@ function tropaHtml(t,C){
 
 /* ---------------- eventos ---------------- */
 function bind(C){
-  document.querySelectorAll('tr.cat').forEach(tr=>tr.onclick=()=>{const b=tr.dataset.cat;S.abiertas.has(b)?S.abiertas.delete(b):S.abiertas.add(b);render();});
+  document.querySelectorAll('tr.cat').forEach(tr=>tr.onclick=()=>{S.libro.cat=tr.dataset.cat;render();const c=$('libro');if(c&&c.scrollIntoView) c.scrollIntoView({behavior:'smooth'});});
+  const lc=$('lbCat');if(lc) lc.onchange=()=>{S.libro.cat=lc.value;render();};
+  const lq=$('lbQ');if(lq) lq.onchange=()=>{S.libro.q=lq.value.trim();render();};
+  const ls=$('lbSolo');if(ls) ls.onchange=()=>{S.libro.solo=ls.checked;render();};
+  const lu=$('lbUsado');if(lu) lu.onchange=()=>{S.libro.usado=lu.checked;render();};
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.aviso='';render();});
   const fg=$('fGuias');if(fg) fg.onchange=()=>{if(fg.files.length) cargarGuias([...fg.files]);};
   document.querySelectorAll('[data-borrar-ing]').forEach(b=>b.onclick=()=>{const t=b.textContent;if(!confirmar(b,t)) return;const v=b.dataset.borrarIng;borrarGuias(v==='*'?null:v);});
