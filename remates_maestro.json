@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-17T19:33:52.590737",
+      "fecha_extraccion": "2026-12-17T21:03:51.840929",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -127887,7 +127887,7 @@
     },
     {
       "codigo": "01.019.0.00001/0C-2026",
-      "fecha_extraccion": "2026-12-17T19:33:50.313910",
+      "fecha_extraccion": "2026-12-17T21:03:49.912789",
       "info": {
         "Inicio": "17/12/2026",
         "Fin": "22/12/2026",
@@ -127897,8 +127897,8 @@
         "Predio ferial": "SOCIEDAD RURAL DE CARLOS CASARES"
       },
       "total_dtes": 82,
-      "total_dtes_salida": 1,
-      "total_filas": 129,
+      "total_dtes_salida": 2,
+      "total_filas": 130,
       "total_animales": 984,
       "totales_categoria": {
         "Vaquillona": {
@@ -127923,7 +127923,7 @@
         },
         "Toro": {
           "enviado": 27,
-          "recibido": 0
+          "recibido": 19
         },
         "Novillito": {
           "enviado": 292,
@@ -130695,9 +130695,9 @@
           "apto_china": "SI",
           "fecha_aftosa": "14/07/26",
           "especie": "Bovinos",
-          "categoria": "Vaquillona",
-          "enviado": 1,
-          "recibido": 1,
+          "categoria": "Novillito",
+          "enviado": 2,
+          "recibido": 2,
           "emisor_nombre": "MAC ALPINE BYRNE JUANA",
           "emisor_cuit": "27-05655224-9",
           "receptor_nombre": "SOCIEDAD RURAL DE CARLOS CASARES",
@@ -130739,9 +130739,9 @@
           "apto_china": "SI",
           "fecha_aftosa": "14/07/26",
           "especie": "Bovinos",
-          "categoria": "Novillito",
-          "enviado": 2,
-          "recibido": 2,
+          "categoria": "Vaquillona",
+          "enviado": 1,
+          "recibido": 1,
           "emisor_nombre": "MAC ALPINE BYRNE JUANA",
           "emisor_cuit": "27-05655224-9",
           "receptor_nombre": "SOCIEDAD RURAL DE CARLOS CASARES",
@@ -130772,6 +130772,28 @@
           "destino_es_frigorifico": false,
           "destino_es_feria": false,
           "comprador": ""
+        },
+        {
+          "tipo_movimiento": "SALIDA",
+          "documento": "033228727-3",
+          "origen": "01.035.0.00030/00",
+          "motivo": "Faena",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "17/12/2026",
+          "apto_china": "SI",
+          "fecha_aftosa": "06/03/26",
+          "especie": "Bovinos",
+          "categoria": "Toro",
+          "enviado": 19,
+          "recibido": 0,
+          "emisor_nombre": "SOCIEDAD RURAL DE CARLOS CASARES",
+          "emisor_cuit": "30-51236191-5",
+          "receptor_nombre": "LA GANADERA ARENALES S A",
+          "receptor_cuit": "30-70739389-7",
+          "usuario_faena_nombre": "RUYI S.A.S. (30-71613300-8)",
+          "destino_es_frigorifico": true,
+          "destino_es_feria": false,
+          "comprador": "RUYI S.A.S."
         }
       ],
       "compartido": false,
@@ -130786,7 +130808,7 @@
     },
     {
       "codigo": "03.014.3.00015/0M-2026",
-      "fecha_extraccion": "2026-12-17T19:33:49.125592",
+      "fecha_extraccion": "2026-12-17T21:03:48.967915",
       "info": {
         "Inicio": "22/12/2026",
         "Fin": "23/12/2026",
@@ -130901,5 +130923,5 @@
       ]
     }
   ],
-  "fecha_extraccion": "2026-12-17T19:33:49.125592"
+  "fecha_extraccion": "2026-12-17T21:03:48.967915"
 }
