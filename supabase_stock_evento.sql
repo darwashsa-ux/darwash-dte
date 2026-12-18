@@ -115,3 +115,43 @@ ins as (
   returning id
 )
 select tok as token_para_el_link from t, ins;
+
+-- ---------------------------------------------------------------------------
+-- 18/12/2026 (aplicado en prod): lotes vivos del remate con la misma clave de
+-- tropa que tropas_para_egreso, para mostrar la tropa lote por lote.
+-- La marca guarda además asignacion._lotes = {lote_id: 'si'|'no'}.
+-- ---------------------------------------------------------------------------
+create or replace function public.stock_evento_lotes(p_token text, p_remate text)
+returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
+declare
+  v_tok public.remito_tokens;
+  v_empresa text := case when split_part(coalesce(p_remate, ''), '/', 1) = '01.019.0.00001' then 'UT_CASARES' else 'DARWASH' end;
+begin
+  v_tok := public.stock_evento_token(p_token);
+  if v_tok.id is null then return jsonb_build_object('ok', false, 'error', 'token_invalido'); end if;
+  if v_tok.remate is not null and v_tok.remate is distinct from p_remate then
+    return jsonb_build_object('ok', false, 'error', 'token_otro_remate'); end if;
+  return jsonb_build_object('ok', true, 'lotes', coalesce((
+    select jsonb_agg(jsonb_build_object(
+             'id', l.id,
+             'grupo', case when coalesce(l.comprador_cuenta_auxi, '') <> '' then 'C:' || l.comprador_cuenta_auxi
+                           else 'F:' || upper(regexp_replace(btrim(coalesce(l.comprador_feria, '')), '\s+', ' ', 'g')) end,
+             'clave', upper(regexp_replace(btrim(coalesce(l.tropa, '')), '\s+', ' ', 'g')),
+             'corral', coalesce(nullif(btrim(l.corral_definitivo), ''), nullif(btrim(l.corral_entrada), '')),
+             'orden', l.orden_venta,
+             'vendedor', coalesce((select min(c.razon_social) from public.remate_clientes c
+                                    where c.empresa = v_empresa and c.id_cuenta_auxi = l.vendedor_cuenta_auxi
+                                      and coalesce(l.vendedor_cuenta_auxi, '') <> ''), l.vendedor_feria),
+             'sigla', coalesce(l.categoria_sigla, '?'),
+             'cabezas', coalesce(l.cabezas, 0),
+             'pendiente', p.pendiente,
+             'kg_neto', l.kg_neto, 'kg_bruto', l.kg_bruto,
+             'dte_entrada', l.dte_entrada,
+             'destino', l.destino)
+           order by l.orden_venta nulls last, l.created_at)
+      from public.egreso_pendiente_lotes(p_remate) p
+      join public.remate_lotes l on l.id = p.lote_id
+     where p.vivo), '[]'::jsonb));
+end $$;
+revoke all on function public.stock_evento_lotes(text,text) from public;
+grant execute on function public.stock_evento_lotes(text,text) to anon, authenticated;
