@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-18T19:05:31.134665",
+      "fecha_extraccion": "2026-12-18T20:35:03.820397",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -127887,7 +127887,7 @@
     },
     {
       "codigo": "01.019.0.00001/0C-2026",
-      "fecha_extraccion": "2026-12-18T19:05:28.778528",
+      "fecha_extraccion": "2026-12-18T20:35:01.539477",
       "info": {
         "Inicio": "17/12/2026",
         "Fin": "22/12/2026",
@@ -131578,14 +131578,14 @@
           "categoria": "Novillito",
           "enviado": 7,
           "recibido": 0,
-          "emisor_nombre": "",
-          "emisor_cuit": "",
-          "receptor_nombre": "",
-          "receptor_cuit": "",
-          "usuario_faena_nombre": "",
-          "destino_es_frigorifico": false,
+          "emisor_nombre": "SOCIEDAD RURAL DE CARLOS CASARES",
+          "emisor_cuit": "30-51236191-5",
+          "receptor_nombre": "FRIGORIFICO CORONEL MOLDES S.A.",
+          "receptor_cuit": "30-70846564-6",
+          "usuario_faena_nombre": "MILLAN S A (33-50385092-9)",
+          "destino_es_frigorifico": true,
           "destino_es_feria": false,
-          "comprador": ""
+          "comprador": "MILLAN S A"
         },
         {
           "tipo_movimiento": "SALIDA",
@@ -131600,14 +131600,14 @@
           "categoria": "Vaquillona",
           "enviado": 6,
           "recibido": 0,
-          "emisor_nombre": "",
-          "emisor_cuit": "",
-          "receptor_nombre": "",
-          "receptor_cuit": "",
-          "usuario_faena_nombre": "",
-          "destino_es_frigorifico": false,
+          "emisor_nombre": "SOCIEDAD RURAL DE CARLOS CASARES",
+          "emisor_cuit": "30-51236191-5",
+          "receptor_nombre": "FRIGORIFICO CORONEL MOLDES S.A.",
+          "receptor_cuit": "30-70846564-6",
+          "usuario_faena_nombre": "MILLAN S A (33-50385092-9)",
+          "destino_es_frigorifico": true,
           "destino_es_feria": false,
-          "comprador": ""
+          "comprador": "MILLAN S A"
         }
       ],
       "compartido": false,
@@ -131622,7 +131622,7 @@
     },
     {
       "codigo": "03.014.3.00015/0M-2026",
-      "fecha_extraccion": "2026-12-18T19:05:27.324612",
+      "fecha_extraccion": "2026-12-18T20:35:00.442931",
       "info": {
         "Inicio": "22/12/2026",
         "Fin": "23/12/2026",
@@ -131891,5 +131891,5 @@
       ]
     }
   ],
-  "fecha_extraccion": "2026-12-18T19:05:27.324612"
+  "fecha_extraccion": "2026-12-18T20:35:00.442931"
 }
