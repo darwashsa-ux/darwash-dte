@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-20T11:38:53.821660",
+      "fecha_extraccion": "2026-12-20T13:09:02.695796",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -94568,17 +94568,17 @@
           "enviado": 61,
           "recibido": 59
         },
-        "Novillo": {
-          "enviado": 142,
-          "recibido": 142
+        "Toro": {
+          "enviado": 46,
+          "recibido": 43
         },
         "Novillito": {
           "enviado": 225,
           "recibido": 225
         },
-        "Toro": {
-          "enviado": 46,
-          "recibido": 43
+        "Novillo": {
+          "enviado": 142,
+          "recibido": 142
         },
         "Cordero/a": {
           "enviado": 33,
@@ -127887,7 +127887,7 @@
     },
     {
       "codigo": "01.019.0.00001/0C-2026",
-      "fecha_extraccion": "2026-12-20T11:38:51.493679",
+      "fecha_extraccion": "2026-12-20T13:09:00.396331",
       "info": {
         "Inicio": "17/12/2026",
         "Fin": "22/12/2026",
@@ -131622,7 +131622,7 @@
     },
     {
       "codigo": "03.014.3.00015/0M-2026",
-      "fecha_extraccion": "2026-12-20T11:38:50.165193",
+      "fecha_extraccion": "2026-12-20T13:08:59.146755",
       "info": {
         "Inicio": "22/12/2026",
         "Fin": "23/12/2026",
@@ -131631,10 +131631,10 @@
         "Apto China": "",
         "Predio ferial": "DARWASH S A"
       },
-      "total_dtes": 6,
+      "total_dtes": 7,
       "total_dtes_salida": 0,
-      "total_filas": 11,
-      "total_animales": 283,
+      "total_filas": 13,
+      "total_animales": 331,
       "totales_categoria": {},
       "filas": [
         {
@@ -131823,8 +131823,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "12/04/26",
           "especie": "Bovinos",
-          "categoria": "Toro",
-          "enviado": 1,
+          "categoria": "Vaca",
+          "enviado": 8,
           "recibido": 0,
           "emisor_nombre": "PARIANI E HIJO S R L",
           "emisor_cuit": "30-56349018-3",
@@ -131845,8 +131845,8 @@
           "apto_china": "SI",
           "fecha_aftosa": "12/04/26",
           "especie": "Bovinos",
-          "categoria": "Vaca",
-          "enviado": 8,
+          "categoria": "Toro",
+          "enviado": 1,
           "recibido": 0,
           "emisor_nombre": "PARIANI E HIJO S R L",
           "emisor_cuit": "30-56349018-3",
@@ -131878,6 +131878,50 @@
           "destino_es_frigorifico": false,
           "destino_es_feria": true,
           "comprador": ""
+        },
+        {
+          "tipo_movimiento": "ENTRADA",
+          "documento": "033242164-6",
+          "origen": "01.115.0.10755/00",
+          "motivo": "Invernada",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "21/12/2026",
+          "apto_china": "SI",
+          "fecha_aftosa": "08/07/26",
+          "especie": "Bovinos",
+          "categoria": "Novillito",
+          "enviado": 37,
+          "recibido": 0,
+          "emisor_nombre": "MICHEO HECTOR ESTEBAN",
+          "emisor_cuit": "20-05067421-6",
+          "receptor_nombre": "DARWASH S A",
+          "receptor_cuit": "30-51163433-0",
+          "usuario_faena_nombre": "",
+          "destino_es_frigorifico": false,
+          "destino_es_feria": true,
+          "comprador": ""
+        },
+        {
+          "tipo_movimiento": "ENTRADA",
+          "documento": "033242164-6",
+          "origen": "01.115.0.10755/00",
+          "motivo": "Invernada",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "21/12/2026",
+          "apto_china": "SI",
+          "fecha_aftosa": "08/07/26",
+          "especie": "Bovinos",
+          "categoria": "Vaquillona",
+          "enviado": 11,
+          "recibido": 0,
+          "emisor_nombre": "MICHEO HECTOR ESTEBAN",
+          "emisor_cuit": "20-05067421-6",
+          "receptor_nombre": "DARWASH S A",
+          "receptor_cuit": "30-51163433-0",
+          "usuario_faena_nombre": "",
+          "destino_es_frigorifico": false,
+          "destino_es_feria": true,
+          "comprador": ""
         }
       ],
       "compartido": false,
@@ -131891,5 +131935,5 @@
       ]
     }
   ],
-  "fecha_extraccion": "2026-12-20T11:38:50.165193"
+  "fecha_extraccion": "2026-12-20T13:08:59.146755"
 }
