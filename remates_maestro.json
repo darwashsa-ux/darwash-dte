@@ -94538,7 +94538,7 @@
     },
     {
       "codigo": "03.014.1.00008/0G-2026",
-      "fecha_extraccion": "2026-12-20T20:38:35.800603",
+      "fecha_extraccion": "2026-12-20T22:08:50.779503",
       "info": {
         "Inicio": "19/10/2026",
         "Fin": "28/10/2026",
@@ -127887,7 +127887,7 @@
     },
     {
       "codigo": "01.019.0.00001/0C-2026",
-      "fecha_extraccion": "2026-12-20T20:38:33.730780",
+      "fecha_extraccion": "2026-12-20T22:08:48.757916",
       "info": {
         "Inicio": "17/12/2026",
         "Fin": "22/12/2026",
@@ -127897,8 +127897,8 @@
         "Predio ferial": "SOCIEDAD RURAL DE CARLOS CASARES"
       },
       "total_dtes": 82,
-      "total_dtes_salida": 27,
-      "total_filas": 167,
+      "total_dtes_salida": 28,
+      "total_filas": 168,
       "total_animales": 984,
       "totales_categoria": {
         "Vaquillona": {
@@ -127911,7 +127911,7 @@
         },
         "Vaca": {
           "enviado": 343,
-          "recibido": 309
+          "recibido": 313
         },
         "Torito/MEJ": {
           "enviado": 5,
@@ -131608,6 +131608,28 @@
           "destino_es_frigorifico": true,
           "destino_es_feria": false,
           "comprador": "MILLAN S A"
+        },
+        {
+          "tipo_movimiento": "SALIDA",
+          "documento": "033243008-4",
+          "origen": "03.014.3.15647/0U",
+          "motivo": "Invernada",
+          "estado": "EMITIDO",
+          "fecha_movimiento": "20/12/2026",
+          "apto_china": "NO",
+          "fecha_aftosa": "07/07/26",
+          "especie": "Bovinos",
+          "categoria": "Vaca",
+          "enviado": 4,
+          "recibido": 0,
+          "emisor_nombre": "SOCIEDAD RURAL DE CARLOS CASARES",
+          "emisor_cuit": "30-51236191-5",
+          "receptor_nombre": "LAS TAPERAS DEL OESTE S.A.S.",
+          "receptor_cuit": "30-71862137-9",
+          "usuario_faena_nombre": "",
+          "destino_es_frigorifico": false,
+          "destino_es_feria": false,
+          "comprador": ""
         }
       ],
       "compartido": false,
@@ -131622,7 +131644,7 @@
     },
     {
       "codigo": "03.014.3.00015/0M-2026",
-      "fecha_extraccion": "2026-12-20T20:38:32.782024",
+      "fecha_extraccion": "2026-12-20T22:08:47.658899",
       "info": {
         "Inicio": "22/12/2026",
         "Fin": "23/12/2026",
@@ -132001,5 +132023,5 @@
       ]
     }
   ],
-  "fecha_extraccion": "2026-12-20T20:38:32.782024"
+  "fecha_extraccion": "2026-12-20T22:08:47.658899"
 }
