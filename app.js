@@ -330,7 +330,7 @@ async function traerJson(url,forzar){
     throw e;
   }finally{ if(to) clearTimeout(to); }
 }
-let _idxDtes=null,_idxEventos=null; const _cacheModelos=new Map();
+let _idxDtes=null,_idxEventos=null,_idxRenspaEv=null; const _cacheModelos=new Map();
 async function cargarDatos(forzar){
   const tareas=Object.entries(FUENTES).map(async([k,f])=>{
     const st=CARGA[k];
@@ -348,7 +348,7 @@ async function cargarDatos(forzar){
     .then(a=>{if(a&&typeof a==='object'&&!Array.isArray(a)) DATOS_ALIASES=a;})
     .catch(()=>{/* alias opcional */});
   await Promise.all([...tareas,alias]);
-  _idxDtes=null; _idxEventos=null; _cacheModelos.clear();
+  _idxDtes=null; _idxEventos=null; _idxRenspaEv=null; _cacheModelos.clear();
 }
 function fechaExtraccion(k){return CARGA[k].cargado?parseExtraccion((k==='dtes'?DATOS_DTES:DATOS_REMATES).fecha_extraccion):null;}
 
@@ -363,6 +363,10 @@ function idxEventos(){
     _idxEventos=new Map();
     for(const r of (DATOS_REMATES.remates||[])) for(const f of (r.filas||[])){
       const k=String(f.documento||''); if(k&&!_idxEventos.has(k)) _idxEventos.set(k,{codigo:r.codigo,sentido:String(f.tipo_movimiento||'').toUpperCase()});
+    }
+    // DTE del maestro cuyo RENSPA origen/destino es el evento y que el listado del evento todavía no trae
+    for(const r of (DATOS_REMATES.remates||[])) for(const x of dtesFueraDeListado(r.codigo)){
+      if(!_idxEventos.has(x.nro)) _idxEventos.set(x.nro,{codigo:r.codigo,sentido:x.sentido});
     }
   }
   return _idxEventos;
@@ -413,6 +417,46 @@ function coincideBusqueda(q,campos){
   });
 }
 
+// DTE del maestro (dtes_maestro.json) que salen del evento o entran a él según su RENSPA, pero que
+// el listado del evento (remates_maestro.json) todavía no trae: el listado se extrae por evento y
+// se atrasa (p. ej. salidas emitidas días después del remate). [{nro, sentido, m}]
+function dtesFueraDeListado(codigo){
+  if(!_idxRenspaEv){
+    const cods=new Set((DATOS_REMATES.remates||[]).map(r=>String(r.codigo||'')));
+    const enListado=new Set();
+    for(const r of (DATOS_REMATES.remates||[])) for(const f of (r.filas||[])) if(f.documento) enListado.add(String(f.documento));
+    _idxRenspaEv=new Map();
+    const add=(cod,x)=>{ if(!_idxRenspaEv.has(cod)) _idxRenspaEv.set(cod,[]); _idxRenspaEv.get(cod).push(x); };
+    for(const m of (DATOS_DTES.dtes||[])){
+      const nro=String(m.nro_dte||''); if(!nro||enListado.has(nro)) continue;
+      const o=String(m.renspa_origen||''), de=String(m.renspa_destino||'');
+      if(cods.has(o)) add(o,{nro,sentido:'SALIDA',m});
+      else if(cods.has(de)) add(de,{nro,sentido:'ENTRADA',m});
+    }
+  }
+  return _idxRenspaEv.get(String(codigo||''))||[];
+}
+// Filas con el formato del listado del evento armadas desde el detalle del DTE (una por categoría).
+function filasDesdeMaestro(m,sentido){
+  const sinCuit=s=>String(s||'').replace(/\s*\(\d{2}-?\d{8}-?\d\)\s*$/,'').trim();
+  const comprador=sentido==='SALIDA'?(m.destino_es_frigorifico?(sinCuit(m.usuario_faena_nombre)||m.receptor_nombre||''):m.destino_es_feria?'':(m.receptor_nombre||'')):'';
+  const base={tipo_movimiento:sentido, documento:String(m.nro_dte), origen:m.renspa_origen||'', motivo:m.motivo_detalle||'',
+    estado:m.estado||'', fecha_movimiento:m.fecha_carga||'', apto_china:'', emisor_nombre:m.emisor_nombre||'', emisor_cuit:m.emisor_cuit||'',
+    receptor_nombre:m.receptor_nombre||'', receptor_cuit:m.receptor_cuit||'', usuario_faena_nombre:m.usuario_faena_nombre||'',
+    destino_es_frigorifico:m.destino_es_frigorifico, destino_es_feria:m.destino_es_feria, comprador, fuera_de_listado:true};
+  const porCat=new Map();
+  if(Array.isArray(m.animales_detalle)&&m.animales_detalle.length){
+    for(const a of m.animales_detalle){
+      const c=a.categoria||'Sin categoría', v=porCat.get(c)||{env:0,rec:0};
+      v.env+=Number(a.despachados)||0; v.rec+=Number(a.recibidos)||0; porCat.set(c,v);
+    }
+  } else {
+    const c=(!sinDato(m.categoria_detalle)&&m.categoria_detalle)||(!sinDato(m.categoria)&&m.categoria)||'Sin categoría';
+    porCat.set(c,{env:cabDte(m)||0,rec:Number(m.total_recibidos)||0});
+  }
+  return [...porCat].map(([c,v])=>Object.assign({},base,{categoria:c,enviado:v.env,recibido:v.rec}));
+}
+
 // ── Modelo documental de un evento: una fila por DTE ──
 // remates_maestro trae una fila por (DTE × categoría). Se agrupa por documento.
 // Estado: manda el del propio DTE (maestro). El del listado del evento puede venir atrasado
@@ -441,6 +485,23 @@ function modeloEvento(r){
     const n=Number(f.enviado)||0, raw=f.categoria||'Sin categoría', key=canonizarCategoria(raw)||raw;
     d.cats[key]=(d.cats[key]||0)+n; d.catsRaw[raw]=(d.catsRaw[raw]||0)+n;
     d.cab+=n; d.rec+=Number(f.recibido)||0; d.filas.push(f);
+  }
+  // DTE que el listado del evento todavía no trae (se toman del maestro de DTE)
+  for(const x of dtesFueraDeListado(r.codigo)){
+    if(docs.has(x.nro)) continue;
+    const m=x.m, est=normalizarEstado(m.estado), filas=filasDesdeMaestro(m,x.sentido);
+    const d={nro:x.nro,m,sentido:x.sentido,estadoEvento:est,estado:est,fueraDeListado:true,
+      emisor:m.emisor_nombre||'', emisor_cuit:m.emisor_cuit||'', renspa_origen:m.renspa_origen||'',
+      receptor:m.receptor_nombre||'', receptor_cuit:m.receptor_cuit||'', renspa_destino:m.renspa_destino||'',
+      comprador:filas[0].comprador, destino_es_feria:m.destino_es_feria, destino_es_frigorifico:m.destino_es_frigorifico,
+      motivo:m.motivo_detalle||'', apto:aptoVal(''), fecha:m.fecha_carga||'', tipo:m.tipo||'',
+      cats:{}, catsRaw:{}, cab:0, rec:0, filas:[]};
+    for(const f of filas){
+      const n=Number(f.enviado)||0, raw=f.categoria, key=canonizarCategoria(raw)||raw;
+      d.cats[key]=(d.cats[key]||0)+n; d.catsRaw[raw]=(d.catsRaw[raw]||0)+n;
+      d.cab+=n; d.rec+=Number(f.recibido)||0; d.filas.push(f);
+    }
+    docs.set(x.nro,d);
   }
   const lista=[...docs.values()];
   const mk=()=>({dtes:0,cab:0,cats:{},excl:{dtes:0,cab:0},sinCierre:0,vfna:{cab:0,dtes:0}});
@@ -723,7 +784,7 @@ function renderEventos(){
         +'<td class="c-mot">'+esc(d.motivo||'—')+'</td>'
         +'<td class="c-comp">'+composicionHtml(d.cats)+(d.vacaFaenaNoApto?'<span class="vfna-tag" title="'+d.vacaFaenaNoApto+' vaca(s) faena NO apto China">NO APTO CH</span>':'')+'</td>'
         +'<td class="c-cab num mono">'+fmtN(d.cab)+'</td>'
-        +'<td class="c-est">'+estadoPill(d.estado,d.difEstado?'En el listado del evento figura '+d.estadoEvento:'')+(d.difEstado?'<span class="est-dif" title="El listado del evento informa '+esc(d.estadoEvento)+'">*</span>':'')+'</td>'
+        +'<td class="c-est">'+estadoPill(d.estado,d.difEstado?'En el listado del evento figura '+d.estadoEvento:'')+(d.difEstado?'<span class="est-dif" title="El listado del evento informa '+esc(d.estadoEvento)+'">*</span>':'')+(d.fueraDeListado?'<span class="est-dif" title="Tomado del maestro de DTE: el listado del evento todavía no lo trae">†</span>':'')+'</td>'
         +'<td class="c-go">'+ICO.chevR+'</td>'
       +'</tr>';
     }).join('');
@@ -732,7 +793,8 @@ function renderEventos(){
     else if(!rows.length) tabla=estadoVacio('Ningún DTE coincide con la consulta','Probá con otros filtros.','<button class="btn btn-ghost cyan btn-sm js-clear">Limpiar filtros</button>');
     else tabla='<div class="tbl-scroll"><table class="dte-table doc-table"><thead><tr>'+th+'</tr></thead><tbody>'+body+'</tbody></table></div>'
       +(rows.length>vis.length?'<div class="more-row"><button class="btn btn-ghost btn-sm" id="ev-more">Mostrar '+Math.min(200,rows.length-vis.length)+' más · quedan '+(rows.length-vis.length)+'</button></div>':'')
-      +(rows.some(d=>d.difEstado)?'<div class="tbl-note">* El estado mostrado es el del DTE; el listado del evento informa otro (ver detalle).</div>':'');
+      +(rows.some(d=>d.difEstado)?'<div class="tbl-note">* El estado mostrado es el del DTE; el listado del evento informa otro (ver detalle).</div>':'')
+      +(rows.some(d=>d.fueraDeListado)?'<div class="tbl-note">† DTE tomado del maestro de DTE: el listado del evento en SIGSA todavía no lo trae.</div>':'');
 
     host.innerHTML='<div class="wrap ev-wrap">'+toolbar+card+filtros+activosHtml
       +'<div class="table-wrap"><div class="table-head-bar"><span class="table-title">Documentos del evento</span>'+consulta+'</div>'+tabla+'</div></div>';
